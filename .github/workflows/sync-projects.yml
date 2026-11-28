@@ -2,7 +2,7 @@ name: Sync project index
 
 on:
   schedule:
-    - cron: "17 3 * * *" # daily — new/updated repos appear automatically
+    - cron: "17 3 * * *" # checks GitHub; only commits when repos are added/removed or metadata changes
   workflow_dispatch:
 
 permissions:
@@ -20,19 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Regenerate data/projects.json
+      - name: Check for new or changed repositories
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAHBOD_USER: Mahbodbe
         run: python tools/sync_projects.py
-      - name: Commit snapshot if changed
+      - name: Rebuild static pages if snapshot changed
+        run: |
+          if ! git diff --quiet data/projects.json; then
+            python tools/build.py
+          fi
+      - name: Commit snapshot and built pages if changed
         run: |
           git config user.name "mahbod-sync-bot"
           git config user.email "mahbod2023@gmail.com"
-          git add data/projects.json
+          git add data/projects.json index.html fa/index.html sitemap.xml
           if git diff --cached --quiet; then
-            echo "No changes — skipping commit."
+            echo "No repo changes — skipping commit."
           else
-            git commit -m "chore(sync): refresh project index from GitHub"
+            git commit -m "chore(sync): update project index for new/changed repos"
             git push
           fi

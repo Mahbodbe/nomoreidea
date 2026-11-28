@@ -103,6 +103,27 @@ def excerpt_from_readme(md: str, limit: int = 300) -> str:
     return out
 
 
+def _fingerprint(snap: dict) -> tuple:
+    """Compare only structural repo additions/removals and metadata, not volatile pushed_at/stars."""
+    repos = snap.get("repos") or []
+    return (
+        snap.get("count"),
+        tuple(
+            (
+                r.get("id"),
+                r.get("name"),
+                r.get("description"),
+                r.get("language"),
+                tuple(r.get("topics") or ()),
+                bool(r.get("archived")),
+                r.get("homepage") or "",
+                r.get("excerpt") or "",
+            )
+            for r in sorted(repos, key=lambda x: x.get("id") or 0)
+        ),
+    )
+
+
 def main() -> int:
     repos: list[dict] = []
     page = 1
@@ -161,16 +182,14 @@ def main() -> int:
     path = os.path.abspath(OUT)
     os.makedirs(os.path.dirname(path), exist_ok=True)
 
-    # Only rewrite the file when the data really changed (ignore the timestamp),
-    # so the daily workflow stops creating empty "refresh" commits.
+    # Only rewrite the file when repos are added/removed or metadata/excerpt changed,
+    # so the daily workflow never creates commits just for pushed_at/stats ticks.
     if os.path.exists(path):
         try:
             with open(path, encoding="utf-8") as f:
                 old = json.load(f)
-            same = {k: v for k, v in old.items() if k != "syncedAt"} == \
-                   {k: v for k, v in snap.items() if k != "syncedAt"}
-            if same:
-                print("no data changes; leaving snapshot untouched")
+            if _fingerprint(old) == _fingerprint(snap):
+                print("no repo additions or metadata changes; leaving snapshot untouched")
                 return 0
         except (OSError, ValueError):
             pass

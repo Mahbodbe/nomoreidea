@@ -398,6 +398,7 @@ body.hack main { filter: hue-rotate(90deg) saturate(1.35); }
 body.hack::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,0.12) 2px 4px); mix-blend-mode: multiply; }
 
 /* ── Persian mode ────────────────────────────────────────── */
+body.fa-mode { line-height: 1.75; }
 body.fa-mode, body.fa-mode input, body.fa-mode button, body.fa-mode select { font-family: var(--font-fa); }
 body.fa-mode .hero__display,
 body.fa-mode .section__title,
@@ -405,14 +406,16 @@ body.fa-mode .row__title,
 body.fa-mode .plate__claim,
 body.fa-mode .wordmark,
 body.fa-mode .modal__title,
-body.fa-mode .stats__num { font-family: var(--font-fa); letter-spacing: 0; line-height: 1.25; }
+body.fa-mode .stats__num { font-family: var(--font-fa); letter-spacing: 0; line-height: 1.32; }
+body.fa-mode .prose p,
+body.fa-mode .hero__lede { line-height: 1.85; }
 body.fa-mode .label,
 body.fa-mode .lang-toggle,
 body.fa-mode .nav__cta,
-body.fa-mode .mono,
 body.fa-mode .chip,
 body.fa-mode .toolbar__sort select,
-body.fa-mode .status { font-family: var(--font-fa), Tahoma, sans-serif; letter-spacing: 0.02em; }
+body.fa-mode .status { font-family: var(--font-fa), Tahoma, sans-serif; letter-spacing: 0; }
+body.fa-mode .mono { font-family: var(--font-mono), var(--font-fa), monospace; letter-spacing: 0; }
 body.fa-mode .caps li::after { margin-inline-start: var(--space-md); }
 [dir="rtl"] .hero__col { align-items: flex-start; text-align: right; }
 [dir="rtl"] .hero__meta { justify-content: flex-start; }
@@ -614,4 +617,45 @@ a.lang-toggle { text-decoration: none; }
 body.fa-mode .hero__eyebrow,
 body.fa-mode .nb-card__eyebrow,
 body.fa-mode .plain-box__label { letter-spacing: 0; }
+
+/* ── visual & typographic polish ─────────────────────────── */
+.hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper-2));
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 28%, var(--color-rule));
+  border-radius: var(--radius-pill);
+}
+.hero__portrait {
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.55), var(--shadow-card);
+}
+
+.section__head { position: relative; padding-inline-start: 1rem; border-inline-start: 2px solid var(--color-accent); }
+.section__title { margin-bottom: var(--space-xs); }
+.section__note { line-height: 1.65; }
+
+.pgrid--featured .pcard {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 5%, var(--color-paper-2)), var(--color-paper-2));
+  border-top: 2px solid color-mix(in oklab, var(--color-accent) 55%, var(--color-rule));
+}
+.pgrid--featured .pcard:hover {
+  border-top-color: var(--color-accent);
+}
+
+.plate {
+  background:
+    radial-gradient(ellipse 70% 80% at 15% 20%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 65%),
+    var(--color-graphite);
+}
+
+.spec tbody tr { transition: background-color var(--dur-short) var(--ease-out); }
+.spec tbody tr:hover { background: color-mix(in oklab, var(--color-accent) 4%, transparent); }
+
+.row {
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-card);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.row:hover { background: color-mix(in oklab, var(--color-paper-2) 60%, transparent); }
+
 
