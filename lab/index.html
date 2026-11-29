@@ -30,11 +30,11 @@
     accent-color: var(--accent);
   }
 
-  html { background: var(--desk); overflow-x: hidden; scroll-behavior: smooth; }
+  html { background: var(--desk); overflow-x: clip; scroll-behavior: smooth; }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--f-body);
     font-size: 15px;
     line-height: 1.55;
@@ -153,7 +153,28 @@
     display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: center;
     border: 1px solid var(--hair); background: var(--shade); padding: 0.75rem;
   }
-  .device img { width: 120px; height: 150px; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.08); border: 1px solid var(--rule); background: #ddd; }
+  .device__pic { position: relative; width: 120px; height: 150px; }
+  .device__pic img { width: 120px; height: 150px; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.08); border: 1px solid var(--rule); background: #ddd; transition: filter .25s ease; }
+  .device__pic.is-smoking img { filter: grayscale(1) contrast(1.25) brightness(0.92); }
+  .smoke-plume { position: absolute; inset: -36px -12px auto -12px; height: 110px; pointer-events: none; overflow: visible; }
+  .smoke-puff {
+    position: absolute; bottom: 8px; left: 50%;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,180,180,0.85) 0%, rgba(120,120,120,0.35) 55%, transparent 75%);
+    opacity: 0; transform: translate(-50%, 0) scale(0.4);
+  }
+  .smoke-puff:nth-child(2) { left: 36%; width: 22px; height: 22px; }
+  .smoke-puff:nth-child(3) { left: 64%; width: 30px; height: 30px; }
+  .smoke-puff:nth-child(4) { left: 50%; width: 18px; height: 18px; background: radial-gradient(circle, rgba(200,16,46,0.55) 0%, rgba(160,160,160,0.35) 60%, transparent 80%); }
+  .device__pic.is-smoking .smoke-puff { animation: puffUp 1.5s cubic-bezier(.16,.84,.44,1) forwards; }
+  .device__pic.is-smoking .smoke-puff:nth-child(2) { animation-delay: .12s; }
+  .device__pic.is-smoking .smoke-puff:nth-child(3) { animation-delay: .24s; }
+  .device__pic.is-smoking .smoke-puff:nth-child(4) { animation-delay: .06s; }
+  @keyframes puffUp {
+    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.4); }
+    20%  { opacity: 0.95; }
+    100% { opacity: 0; transform: translate(-55%, -92px) scale(2.1); }
+  }
   .device p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
   .device p b { display: block; font-family: var(--f-head); font-size: 14px; color: var(--ink); margin-bottom: 0.2rem; }
 
@@ -337,7 +358,15 @@
         <li>Teaching and technical writing</li>
       </ul>
       <div class="device" style="margin-top:1.1rem">
-        <img src="/images/mahbod.webp" width="120" height="150" alt="Portrait of Mahbod BemaniCham" loading="eager" decoding="async" />
+        <div class="device__pic" id="devicePic">
+          <img src="/images/mahbod.webp" width="120" height="150" alt="Portrait of Mahbod BemaniCham" loading="eager" decoding="async" />
+          <div class="smoke-plume" aria-hidden="true">
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+          </div>
+        </div>
         <p><b>Device image</b>Actual device, Tehran. Not to scale. Package: B.Sc. Electrical Engineering (Control), Amirkabir University of Technology.</p>
       </div>
     </section>
@@ -562,8 +591,15 @@
       : "Magic smoke 100% contained · Lab tea level: Nominal";
   });
 
+  const devicePic = document.getElementById("devicePic");
   document.getElementById("smokeBtn").addEventListener("click", () => {
-    benchStatus.textContent = "PASS — 0.00 puffs escaped · Fuse intact · Ready for bench";
+    devicePic.classList.remove("is-smoking");
+    void devicePic.offsetWidth;
+    devicePic.classList.add("is-smoking");
+    benchStatus.textContent = "RUNNING SMOKE TEST — Checking package seal...";
+    setTimeout(() => {
+      benchStatus.textContent = "PASS — 0.00 puffs escaped · Fuse intact · Ready for bench";
+    }, 1100);
   });
 
   /* ── pins ── */
