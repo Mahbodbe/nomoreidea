@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MB-1384 Datasheet — Mahbod BemaniCham (Preview)</title>
-<meta name="robots" content="noindex, nofollow" />
+<title>MB-1384 Datasheet — Mahbod BemaniCham</title>
+<meta name="description" content="Mahbod BemaniCham's engineering portfolio formatted as an interactive component datasheet (MB-1384)." />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Design preview: Mahbod BemaniCham's portfolio written as a component datasheet." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
   @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations")}
@@ -31,7 +30,7 @@
     accent-color: var(--accent);
   }
 
-  html { background: var(--desk); overflow-x: hidden; }
+  html { background: var(--desk); overflow-x: hidden; scroll-behavior: smooth; }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
@@ -47,21 +46,26 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ::selection { background: var(--accent); color: #fff; }
 
-  /* ── viewer chrome (like a PDF reader toolbar) ── */
+  /* ── viewer chrome ── */
   .viewer {
-    position: sticky; top: 0; z-index: 10;
+    position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
     padding: 0.55rem 1.25rem;
-    background: #2b2b2b; color: #e8e8e8;
+    background: #222326; color: #e8e8e8;
     font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em;
+    border-bottom: 1px solid #111;
   }
-  .viewer nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .viewer nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
   .viewer a { color: #e8e8e8; text-decoration: none; }
   .viewer a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); }
-  .viewer button {
-    font: inherit; color: #fff; background: var(--accent); border: 0;
-    padding: 0.4rem 0.8rem; min-height: 32px; cursor: pointer; border-radius: 2px;
+  .viewer__right { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .viewer button, .viewer .pill-link {
+    font: inherit; color: #fff; background: #37393f; border: 1px solid #4d5058;
+    padding: 0.35rem 0.7rem; min-height: 32px; cursor: pointer; border-radius: 2px;
+    display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none;
   }
+  .viewer button:hover, .viewer .pill-link:hover { border-color: #fff; color: #fff; }
+  .viewer button.primary { background: var(--accent); border-color: var(--accent); }
   .viewer .file { opacity: 0.75; white-space: nowrap; }
 
   /* ── the sheet ── */
@@ -98,6 +102,7 @@
     display: grid; grid-template-columns: auto 1fr; gap: 0 1.75rem; align-items: center;
     padding: 1.4rem 0 1.2rem; border-bottom: 1px solid var(--rule);
   }
+  .title > *, .front > *, .pins > *, .scope > * { min-width: 0; }
   .partno {
     font-family: var(--f-head); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.4rem);
     line-height: 0.9; letter-spacing: -0.04em;
@@ -109,12 +114,11 @@
   }
   .title h1 span { color: var(--ink-3); font-weight: 400; }
 
-  /* first-page three-column block */
+  /* first-page two-column block */
   .front {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.25rem;
     padding-top: 1.4rem;
   }
-  .front > *, .title > *, .pins > *, .scope > * { min-width: 0; }
   h2 {
     display: flex; align-items: baseline; gap: 0.6rem;
     margin: 0 0 0.6rem; padding-bottom: 0.3rem;
@@ -153,6 +157,20 @@
   .device p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
   .device p b { display: block; font-family: var(--f-head); font-size: 14px; color: var(--ink); margin-bottom: 0.2rem; }
 
+  /* bench status bar */
+  .bench-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    margin-top: 1.1rem; padding: 0.55rem 0.8rem;
+    background: var(--shade); border: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2);
+  }
+  .bench-bar strong { color: var(--ink); }
+  .bench-bar .smoke-btn {
+    font: inherit; font-size: 11px; padding: 0.28rem 0.65rem; cursor: pointer;
+    background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .bench-bar .smoke-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
   /* tables */
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   caption { caption-side: top; text-align: left; font-size: 12.5px; color: var(--ink-2); padding-bottom: 0.4rem; }
@@ -184,15 +202,27 @@
   .chip .pin:hover line, .chip .pin.hot line { stroke: var(--accent); }
   .chip .pin:hover text.lbl, .chip .pin.hot text.lbl { fill: var(--accent); }
   .chip a { cursor: pointer; }
+  .probe-readout {
+    margin-top: 0.6rem; padding: 0.5rem 0.75rem;
+    background: #1b1b1b; color: #e2e8f0;
+    font-family: var(--f-mono); font-size: 11.5px; border-radius: 2px;
+    display: flex; justify-content: space-between; gap: 0.5rem; align-items: center;
+  }
+  .probe-readout b { color: #34d399; }
 
   /* step response */
-  .scope { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 1rem; align-items: stretch; }
-  .readout { display: flex; flex-direction: column; gap: 0.6rem; border: 1px solid var(--rule); padding: 0.9rem; background: #fff; }
+  .scope { display: grid; grid-template-columns: minmax(0, 1fr) 225px; gap: 1rem; align-items: stretch; }
+  .readout { display: flex; flex-direction: column; gap: 0.55rem; border: 1px solid var(--rule); padding: 0.9rem; background: #fff; }
   .readout label { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; }
   .readout input[type=range] { width: 100%; min-height: 32px; }
   .readout dl { margin: 0.2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.6rem; font-family: var(--f-mono); font-size: 12.5px; }
   .readout dt { color: var(--ink-3); }
   .readout dd { margin: 0; text-align: right; font-weight: 600; }
+  .tune-btn {
+    font-family: var(--f-mono); font-size: 11px; padding: 0.35rem 0.6rem; cursor: pointer;
+    background: var(--shade); color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .tune-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
   .readout .verdict { margin-top: auto; padding-top: 0.6rem; border-top: 1px dashed var(--hair); font-size: 12.5px; color: var(--ink-2); }
   .plot .grid line { stroke: #e3e1da; stroke-width: 1; }
   .plot .axis line, .plot .axis path { stroke: var(--ink); stroke-width: 1.2; }
@@ -229,7 +259,7 @@
 
   @media print {
     html, body { background: #fff; }
-    .viewer, .readout input { display: none; }
+    .viewer, .readout input, .bench-bar, .tune-btn, .probe-readout { display: none; }
     .sheet { box-shadow: none; margin: 0; max-width: none; padding: 0; }
     .preview-band { display: none; }
     .section { break-inside: avoid; }
@@ -246,14 +276,18 @@
     <a href="#ec">6 Characteristics</a>
     <a href="#typ">7 Step response</a>
     <a href="#order">9 Ordering</a>
-    <a href="/">← Current site</a>
+    <a href="/">← Main site</a>
   </nav>
-  <button type="button" onclick="window.print()">Print / PDF</button>
+  <div class="viewer__right">
+    <a class="pill-link" href="/fa/lab/" hreflang="fa" lang="fa">فا</a>
+    <button type="button" id="modeBtn" title="Toggle bench operating mode">Mode: 25°C</button>
+    <button type="button" class="primary" onclick="window.print()">Print / PDF</button>
+  </div>
 </header>
 
 <main>
 <article class="sheet" aria-labelledby="doc-title">
-  <span class="preview-band">PRODUCT PREVIEW</span>
+  <span class="preview-band" id="revBadge">DATASHEET EDITION</span>
 
   <div class="runhead">
     <div class="brand">
@@ -267,6 +301,11 @@
   <div class="title">
     <div class="partno">MB-1384<small>CONTROL-SYSTEMS GRADE</small></div>
     <h1 id="doc-title">Electrical Engineer, Silicon-to-Interface, with Field-Validated SCADA Security <span>— Mahbod BemaniCham</span></h1>
+  </div>
+
+  <div class="bench-bar">
+    <span>BENCH STATUS: <strong id="benchStatus">Magic smoke 100% contained · Lab tea level: Nominal</strong></span>
+    <button type="button" class="smoke-btn" id="smokeBtn">Run Smoke Test</button>
   </div>
 
   <div class="front">
@@ -284,7 +323,7 @@
         <li>Field-validated IDS chain on live DNP3 traffic: Snort 3, Suricata, OSSEC, Wazuh</li>
         <li>Protocol support: IEC 61850 (GOOSE / SCL), DNP3, IEC 60870-5-104, Modbus</li>
         <li>Bilingual technical output: English / Persian</li>
-        <li>Low-latency interface via Telegram</li>
+        <li>Low-latency interface via Telegram (no webhook required)</li>
       </ul>
     </section>
 
@@ -361,8 +400,12 @@
             <text x="330" y="172" text-anchor="middle" fill="#9a978f" font-size="11" transform="rotate(-90 330 172)">DIP-14 · TOP VIEW</text>
             <g id="chip-pins"></g>
           </svg>
+          <div class="probe-readout">
+            <span>LOGIC PROBE: <strong id="probeName">Hover any pin</strong></span>
+            <b id="probeSig">READY</b>
+          </div>
         </div>
-        <figcaption><b>Figure 4-1.</b> N Package, 14-Pin PDIP (Top View). Pins are clickable.</figcaption>
+        <figcaption><b>Figure 4-1.</b> N Package, 14-Pin PDIP (Top View). Hover to probe, click to open.</figcaption>
       </figure>
       <div class="tablewrap">
         <table id="pin-table">
@@ -382,9 +425,11 @@
         <tbody>
           <tr><th scope="row">Claims on this sheet without a linked repo</th><td class="num">0</td><td class="num">0</td><td class="unit">count</td></tr>
           <tr><th scope="row">Confidence in a simulation not yet tested on the bench</th><td class="num">—</td><td class="num">0</td><td class="unit">%</td></tr>
+          <tr><th scope="row">Magic smoke escaped from package (cumulative)</th><td class="num">0</td><td class="num">0</td><td class="unit">puffs</td></tr>
+          <tr><th scope="row">Jumper wires before breadboard becomes unreadable</th><td class="num">1</td><td class="num">12</td><td class="unit">wires</td></tr>
           <tr><th scope="row">Concurrent projects before quality degrades</th><td class="num">1</td><td class="num">4</td><td class="unit">projects</td></tr>
           <tr><th scope="row">Ambient temperature, Tehran summer</th><td class="num">−5</td><td class="num">45</td><td class="unit">°C</td></tr>
-          <tr><th scope="row">Telegram response time</th><td class="num">—</td><td class="num">24</td><td class="unit">h</td></tr>
+          <tr><th scope="row">Telegram response time</th><td class="num">—</td><td class="num" id="tgLatency">24</td><td class="unit">h</td></tr>
         </tbody>
       </table>
     </div>
@@ -438,6 +483,7 @@
       <div class="readout">
         <label for="zeta"><span>Damping ratio ζ</span><output id="zeta-out">0.45</output></label>
         <input id="zeta" type="range" min="0.05" max="2" step="0.01" value="0.45" />
+        <button type="button" class="tune-btn" id="tuneBtn">Auto-tune ζ = 0.707</button>
         <dl>
           <dt>Overshoot</dt><dd id="r-os">—</dd>
           <dt>Peak time</dt><dd id="r-tp">—</dd>
@@ -487,7 +533,7 @@
     </div>
   </section>
 
-  <div class="runfoot"><span>Copyright © 2026, Mahbod BemaniCham</span><span>Design preview — not the live site</span><span>3</span></div>
+  <div class="runfoot"><span>Copyright © 2026, Mahbod BemaniCham</span><span>nomoreidea.ir/lab</span><span>3</span></div>
 </article>
 </main>
 
@@ -502,28 +548,48 @@
     return n;
   };
 
+  /* ── bench mode & smoke test ── */
+  let lateNight = false;
+  const modeBtn = document.getElementById("modeBtn");
+  const benchStatus = document.getElementById("benchStatus");
+  const tgLatency = document.getElementById("tgLatency");
+  modeBtn.addEventListener("click", () => {
+    lateNight = !lateNight;
+    modeBtn.textContent = lateNight ? "Mode: 02:00 AM" : "Mode: 25°C";
+    tgLatency.textContent = lateNight ? "0.02" : "24";
+    benchStatus.textContent = lateNight
+      ? "02:00 AM Coffee Mode · Overclocked · Soldering iron warm"
+      : "Magic smoke 100% contained · Lab tea level: Nominal";
+  });
+
+  document.getElementById("smokeBtn").addEventListener("click", () => {
+    benchStatus.textContent = "PASS — 0.00 puffs escaped · Fuse intact · Ready for bench";
+  });
+
   /* ── pins ── */
   const PINS = [
-    [1, "GITHUB", "I/O", "Source for every claim on this sheet.", "https://github.com/Mahbodbe"],
-    [2, "TG", "I/O", "Telegram @Mb_Mb84. Lowest-latency port.", "https://t.me/Mb_Mb84"],
-    [3, "MAIL", "I/O", "mahbod2023@gmail.com", "mailto:mahbod2023@gmail.com"],
-    [4, "LNKD", "O", "LinkedIn profile.", "https://www.linkedin.com/in/mahbod-bemanicham-048b252ab"],
-    [5, "CV", "O", "One-page resume, PDF.", "/resume/Mahbod-BemaniCham-Resume.pdf"],
-    [6, "NC", "—", "No connection. Reserved for the next project.", null],
-    [7, "GND", "—", "Common reference: Tehran, Iran (UTC+03:30).", null],
-    [8, "VHDL", "I", "Digital design input: RTL, FSMs, ECC.", "https://github.com/Mahbodbe/HammingProject"],
-    [9, "ESP32", "I/O", "Embedded firmware and sensing.", "https://github.com/Mahbodbe/smart-parking"],
-    [10, "QT", "O", "Desktop UI output, Qt 5/6 + C++.", "https://github.com/Mahbodbe/Qt-Deep-Dive"],
-    [11, "IDS", "I", "Snort 3 / Suricata / Wazuh monitoring.", "https://github.com/Mahbodbe/snort3-windows"],
-    [12, "GOOSE", "I", "IEC 61850 GOOSE / SCL analysis.", "https://github.com/Mahbodbe/goose-lab"],
-    [13, "CTRL", "I", "Control systems: PID, state-space.", "#typ"],
-    [14, "VCC", "—", "Supply: Amirkabir University of Technology, B.Sc. EE (Control).", null]
+    [1, "GITHUB", "I/O", "Source for every claim on this sheet.", "https://github.com/Mahbodbe", "HTTP 200 OK"],
+    [2, "TG", "I/O", "Telegram @Mb_Mb84. Lowest-latency port.", "https://t.me/Mb_Mb84", "ONLINE · <5m"],
+    [3, "MAIL", "I/O", "mahbod2023@gmail.com", "mailto:mahbod2023@gmail.com", "SMTP READY"],
+    [4, "LNKD", "O", "LinkedIn profile.", "https://www.linkedin.com/in/mahbod-bemanicham-048b252ab", "HIGH"],
+    [5, "CV", "O", "One-page resume, PDF.", "/resume/Mahbod-BemaniCham-Resume.pdf", "A4 · 1 PAGE"],
+    [6, "NC", "—", "No connection. Reserved for the next project.", null, "FLOATING"],
+    [7, "GND", "—", "Common reference: Tehran, Iran (UTC+03:30).", null, "0.00 V"],
+    [8, "VHDL", "I", "Digital design input: RTL, FSMs, ECC.", "https://github.com/Mahbodbe/HammingProject", "50 MHz CLK"],
+    [9, "ESP32", "I/O", "Embedded firmware and sensing.", "https://github.com/Mahbodbe/smart-parking", "3.30 V · PWM"],
+    [10, "QT", "O", "Desktop UI output, Qt 5/6 + C++.", "https://github.com/Mahbodbe/Qt-Deep-Dive", "60 FPS"],
+    [11, "IDS", "I", "Snort 3 / Suricata / Wazuh monitoring.", "https://github.com/Mahbodbe/snort3-windows", "DPI ACTIVE"],
+    [12, "GOOSE", "I", "IEC 61850 GOOSE / SCL analysis.", "https://github.com/Mahbodbe/goose-lab", "0x88B8 L2"],
+    [13, "CTRL", "I", "Control systems: PID, state-space.", "#typ", "CLOSED LOOP"],
+    [14, "VCC", "—", "Supply: Amirkabir University of Technology, B.Sc. EE (Control).", null, "+5.00 V AUT"]
   ];
   const g = document.getElementById("chip-pins");
   const tbody = document.querySelector("#pin-table tbody");
+  const probeName = document.getElementById("probeName");
+  const probeSig = document.getElementById("probeSig");
   const pitch = 40, top = 50;
 
-  PINS.forEach(([no, name, io, desc, href]) => {
+  PINS.forEach(([no, name, io, desc, href, sig]) => {
     const left = no <= 7;
     const idx = left ? no - 1 : 14 - no;
     const y = top + idx * pitch;
@@ -551,6 +617,13 @@
 
   const link = (no, on) => {
     document.querySelectorAll(`[data-pin="${no}"]`).forEach(n => n.classList.toggle("hot", on));
+    if (on) {
+      const p = PINS[Number(no) - 1];
+      if (p) { probeName.textContent = `PIN ${p[0]} (${p[1]})`; probeSig.textContent = p[5]; }
+    } else {
+      probeName.textContent = "Hover any pin";
+      probeSig.textContent = "READY";
+    }
   };
   document.querySelectorAll("[data-pin]").forEach(n => {
     n.addEventListener("mouseenter", () => link(n.dataset.pin, true));
@@ -643,6 +716,10 @@
     $("verdict").textContent = v;
   }
   input.addEventListener("input", update);
+  document.getElementById("tuneBtn").addEventListener("click", () => {
+    input.value = "0.71";
+    update();
+  });
   update();
 })();
 </script>
