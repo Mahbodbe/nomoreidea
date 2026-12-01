@@ -3,10 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>دیتاشیت MB-1384 — مهبد بمانی‌چم</title>
-<meta name="description" content="پورتفولیوی مهبد بمانی‌چم در قالب یک دیتاشیت تعاملی قطعات الکترونیک (MB-1384)." />
+<title>مهبد بمانی‌چم — دیتاشیت آزمایشگاهی MB-1384</title>
+<meta name="description" content="دفترچه آزمایشگاه و پورتفولیوی مهبد بمانی‌چم در قالب یک دیتاشیت تعاملی قطعات الکترونیک (MB-1384)." />
+<link rel="canonical" href="https://nomoreidea.ir/fa/" />
+<link rel="alternate" hreflang="en" href="https://nomoreidea.ir/" />
+<link rel="alternate" hreflang="fa" href="https://nomoreidea.ir/fa/" />
+<link rel="alternate" hreflang="x-default" href="https://nomoreidea.ir/" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Mahbod BemaniCham","alternateName":"مهبد بمانی‌چم","url":"https://nomoreidea.ir/fa/","sameAs":["https://github.com/Mahbodbe","https://www.linkedin.com/in/mahbod-bemanicham-048b252ab","https://t.me/Mb_Mb84"],"affiliation":{"@type":"CollegeOrUniversity","name":"Amirkabir University of Technology"}}}
+</script>
 <style>
   @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2")}
   @font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-sans-arabic-500.woff2") format("woff2")}
@@ -265,6 +272,14 @@
     .viewer .file { display: none; }
   }
 
+  /* live repo index */
+  .repo-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; margin: 0.5rem 0 0.7rem; }
+  .repo-search {
+    font-family: var(--f-body); font-size: 13px; padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule); background: #fff; color: var(--ink); min-width: 220px; border-radius: 2px;
+  }
+  .repo-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
@@ -288,10 +303,11 @@
     <a href="#ec">۶ مشخصات</a>
     <a href="#typ">۷ پاسخ پله</a>
     <a href="#order">۹ سفارش</a>
-    <a href="/fa/">← سایت اصلی</a>
+    <a href="#repos">۶.۱ ریپوها</a>
+    <a href="/classic/fa/">نسخه کلاسیک</a>
   </nav>
   <div class="viewer__right">
-    <a class="pill-link" href="/lab/" hreflang="en" lang="en">EN</a>
+    <a class="pill-link" href="/" hreflang="en" lang="en">EN</a>
     <button type="button" id="modeBtn">حالت: ۲۵°C</button>
     <button type="button" class="primary" onclick="window.print()">چاپ / PDF</button>
   </div>
@@ -463,16 +479,32 @@
         <caption>دمای آزمایشگاه ۲۵ درجه، شرایط میز کار امیرکبیر، مگر خلافش ذکر شده باشد.</caption>
         <thead><tr><th>پارامتر</th><th>شرایط تست</th><th class="num">مقدار</th><th>واحد</th><th>منبع</th></tr></thead>
         <tbody>
-          <tr><th scope="row">سناریوی تشخیص نفوذ اسکادای اثبات‌شده</th><td><span class="ltr">Snort 3, Suricata, OSSEC, Wazuh</span> — ترافیک زنده <span class="ltr">DNP3</span> موج نیرو</td><td class="num">4</td><td class="unit">scenarios</td><td><a href="/fa/#internships">یادداشت</a></td></tr>
-          <tr><th scope="row">آستانه تشخیص حمله <span class="ltr">SYN-flood</span></th><td>قاعده رفتاری تک‌منبع</td><td class="num">20 / 5</td><td class="unit">pkt / s</td><td><a href="/fa/#internships">یادداشت</a></td></tr>
-          <tr><th scope="row">تلاش ورود ناموفق همبسته‌شده</th><td>سامانه پایا-اسکادا، لایه شبکه و میزبان</td><td class="num">21</td><td class="unit">events</td><td><a href="/fa/#internships">یادداشت</a></td></tr>
+          <tr><th scope="row">سناریوی تشخیص نفوذ اسکادای اثبات‌شده</th><td><span class="ltr">Snort 3, Suricata, OSSEC, Wazuh</span> — ترافیک زنده <span class="ltr">DNP3</span> موج نیرو</td><td class="num">4</td><td class="unit">scenarios</td><td><a href="/classic/fa/#internships">یادداشت</a></td></tr>
+          <tr><th scope="row">آستانه تشخیص حمله <span class="ltr">SYN-flood</span></th><td>قاعده رفتاری تک‌منبع</td><td class="num">20 / 5</td><td class="unit">pkt / s</td><td><a href="/classic/fa/#internships">یادداشت</a></td></tr>
+          <tr><th scope="row">تلاش ورود ناموفق همبسته‌شده</th><td>سامانه پایا-اسکادا، لایه شبکه و میزبان</td><td class="num">21</td><td class="unit">events</td><td><a href="/classic/fa/#internships">یادداشت</a></td></tr>
           <tr><th scope="row">حجم گزارش کارآموزی</th><td>معماری و امنیت اسکادا در صنعت برق ایران</td><td class="num">189</td><td class="unit">pages</td><td>—</td></tr>
-          <tr><th scope="row">تصحیح خطای بیت در هر کلمه</th><td>پردازنده بسته <span class="ltr">VHDL</span>، کد همینگ، <span class="ltr">ModelSim</span></td><td class="num">1</td><td class="unit">bit</td><td><a href="https://github.com/Mahbodbe/HammingProject">مخزن</a></td></tr>
-          <tr><th scope="row">جایگاه پارکینگ پایش‌شده</th><td><span class="ltr">ESP32-S3</span>، سنسور دوگانه، گیت <span class="ltr">PID</span></td><td class="num">60</td><td class="unit">slots</td><td><a href="https://github.com/Mahbodbe/smart-parking">مخزن</a></td></tr>
+          <tr><th scope="row">تصحیح خطای بیت در هر کلمه</th><td>پردازنده بسته <span class="ltr">VHDL</span>، کد همینگ، <span class="ltr">ModelSim</span></td><td class="num">1</td><td class="unit">bit</td><td><a href="/fa/projects/hammingproject/">مطالعه موردی</a></td></tr>
+          <tr><th scope="row">جایگاه پارکینگ پایش‌شده</th><td><span class="ltr">ESP32-S3</span>، سنسور دوگانه، گیت <span class="ltr">PID</span></td><td class="num">60</td><td class="unit">slots</td><td><a href="/fa/projects/smart-parking/">مطالعه موردی</a></td></tr>
           <tr><th scope="row">شناسه فریم <span class="ltr">GOOSE</span></th><td>تحلیلگر <span class="ltr">IEC 61850</span> با پایتون</td><td class="num">0x88B8</td><td class="unit">hex</td><td><a href="https://github.com/Mahbodbe/goose-lab">مخزن</a></td></tr>
-          <tr><th scope="row">فصل‌های آموزشی <span class="ltr">Qt Deep Dive</span></th><td><span class="ltr">Qt 5/6, C++17/20</span>، دوزبانه فارسی/انگلیسی</td><td class="num">14</td><td class="unit">chapters</td><td><a href="https://github.com/Mahbodbe/Qt-Deep-Dive">مخزن</a></td></tr>
-          <tr><th scope="row">اجرای بومی <span class="ltr">Snort 3</span> روی ویندوز</th><td>محیط بیلد <span class="ltr">LibDAQ + Npcap</span></td><td class="num">1</td><td class="unit">toolchain</td><td><a href="https://github.com/Mahbodbe/snort3-windows">مخزن</a></td></tr>
+          <tr><th scope="row">فصل‌های آموزشی <span class="ltr">Qt Deep Dive</span></th><td><span class="ltr">Qt 5/6, C++17/20</span>، دوزبانه فارسی/انگلیسی</td><td class="num">14</td><td class="unit">chapters</td><td><a href="/fa/projects/qt-deep-dive/">مطالعه موردی</a></td></tr>
+          <tr><th scope="row">اجرای بومی <span class="ltr">Snort 3</span> روی ویندوز</th><td>محیط بیلد <span class="ltr">LibDAQ + Npcap</span></td><td class="num">1</td><td class="unit">toolchain</td><td><a href="/fa/projects/snort3-windows/">مطالعه موردی</a></td></tr>
           <tr><th scope="row">سابقه تدریسیاری (TA)</th><td>الکترومغناطیس (دکتر عسکرپور) و مدار منطقی (دکتر پورفرد)</td><td class="num">2</td><td class="unit">semesters</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="repos" aria-labelledby="h-repos">
+    <h2 id="h-repos"><span class="n">۶.۱</span> فهرست زنده ریپازیتوری‌های گیت‌هاب</h2>
+    <div class="repo-bar">
+      <input type="search" id="repoSearch" class="repo-search" placeholder="فیلتر ریپوها (مثلاً vhdl, qt, python)..." aria-label="فیلتر ریپازیتوری‌های گیت‌هاب" />
+      <span class="repo-meta" id="repoMeta">در حال خواندن /data/projects.json…</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>ریپازیتوری</th><th>توضیح</th><th>زبان</th><th class="num">ستاره</th></tr></thead>
+        <tbody id="repoBody">
+          <tr><td colspan="4" class="mono">در حال دریافت فهرست…</td></tr>
         </tbody>
       </table>
     </div>
@@ -745,6 +777,79 @@
     update();
   });
   update();
+
+  /* ── live github index ── */
+  const repoBody = document.getElementById("repoBody");
+  const repoMeta = document.getElementById("repoMeta");
+  const repoSearch = document.getElementById("repoSearch");
+  let allRepos = [];
+  let metaStats = { repos: "—", followers: "—" };
+
+  function renderRepos(q) {
+    const term = (q || "").trim().toLowerCase();
+    const list = allRepos.filter(r =>
+      !term ||
+      (r.name || "").toLowerCase().includes(term) ||
+      (r.description || "").toLowerCase().includes(term) ||
+      (r.language || "").toLowerCase().includes(term)
+    );
+    const totalStars = allRepos.reduce((s, r) => s + (r.stars || 0), 0);
+    repoMeta.textContent = `${list.length}/${allRepos.length} مورد · ${metaStats.repos} ریپوی عمومی · ${metaStats.followers} دنبال‌کننده · ${totalStars}★`;
+    repoBody.innerHTML = "";
+    if (!list.length) {
+      repoBody.innerHTML = `<tr><td colspan="4" class="mono">موردی پیدا نشد.</td></tr>`;
+      return;
+    }
+    for (const r of list) {
+      const tr = document.createElement("tr");
+      const nameTd = document.createElement("th");
+      nameTd.scope = "row";
+      nameTd.className = "mono";
+      const a = document.createElement("a");
+      a.href = r.url;
+      a.textContent = r.name;
+      nameTd.appendChild(a);
+      const descTd = document.createElement("td");
+      descTd.textContent = r.description || "—";
+      const langTd = document.createElement("td");
+      langTd.className = "mono";
+      langTd.textContent = r.language || "—";
+      const starTd = document.createElement("td");
+      starTd.className = "num";
+      starTd.textContent = String(r.stars || 0);
+      tr.append(nameTd, descTd, langTd, starTd);
+      repoBody.appendChild(tr);
+    }
+  }
+
+  repoSearch.addEventListener("input", () => renderRepos(repoSearch.value));
+
+  fetch("/data/projects.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && Array.isArray(d.repos)) {
+        allRepos = d.repos;
+        if (d.stats) metaStats = { repos: d.stats.repos ?? "—", followers: d.stats.followers ?? "—" };
+        renderRepos(repoSearch.value);
+      }
+      return fetch("https://api.github.com/users/Mahbodbe/repos?sort=updated&per_page=100");
+    })
+    .then(r => (r && r.ok) ? r.json() : null)
+    .then(live => {
+      if (Array.isArray(live) && live.length) {
+        allRepos = live.filter(r => !r.fork).map(r => ({
+          name: r.name,
+          description: r.description,
+          language: r.language,
+          stars: r.stargazers_count,
+          url: r.html_url
+        }));
+        renderRepos(repoSearch.value);
+      }
+    })
+    .catch(() => {
+      if (!allRepos.length) repoMeta.textContent = "حالت آفلاین · github.com/Mahbodbe";
+    });
 })();
 </script>
 </body>

@@ -3,10 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MB-1384 Datasheet — Mahbod BemaniCham</title>
-<meta name="description" content="Mahbod BemaniCham's engineering portfolio formatted as an interactive component datasheet (MB-1384)." />
+<title>Mahbod BemaniCham — MB-1384 Lab Datasheet</title>
+<meta name="description" content="Mahbod BemaniCham's engineering lab notebook and portfolio formatted as an interactive component datasheet (MB-1384)." />
+<link rel="canonical" href="https://nomoreidea.ir/" />
+<link rel="alternate" hreflang="en" href="https://nomoreidea.ir/" />
+<link rel="alternate" hreflang="fa" href="https://nomoreidea.ir/fa/" />
+<link rel="alternate" hreflang="x-default" href="https://nomoreidea.ir/" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Mahbod BemaniCham","alternateName":"مهبد بمانی‌چم","url":"https://nomoreidea.ir/","sameAs":["https://github.com/Mahbodbe","https://www.linkedin.com/in/mahbod-bemanicham-048b252ab","https://t.me/Mb_Mb84"],"affiliation":{"@type":"CollegeOrUniversity","name":"Amirkabir University of Technology"}}}
+</script>
 <style>
   @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations")}
   @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations")}
@@ -274,6 +281,14 @@
     .viewer .file { display: none; }
   }
 
+  /* live repo index */
+  .repo-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; margin: 0.5rem 0 0.7rem; }
+  .repo-search {
+    font-family: var(--f-mono); font-size: 12px; padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule); background: #fff; color: var(--ink); min-width: 220px; border-radius: 2px;
+  }
+  .repo-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
@@ -295,12 +310,13 @@
     <a href="#features">1 Features</a>
     <a href="#pins">4 Pins</a>
     <a href="#ec">6 Characteristics</a>
+    <a href="#repos">6.1 Repos</a>
     <a href="#typ">7 Step response</a>
     <a href="#order">9 Ordering</a>
-    <a href="/">← Main site</a>
+    <a href="/classic/">Classic view</a>
   </nav>
   <div class="viewer__right">
-    <a class="pill-link" href="/fa/lab/" hreflang="fa" lang="fa">فا</a>
+    <a class="pill-link" href="/fa/" hreflang="fa" lang="fa">فا</a>
     <button type="button" id="modeBtn" title="Toggle bench operating mode">Mode: 25°C</button>
     <button type="button" class="primary" onclick="window.print()">Print / PDF</button>
   </div>
@@ -472,16 +488,32 @@
         <caption>T<sub>A</sub> = 25 °C, AUT bench conditions, unless otherwise noted.</caption>
         <thead><tr><th>Parameter</th><th>Test conditions</th><th class="num">Typ</th><th>Unit</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><th scope="row">SCADA intrusion scenarios proven</th><td>Snort 3, Suricata, OSSEC, Wazuh — live DNP3, Modje Niroo lab</td><td class="num">4</td><td class="unit">scenarios</td><td><a href="/#internships">notes</a></td></tr>
-          <tr><th scope="row">SYN-flood detection threshold</th><td>Behavioural rule, single source</td><td class="num">20 / 5</td><td class="unit">pkt / s</td><td><a href="/#internships">notes</a></td></tr>
-          <tr><th scope="row">Failed logins correlated</th><td>Paya-SCADA, network + host layers</td><td class="num">21</td><td class="unit">events</td><td><a href="/#internships">notes</a></td></tr>
+          <tr><th scope="row">SCADA intrusion scenarios proven</th><td>Snort 3, Suricata, OSSEC, Wazuh — live DNP3, Modje Niroo lab</td><td class="num">4</td><td class="unit">scenarios</td><td><a href="/classic/#internships">notes</a></td></tr>
+          <tr><th scope="row">SYN-flood detection threshold</th><td>Behavioural rule, single source</td><td class="num">20 / 5</td><td class="unit">pkt / s</td><td><a href="/classic/#internships">notes</a></td></tr>
+          <tr><th scope="row">Failed logins correlated</th><td>Paya-SCADA, network + host layers</td><td class="num">21</td><td class="unit">events</td><td><a href="/classic/#internships">notes</a></td></tr>
           <tr><th scope="row">Field report length</th><td>SCADA architecture &amp; security, Iranian power grid</td><td class="num">189</td><td class="unit">pages</td><td>—</td></tr>
-          <tr><th scope="row">Bit errors corrected per word</th><td>VHDL packet processor, Hamming ECC, ModelSim</td><td class="num">1</td><td class="unit">bit</td><td><a href="https://github.com/Mahbodbe/HammingProject">repo</a></td></tr>
-          <tr><th scope="row">Parking slots monitored</th><td>ESP32-S3, dual-sensor occupancy, PID gate</td><td class="num">60</td><td class="unit">slots</td><td><a href="https://github.com/Mahbodbe/smart-parking">repo</a></td></tr>
+          <tr><th scope="row">Bit errors corrected per word</th><td>VHDL packet processor, Hamming ECC, ModelSim</td><td class="num">1</td><td class="unit">bit</td><td><a href="/projects/hammingproject/">case study</a></td></tr>
+          <tr><th scope="row">Parking slots monitored</th><td>ESP32-S3, dual-sensor occupancy, PID gate</td><td class="num">60</td><td class="unit">slots</td><td><a href="/projects/smart-parking/">case study</a></td></tr>
           <tr><th scope="row">GOOSE frame EtherType</th><td>IEC 61850 analyzer, Python / scapy</td><td class="num">0x88B8</td><td class="unit">hex</td><td><a href="https://github.com/Mahbodbe/goose-lab">repo</a></td></tr>
-          <tr><th scope="row">Qt study chapters</th><td>Qt 5/6, C++17/20, bilingual EN/FA</td><td class="num">14</td><td class="unit">chapters</td><td><a href="https://github.com/Mahbodbe/Qt-Deep-Dive">repo</a></td></tr>
-          <tr><th scope="row">Snort 3 on Windows</th><td>LibDAQ + Npcap reproducible build</td><td class="num">1</td><td class="unit">toolchain</td><td><a href="https://github.com/Mahbodbe/snort3-windows">repo</a></td></tr>
+          <tr><th scope="row">Qt study chapters</th><td>Qt 5/6, C++17/20, bilingual EN/FA</td><td class="num">14</td><td class="unit">chapters</td><td><a href="/projects/qt-deep-dive/">case study</a></td></tr>
+          <tr><th scope="row">Snort 3 on Windows</th><td>LibDAQ + Npcap reproducible build</td><td class="num">1</td><td class="unit">toolchain</td><td><a href="/projects/snort3-windows/">case study</a></td></tr>
           <tr><th scope="row">Teaching assistant semesters</th><td>Electromagnetics (Dr. Askarpour), Digital Logic (Dr. Pourfard)</td><td class="num">2</td><td class="unit">semesters</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="repos" aria-labelledby="h-repos">
+    <h2 id="h-repos"><span class="n">6.1</span> Live GitHub Index</h2>
+    <div class="repo-bar">
+      <input type="search" id="repoSearch" class="repo-search" placeholder="Filter repos (e.g. vhdl, qt, python)..." aria-label="Filter GitHub repositories" />
+      <span class="repo-meta" id="repoMeta">Loading /data/projects.json…</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Description</th><th>Lang</th><th class="num">Stars</th></tr></thead>
+        <tbody id="repoBody">
+          <tr><td colspan="4" class="mono">Fetching repository index…</td></tr>
         </tbody>
       </table>
     </div>
@@ -757,6 +789,79 @@
     update();
   });
   update();
+
+  /* ── live github index ── */
+  const repoBody = document.getElementById("repoBody");
+  const repoMeta = document.getElementById("repoMeta");
+  const repoSearch = document.getElementById("repoSearch");
+  let allRepos = [];
+  let metaStats = { repos: "—", followers: "—" };
+
+  function renderRepos(q) {
+    const term = (q || "").trim().toLowerCase();
+    const list = allRepos.filter(r =>
+      !term ||
+      (r.name || "").toLowerCase().includes(term) ||
+      (r.description || "").toLowerCase().includes(term) ||
+      (r.language || "").toLowerCase().includes(term)
+    );
+    const totalStars = allRepos.reduce((s, r) => s + (r.stars || 0), 0);
+    repoMeta.textContent = `${list.length}/${allRepos.length} shown · ${metaStats.repos} public repos · ${metaStats.followers} followers · ${totalStars}★`;
+    repoBody.innerHTML = "";
+    if (!list.length) {
+      repoBody.innerHTML = `<tr><td colspan="4" class="mono">No matching repositories.</td></tr>`;
+      return;
+    }
+    for (const r of list) {
+      const tr = document.createElement("tr");
+      const nameTd = document.createElement("th");
+      nameTd.scope = "row";
+      nameTd.className = "mono";
+      const a = document.createElement("a");
+      a.href = r.url;
+      a.textContent = r.name;
+      nameTd.appendChild(a);
+      const descTd = document.createElement("td");
+      descTd.textContent = r.description || "—";
+      const langTd = document.createElement("td");
+      langTd.className = "mono";
+      langTd.textContent = r.language || "—";
+      const starTd = document.createElement("td");
+      starTd.className = "num";
+      starTd.textContent = String(r.stars || 0);
+      tr.append(nameTd, descTd, langTd, starTd);
+      repoBody.appendChild(tr);
+    }
+  }
+
+  repoSearch.addEventListener("input", () => renderRepos(repoSearch.value));
+
+  fetch("/data/projects.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && Array.isArray(d.repos)) {
+        allRepos = d.repos;
+        if (d.stats) metaStats = { repos: d.stats.repos ?? "—", followers: d.stats.followers ?? "—" };
+        renderRepos(repoSearch.value);
+      }
+      return fetch("https://api.github.com/users/Mahbodbe/repos?sort=updated&per_page=100");
+    })
+    .then(r => (r && r.ok) ? r.json() : null)
+    .then(live => {
+      if (Array.isArray(live) && live.length) {
+        allRepos = live.filter(r => !r.fork).map(r => ({
+          name: r.name,
+          description: r.description,
+          language: r.language,
+          stars: r.stargazers_count,
+          url: r.html_url
+        }));
+        renderRepos(repoSearch.value);
+      }
+    })
+    .catch(() => {
+      if (!allRepos.length) repoMeta.textContent = "Offline fallback · see github.com/Mahbodbe";
+    });
 })();
 </script>
 </body>
