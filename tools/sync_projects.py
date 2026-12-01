@@ -104,16 +104,21 @@ def excerpt_from_readme(md: str, limit: int = 300) -> str:
 
 
 def _fingerprint(snap: dict) -> tuple:
-    """Compare only structural repo additions/removals and metadata, not volatile pushed_at/stars."""
+    """Compare structural repo metadata + stars/followers, ignoring volatile pushed_at/syncedAt."""
     repos = snap.get("repos") or []
+    stats = snap.get("stats") or {}
     return (
         snap.get("count"),
+        stats.get("repos"),
+        stats.get("followers"),
         tuple(
             (
                 r.get("id"),
                 r.get("name"),
                 r.get("description"),
                 r.get("language"),
+                r.get("stars", 0),
+                r.get("forks", 0),
                 tuple(r.get("topics") or ()),
                 bool(r.get("archived")),
                 r.get("homepage") or "",
