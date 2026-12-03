@@ -1,869 +1,401 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="cobalt">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mahbod BemaniCham — MB-1384 Lab Datasheet</title>
-<meta name="description" content="Mahbod BemaniCham's engineering lab notebook and portfolio formatted as an interactive component datasheet (MB-1384)." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mahbod BemaniCham — Electrical Engineering, Embedded, FPGA &amp; SCADA</title>
+<meta name="description" content="Mahbod BemaniCham, Electrical Engineering (Control) student at Amirkabir University of Technology. Projects in ESP32, VHDL/FPGA, SCADA security (Snort 3 / IEC 61850), Qt/C++, and web." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="author" content="Mahbod BemaniCham" />
 <link rel="canonical" href="https://nomoreidea.ir/" />
 <link rel="alternate" hreflang="en" href="https://nomoreidea.ir/" />
 <link rel="alternate" hreflang="fa" href="https://nomoreidea.ir/fa/" />
 <link rel="alternate" hreflang="x-default" href="https://nomoreidea.ir/" />
-<meta name="color-scheme" content="light" />
+<meta property="og:site_name" content="Mahbod BemaniCham" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mahbod BemaniCham — Electrical Engineering, Embedded, FPGA &amp; SCADA" />
+<meta property="og:description" content="Electrical Engineering @ AUT: ESP32, VHDL/FPGA, SCADA &amp; IDS security, Qt/C++, and web projects." />
+<meta property="og:url" content="https://nomoreidea.ir/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="fa_IR" />
+<meta property="og:image" content="https://nomoreidea.ir/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Portrait of Mahbod BemaniCham in Tehran" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mahbod BemaniCham — Electrical Engineering, Embedded, FPGA &amp; SCADA" />
+<meta name="twitter:description" content="Mahbod BemaniCham, Electrical Engineering (Control) student at Amirkabir University of Technology. Projects in ESP32, VHDL/FPGA, SCADA security (Snort 3 / IEC 61850), Qt/C++, and web." />
+<meta name="twitter:image" content="https://nomoreidea.ir/images/og-image.jpg" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#141824" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Mahbod BemaniCham","alternateName":"مهبد بمانی‌چم","url":"https://nomoreidea.ir/","sameAs":["https://github.com/Mahbodbe","https://www.linkedin.com/in/mahbod-bemanicham-048b252ab","https://t.me/Mb_Mb84"],"affiliation":{"@type":"CollegeOrUniversity","name":"Amirkabir University of Technology"}}}
-</script>
-<style>
-  @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations")}
-  @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations")}
-  @font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations")}
-
-  :root {
-    color-scheme: light;
-    --desk: #cfccc4;
-    --paper: #fbfaf6;
-    --ink: #121212;
-    --ink-2: #3b3b3b;
-    --ink-3: #6b6b6b;
-    --rule: #1a1a1a;
-    --hair: #c9c6bd;
-    --shade: #efede6;
-    --accent: #c8102e;
-    --accent-soft: #f6dfe2;
-    --f-head: "Space Grotesk", "Arial Narrow", system-ui, sans-serif;
-    --f-body: "Inter", system-ui, sans-serif;
-    --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    accent-color: var(--accent);
-  }
-
-  html { background: var(--desk); overflow-x: clip; scroll-behavior: smooth; }
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    overflow-x: clip;
-    font-family: var(--f-body);
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  ::selection { background: var(--accent); color: #fff; }
-
-  /* ── viewer chrome ── */
-  .viewer {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-    padding: 0.55rem 1.25rem;
-    background: #222326; color: #e8e8e8;
-    font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em;
-    border-bottom: 1px solid #111;
-  }
-  .viewer nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-  .viewer a { color: #e8e8e8; text-decoration: none; }
-  .viewer a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); }
-  .viewer__right { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  .viewer button, .viewer .pill-link {
-    font: inherit; color: #fff; background: #37393f; border: 1px solid #4d5058;
-    padding: 0.35rem 0.7rem; min-height: 32px; cursor: pointer; border-radius: 2px;
-    display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none;
-  }
-  .viewer button:hover, .viewer .pill-link:hover { border-color: #fff; color: #fff; }
-  .viewer button.primary { background: var(--accent); border-color: var(--accent); }
-  .viewer .file { opacity: 0.75; white-space: nowrap; }
-
-  /* ── the sheet ── */
-  .sheet {
-    position: relative;
-    max-width: 1040px;
-    margin: 2rem auto 4rem;
-    padding: 2.25rem 3rem 2.5rem;
-    background: var(--paper);
-    box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 24px 60px -24px rgba(0,0,0,.45);
-  }
-  .sheet + .sheet { margin-top: -2rem; }
-
-  .preview-band {
-    position: absolute; top: 0; right: 0;
-    background: var(--accent); color: #fff;
-    font-family: var(--f-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-    padding: 0.35rem 0.9rem;
-  }
-
-  /* running header */
-  .runhead {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1.5rem;
-    padding-bottom: 0.6rem; border-bottom: 3px solid var(--rule);
-    font-family: var(--f-mono); font-size: 11px; color: var(--ink-2);
-  }
-  .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--f-head); font-weight: 700; font-size: 17px; color: var(--ink); letter-spacing: -0.01em; }
-  .brand svg { width: 30px; height: 30px; }
-  .runhead .doc { text-align: center; }
-  .runhead .site { text-align: right; }
-
-  /* title block */
-  .title {
-    display: grid; grid-template-columns: auto 1fr; gap: 0 1.75rem; align-items: center;
-    padding: 1.4rem 0 1.2rem; border-bottom: 1px solid var(--rule);
-  }
-  .title > *, .front > *, .pins > *, .scope > * { min-width: 0; }
-  .partno {
-    font-family: var(--f-head); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.4rem);
-    line-height: 0.9; letter-spacing: -0.04em;
-  }
-  .partno small { display: block; margin-top: 0.4rem; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--accent); }
-  .title h1 {
-    margin: 0; font-family: var(--f-head); font-weight: 600; font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-    line-height: 1.15; letter-spacing: -0.015em;
-  }
-  .title h1 span { color: var(--ink-3); font-weight: 400; }
-
-  /* first-page two-column block */
-  .front {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.25rem;
-    padding-top: 1.4rem;
-  }
-  h2 {
-    display: flex; align-items: baseline; gap: 0.6rem;
-    margin: 0 0 0.6rem; padding-bottom: 0.3rem;
-    font-family: var(--f-head); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em;
-    border-bottom: 1px solid var(--rule);
-  }
-  h2 .n { font-family: var(--f-mono); font-size: 0.8rem; color: var(--accent); }
-  .section { margin-top: 2.2rem; }
-
-  ul.feat { margin: 0; padding: 0; list-style: none; }
-  ul.feat li { position: relative; padding-left: 1.1rem; margin-bottom: 0.38rem; }
-  ul.feat li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--accent); }
-  ul.feat li ul { margin: 0.25rem 0 0; padding: 0; list-style: none; }
-  ul.feat li ul li { padding-left: 1rem; color: var(--ink-2); font-size: 0.93em; margin-bottom: 0.15rem; }
-  ul.feat li ul li::before { width: 8px; height: 1px; top: 0.75em; background: var(--ink-3); }
-
-  .desc p { margin: 0 0 0.7rem; color: var(--ink-2); }
-  .desc p:first-child::first-letter { font-family: var(--f-head); font-weight: 700; font-size: 2.6em; float: left; line-height: 0.85; margin: 0.08em 0.1em 0 0; color: var(--ink); }
-
-  /* figures */
-  figure { margin: 0; }
-  .fig {
-    border: 1px solid var(--rule); background: #fff; padding: 0.9rem 1rem 0.7rem;
-  }
-  .fig svg { display: block; width: 100%; height: auto; }
-  figcaption {
-    margin-top: 0.5rem; font-size: 12.5px; color: var(--ink-2); text-align: center;
-  }
-  figcaption b { font-family: var(--f-head); color: var(--ink); }
-
-  .device {
-    display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: center;
-    border: 1px solid var(--hair); background: var(--shade); padding: 0.75rem;
-  }
-  .device__pic { position: relative; width: 120px; height: 150px; }
-  .device__pic img { width: 120px; height: 150px; object-fit: cover; object-position: center 25%; filter: grayscale(1) contrast(1.08); border: 1px solid var(--rule); background: #ddd; transition: filter .25s ease; }
-  .device__pic.is-smoking img { filter: grayscale(1) contrast(1.25) brightness(0.92); }
-  .smoke-plume { position: absolute; inset: -36px -12px auto -12px; height: 110px; pointer-events: none; overflow: visible; }
-  .smoke-puff {
-    position: absolute; bottom: 8px; left: 50%;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(180,180,180,0.85) 0%, rgba(120,120,120,0.35) 55%, transparent 75%);
-    opacity: 0; transform: translate(-50%, 0) scale(0.4);
-  }
-  .smoke-puff:nth-child(2) { left: 36%; width: 22px; height: 22px; }
-  .smoke-puff:nth-child(3) { left: 64%; width: 30px; height: 30px; }
-  .smoke-puff:nth-child(4) { left: 50%; width: 18px; height: 18px; background: radial-gradient(circle, rgba(200,16,46,0.55) 0%, rgba(160,160,160,0.35) 60%, transparent 80%); }
-  .device__pic.is-smoking .smoke-puff { animation: puffUp 1.5s cubic-bezier(.16,.84,.44,1) forwards; }
-  .device__pic.is-smoking .smoke-puff:nth-child(2) { animation-delay: .12s; }
-  .device__pic.is-smoking .smoke-puff:nth-child(3) { animation-delay: .24s; }
-  .device__pic.is-smoking .smoke-puff:nth-child(4) { animation-delay: .06s; }
-  @keyframes puffUp {
-    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.4); }
-    20%  { opacity: 0.95; }
-    100% { opacity: 0; transform: translate(-55%, -92px) scale(2.1); }
-  }
-  .device p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
-  .device p b { display: block; font-family: var(--f-head); font-size: 14px; color: var(--ink); margin-bottom: 0.2rem; }
-
-  /* bench status bar */
-  .bench-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-    margin-top: 1.1rem; padding: 0.55rem 0.8rem;
-    background: var(--shade); border: 1px solid var(--hair);
-    font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2);
-  }
-  .bench-bar strong { color: var(--ink); }
-  .bench-bar .smoke-btn {
-    font: inherit; font-size: 11px; padding: 0.28rem 0.65rem; cursor: pointer;
-    background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
-  }
-  .bench-bar .smoke-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* tables */
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  caption { caption-side: top; text-align: left; font-size: 12.5px; color: var(--ink-2); padding-bottom: 0.4rem; }
-  caption b { font-family: var(--f-head); color: var(--ink); }
-  thead th {
-    background: var(--ink); color: var(--paper);
-    font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    text-align: left; padding: 0.5rem 0.6rem;
-  }
-  tbody td, tbody th { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--hair); vertical-align: top; text-align: left; }
-  tbody th { font-weight: 600; }
-  tbody tr:nth-child(even) { background: color-mix(in oklab, var(--shade) 60%, transparent); }
-  tbody tr { transition: background-color .15s ease; }
-  tbody tr.hot, tbody tr:hover { background: var(--accent-soft); }
-  td.num, th.num { font-family: var(--f-mono); text-align: right; white-space: nowrap; }
-  td.unit { font-family: var(--f-mono); color: var(--ink-3); white-space: nowrap; }
-  td.mono, .mono { font-family: var(--f-mono); }
-  .tablewrap { overflow-x: auto; }
-  .note { font-size: 12px; color: var(--ink-3); margin-top: 0.45rem; }
-  sup { color: var(--accent); font-family: var(--f-mono); font-size: 0.7em; }
-
-  /* pin configuration */
-  .pins { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; align-items: start; }
-  .chip text { font-family: var(--f-mono); }
-  .chip .pin line { stroke: var(--ink); stroke-width: 3; }
-  .chip .pin text.lbl { font-size: 13px; font-weight: 600; fill: var(--ink); }
-  .chip .pin text.no { font-size: 11px; fill: var(--ink-3); }
-  .chip .pin rect.hit { fill: transparent; }
-  .chip .pin:hover line, .chip .pin.hot line { stroke: var(--accent); }
-  .chip .pin:hover text.lbl, .chip .pin.hot text.lbl { fill: var(--accent); }
-  .chip a { cursor: pointer; }
-  .probe-readout {
-    margin-top: 0.6rem; padding: 0.5rem 0.75rem;
-    background: #1b1b1b; color: #e2e8f0;
-    font-family: var(--f-mono); font-size: 11.5px; border-radius: 2px;
-    display: flex; justify-content: space-between; gap: 0.5rem; align-items: center;
-  }
-  .probe-readout b { color: #34d399; }
-
-  /* step response */
-  .scope { display: grid; grid-template-columns: minmax(0, 1fr) 225px; gap: 1rem; align-items: stretch; }
-  .readout { display: flex; flex-direction: column; gap: 0.55rem; border: 1px solid var(--rule); padding: 0.9rem; background: #fff; }
-  .readout label { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; }
-  .readout input[type=range] { width: 100%; min-height: 32px; }
-  .readout dl { margin: 0.2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.6rem; font-family: var(--f-mono); font-size: 12.5px; }
-  .readout dt { color: var(--ink-3); }
-  .readout dd { margin: 0; text-align: right; font-weight: 600; }
-  .tune-btn {
-    font-family: var(--f-mono); font-size: 11px; padding: 0.35rem 0.6rem; cursor: pointer; min-height: 44px;
-    background: var(--shade); color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
-  }
-  .viewer button, .smoke-btn { min-height: 44px; min-width: 44px; }
-  .tune-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .readout .verdict { margin-top: auto; padding-top: 0.6rem; border-top: 1px dashed var(--hair); font-size: 12.5px; color: var(--ink-2); }
-  .plot .grid line { stroke: #e3e1da; stroke-width: 1; }
-  .plot .axis line, .plot .axis path { stroke: var(--ink); stroke-width: 1.2; }
-  .plot text { font-family: var(--f-mono); font-size: 11px; fill: var(--ink-3); }
-  .plot .band { fill: var(--accent-soft); opacity: 0.6; }
-  .plot .ref { stroke: var(--ink); stroke-dasharray: 4 4; stroke-width: 1; }
-  .plot .curve { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
-  .plot .ghost { fill: none; stroke: #b9b6ad; stroke-width: 1.2; }
-  .plot .mark { fill: var(--accent); }
-
-  /* footer */
-  .runfoot {
-    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    margin-top: 2.2rem; padding-top: 0.55rem; border-top: 1px solid var(--rule);
-    font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
-  }
-  .notice { font-size: 12px; color: var(--ink-2); columns: 2; column-gap: 2rem; }
-  .notice p { margin: 0 0 0.6rem; break-inside: avoid; }
-
-  /* responsive */
-  @media (max-width: 820px) {
-    .sheet { margin: 0; padding: 1.5rem 1.1rem 2rem; box-shadow: none; }
-    .runhead { grid-template-columns: 1fr; gap: 0.3rem; }
-    .runhead .doc, .runhead .site { text-align: left; }
-    .title { grid-template-columns: 1fr; gap: 0.8rem; }
-    .front, .pins, .scope { grid-template-columns: 1fr; }
-    .notice { columns: 1; }
-    .viewer .file { display: none; }
-  }
-
-  /* live repo index */
-  .repo-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; margin: 0.5rem 0 0.7rem; }
-  .repo-search {
-    font-family: var(--f-mono); font-size: 12px; padding: 0.35rem 0.6rem;
-    border: 1px solid var(--rule); background: #fff; color: var(--ink); min-width: 220px; border-radius: 2px;
-  }
-  .repo-meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-
-  @media print {
-    html, body { background: #fff; }
-    .viewer, .readout input, .bench-bar, .tune-btn, .probe-readout { display: none; }
-    .sheet { box-shadow: none; margin: 0; max-width: none; padding: 0; }
-    .preview-band { display: none; }
-    .section { break-inside: avoid; }
-  }
-</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/icons/icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("site_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/css/fonts.css?v=5f127a23" />
+<link rel="stylesheet" href="/css/tokens.css?v=dcd2107b" />
+<link rel="stylesheet" href="/css/site.css?v=d782ae31" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nomoreidea.ir/#website", "url": "https://nomoreidea.ir/", "name": "Mahbod BemaniCham", "alternateName": "مهبد بمانی‌چم", "inLanguage": ["en", "fa"], "publisher": {"@id": "https://nomoreidea.ir/#person"}}, {"@type": "ProfilePage", "@id": "https://nomoreidea.ir/#profile", "url": "https://nomoreidea.ir/", "name": "Mahbod BemaniCham — Electrical Engineering, Embedded, FPGA & SCADA", "description": "Mahbod BemaniCham, Electrical Engineering (Control) student at Amirkabir University of Technology. Projects in ESP32, VHDL/FPGA, SCADA security (Snort 3 / IEC 61850), Qt/C++, and web.", "inLanguage": "en", "dateCreated": "2025-01-01T00:00:00+03:30", "dateModified": "2026-12-03T00:00:00+03:30", "isPartOf": {"@id": "https://nomoreidea.ir/#website"}, "mainEntity": {"@type": "Person", "@id": "https://nomoreidea.ir/#person", "name": "Mahbod BemaniCham", "alternateName": "Mahbodbe", "identifier": "Mahbodbe", "url": "https://nomoreidea.ir/", "image": "https://nomoreidea.ir/images/mahbod.jpg", "jobTitle": "Electrical Engineering Student (Control Systems)", "description": "Mahbod BemaniCham, Electrical Engineering (Control) student at Amirkabir University of Technology. Projects in ESP32, VHDL/FPGA, SCADA security (Snort 3 / IEC 61850), Qt/C++, and web.", "address": {"@type": "PostalAddress", "addressLocality": "Tehran", "addressCountry": "IR"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amirkabir University of Technology", "alternateName": ["Tehran Polytechnic", "دانشگاه صنعتی امیرکبیر"]}, "sameAs": ["https://github.com/Mahbodbe", "https://www.linkedin.com/in/mahbod-bemanicham-048b252ab", "https://t.me/Mb_Mb84"], "knowsAbout": ["Embedded Systems", "Digital Design", "FPGA", "VHDL", "ESP32", "Control Systems", "SCADA", "IEC 61850", "DNP3", "Snort 3", "Suricata", "Wazuh", "OT Security", "Qt", "Django"]}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nomoreidea.ir/images/og-image.jpg"}}]}</script>
 </head>
-<body>
 
-<header class="viewer">
-  <span class="file">MB-1384_datasheet_rev05.pdf — 100%</span>
-  <nav aria-label="Datasheet sections">
-    <a href="#features">1 Features</a>
-    <a href="#pins">4 Pins</a>
-    <a href="#ec">6 Characteristics</a>
-    <a href="#repos">6.1 Repos</a>
-    <a href="#typ">7 Step response</a>
-    <a href="#order">9 Ordering</a>
-    <a href="/classic/">Classic view</a>
-  </nav>
-  <div class="viewer__right">
-    <a class="pill-link" href="/fa/" hreflang="fa" lang="fa">فا</a>
-    <button type="button" id="modeBtn" title="Toggle bench operating mode">Mode: 25°C</button>
-    <button type="button" class="primary" onclick="window.print()">Print / PDF</button>
+<body class="">
+<a class="skip" href="#work" data-i18n="skip_to_index">Skip to projects</a>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav">
+  <div class="shell nav__inner">
+    <a class="wordmark" href="#top"><span data-i18n="brand">Mahbod BemaniCham</span><span class="wordmark__dot" aria-hidden="true"></span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="nav__link" href="#work"><span class="nav__num" aria-hidden="true">01</span><span data-i18n="nav_work">Projects</span></a>
+      <a class="nav__link" href="#stack"><span class="nav__num" aria-hidden="true">02</span><span data-i18n="nav_stack">Skills</span></a>
+      <a class="nav__link" href="#about"><span class="nav__num" aria-hidden="true">03</span><span data-i18n="nav_about">About</span></a>
+      <a class="nav__link" href="#internships"><span class="nav__num" aria-hidden="true">04</span><span data-i18n="nav_internship">Internship</span></a>
+      <a class="nav__link" href="#webdesigns"><span class="nav__num" aria-hidden="true">05</span><span data-i18n="nav_web">Web</span></a>
+      <a class="nav__link" href="#contact"><span class="nav__num" aria-hidden="true">06</span><span data-i18n="nav_contact">Contact</span></a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="palBtn" type="button" aria-label="Open command palette" title="Ctrl K"><span aria-hidden="true">⌘</span></button>
+      <button class="icon-btn" id="termBtn" type="button" aria-label="Open terminal" title="~"><span aria-hidden="true">&gt;_</span></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cycle color theme" title="T"><span aria-hidden="true">◑</span></button>
+      <a class="lang-toggle" id="langToggle" href="/fa/" hreflang="fa" lang="fa" data-i18n-aria="switch_language" aria-label="Switch language">
+        <span class="lang-opt is-active" data-l="en">EN</span><span class="lang-sep">/</span><span class="lang-opt" data-l="fa">فا</span>
+      </a>
+    </div>
   </div>
 </header>
 
-<main>
-<article class="sheet" aria-labelledby="doc-title">
-  <span class="preview-band" id="revBadge">DATASHEET EDITION</span>
+<main id="top">
 
-  <div class="runhead">
-    <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4 L27 16 L5 28 Z" fill="none" stroke="#121212" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 11 h5 M10.5 8.5 v5 M8 21 h5" stroke="#c8102e" stroke-width="2"/></svg>
-      nomoreidea
+  <!-- hero -->
+  <section class="band hero">
+    <div class="shell">
+      <div class="status-row">
+        <span class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="status_open">Available for projects & collaborations</span></span>
+        <span class="clock" aria-hidden="true"><span>TEH</span><span id="tehranClock">--:--:--</span></span>
+      </div>
+      <div class="hero__grid">
+        <div class="hero__col">
+          <p class="hero__eyebrow label" data-i18n="hero_eyebrow">AUT · Electrical Engineering · Control</p>
+          <h1 class="hero__display" data-i18n="hero_title">Hi, I'm <em>Mahbod</em>.</h1>
+          <p class="hero__lede" data-i18n="hero_lede">Electrical engineering undergrad at Amirkabir University of Technology (Tehran Polytechnic), majoring in control systems. I write ESP32 firmware, design digital logic in VHDL, build Qt/C++ desktop apps, and spent summer 2026 at Modje Niroo R&D testing SCADA intrusion detection.</p>
+          <div class="hero__meta">
+            <span class="label" data-i18n="meta_loc">Tehran, Iran</span>
+            <span class="label" data-i18n="meta_degree">B.Sc. Electrical Engineering · Control</span>
+          </div>
+          <div class="hero__actions">
+            <a class="btn-solid" href="#work"><span data-i18n="view_index">See my projects</span> <span aria-hidden="true">↓</span></a>
+            <a class="cta-type" href="/lab/"><span data-i18n="datasheet_btn">Datasheet (MB-1384)</span> <span aria-hidden="true">↗</span></a>
+            <a class="cta-type" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="cta-type" href="/resume/Mahbod-BemaniCham-Resume.pdf" data-resume hidden download><span data-i18n="resume_btn">Resume PDF</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero__aside">
+          <figure class="hero__portrait">
+            <img class="hero__img" src="/images/mahbod.webp" width="720" height="960" alt="Portrait of Mahbod BemaniCham in Tehran" fetchpriority="high" decoding="async" />
+            <figcaption data-i18n="hero_caption">Tehran · AUT Electrical Engineering</figcaption>
+          </figure>
+          <nav class="nb-card quick-index" aria-label="Quick index">
+            <p class="quick-index__head label" data-i18n="index_heading">On this page</p>
+            <ol class="quick-index__list">
+              <li><a href="/lab/"><span data-i18n="index_00">Datasheet mode (MB-1384)</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">00</span></a></li>
+              <li><a href="#featured"><span data-i18n="index_01">Selected projects</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">01</span></a></li>
+              <li><a href="#work"><span data-i18n="index_02">All GitHub repos</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">02</span></a></li>
+              <li><a href="#internships"><span data-i18n="index_03">Modje Niroo internship</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">03</span></a></li>
+              <li><a href="#webdesigns"><span data-i18n="index_04">Web projects</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">04</span></a></li>
+              <li><a href="#contact"><span data-i18n="index_05">Contact</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">05</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="stats reveal" id="stats">
+        <div class="stats__cell"><span class="stats__num" id="statRepos">17</span><span class="label" data-i18n="count_repos">Public repos</span></div>
+        <div class="stats__cell"><span class="stats__num" id="statStars">6</span><span class="label" data-i18n="count_stars">Stars</span></div>
+        <div class="stats__cell"><span class="stats__num" id="statFollowers">3</span><span class="label" data-i18n="count_followers">Followers</span></div>
+        <div class="stats__cell"><span class="stats__num" id="statSince">2023</span><span class="label" data-i18n="count_since">On GitHub since</span></div>
+      </div>
     </div>
-    <div class="doc">SLMB1384E – APRIL 2023 – REVISED NOVEMBER 2026</div>
-    <div class="site"><a href="https://nomoreidea.ir">www.nomoreidea.ir</a></div>
+  </section>
+
+  <!-- capabilities -->
+  <div class="band caps" role="presentation">
+    <ul class="shell">
+      <li>ESP32-S3</li><li>VHDL / FPGA</li><li>C / C++23</li><li>Qt 5·6</li><li>Python</li><li>SCADA</li>
+      <li>IEC 61850</li><li>DNP3</li><li>Snort 3 / Suricata</li><li>Wazuh</li><li>Django</li><li>Git</li>
+    </ul>
   </div>
 
-  <div class="title">
-    <div class="partno">MB-1384<small>CONTROL-SYSTEMS GRADE</small></div>
-    <h1 id="doc-title">Electrical Engineer, Silicon-to-Interface, with Field-Validated SCADA Security <span>— Mahbod BemaniCham</span></h1>
-  </div>
-
-  <div class="bench-bar">
-    <span>BENCH STATUS: <strong id="benchStatus">Magic smoke 100% contained · Lab tea level: Nominal</strong></span>
-    <button type="button" class="smoke-btn" id="smokeBtn">Run Smoke Test</button>
-  </div>
-
-  <div class="front">
-    <section id="features" aria-labelledby="h-feat">
-      <h2 id="h-feat"><span class="n">1</span> Features</h2>
-      <ul class="feat">
-        <li>Full vertical coverage
-          <ul>
-            <li>VHDL / FPGA RTL design</li>
-            <li>ESP32-S3 and ATmega32 firmware</li>
-            <li>Qt/C++ desktop and Django / Next.js web</li>
-          </ul>
-        </li>
-        <li>Control-systems grade: PID, state-space, modern control</li>
-        <li>Field-validated IDS chain on live DNP3 traffic: Snort 3, Suricata, OSSEC, Wazuh</li>
-        <li>Protocol support: IEC 61850 (GOOSE / SCL), DNP3, IEC 60870-5-104, Modbus</li>
-        <li>Bilingual technical output: English / Persian</li>
-        <li>Low-latency interface via Telegram (no webhook required)</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-app">
-      <h2 id="h-app"><span class="n">2</span> Applications</h2>
-      <ul class="feat">
-        <li>Substation automation and SCADA / OT security</li>
-        <li>Embedded instrumentation and data acquisition</li>
-        <li>Cable-driven parallel robots — impedance / admittance control</li>
-        <li>Engineering desktop tools (Qt / C++)</li>
-        <li>Teaching and technical writing</li>
-      </ul>
-      <div class="device" style="margin-top:1.1rem">
-        <div class="device__pic" id="devicePic">
-          <img src="/images/mahbod.webp" width="120" height="150" alt="Portrait of Mahbod BemaniCham" loading="eager" decoding="async" />
-          <div class="smoke-plume" aria-hidden="true">
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-          </div>
-        </div>
-        <p><b>Device image</b>Actual device, Tehran. Not to scale. Package: B.Sc. Electrical Engineering (Control), Amirkabir University of Technology.</p>
+  <!-- featured projects (own pages) -->
+  <section class="band section" id="featured">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="featured_title">Selected projects</h2>
+        <p class="section__note" data-i18n="featured_note">Four repositories worth opening first. Each page explains what it does, what it runs on, and what I worked on.</p>
+      </header>
+      <div class="pgrid pgrid--featured">
+        <a class="pcard pcard--page" href="/projects/smart-parking/"><div class="pcard__top"><span class="pcard__name">Smart Parking: ESP32 Data Acquisition &amp; Gate Control</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">An end-to-end instrumentation and control system for multi-storey parking: dual-sensor occupancy, a PID-tuned barrier gate, two-factor vehicle authentication, and a live web dashboard.</p><ul class="pcard__topics"><li>ESP32-S3</li><li>C++</li><li>Python</li><li>SQLite / PostgreSQL</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Embedded / IoT</span><span class="pcard__spacer"></span><span>Open notes</span></div></a>
+        <a class="pcard pcard--page" href="/projects/hammingproject/"><div class="pcard__top"><span class="pcard__name">Hardware Packet Processor with Hamming ECC in VHDL</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">A modular RTL packet processor that ingests serial frames, corrects single-bit errors on the fly with a hardware Hamming decoder, and executes packet operations through a parameterised ALU and FSM control unit.</p><ul class="pcard__topics"><li>VHDL</li><li>FPGA</li><li>ModelSim</li><li>RTL Design</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Digital Design / FPGA</span><span class="pcard__spacer"></span><span>Open notes</span></div></a>
+        <a class="pcard pcard--page" href="/projects/qt-deep-dive/"><div class="pcard__top"><span class="pcard__name">Qt Deep Dive: Production Desktop Architecture Chapter by Chapter</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">A structured 14-chapter engineering series on Qt 5/6 and modern C++.</p><ul class="pcard__topics"><li>Qt 5/6</li><li>C++17/20</li><li>QSS</li><li>SQLite</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Desktop Software</span><span class="pcard__spacer"></span><span>Open notes</span></div></a>
+        <a class="pcard pcard--page" href="/projects/snort3-windows/"><div class="pcard__top"><span class="pcard__name">Snort 3 &amp; LibDAQ Integration on Windows</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">A reproducible Windows build and integration environment for Snort 3 and LibDAQ — born out of SCADA intrusion-detection lab work where running modern deep packet inspection natively on Windows workstations mattered.</p><ul class="pcard__topics"><li>Snort 3</li><li>LibDAQ</li><li>Npcap</li><li>Windows</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Network Security / IDS</span><span class="pcard__spacer"></span><span>Open notes</span></div></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="desc" aria-labelledby="h-desc">
-      <h2 id="h-desc"><span class="n">3</span> Description</h2>
-      <p>The MB-1384 is an electrical engineering student at Amirkabir University of Technology (Tehran Polytechnic), majoring in control systems. It operates across the full signal path: digital logic in VHDL, ESP32 firmware, SCADA network security, and the Qt or web software that operators actually touch.</p>
-      <p>In summer 2026 the device was characterised at Modje Niroo R&amp;D, where it mapped the SCADA chain of Iran's power grid and proved four intrusion-detection scenarios on live traffic. Every specification on this sheet links to source code or a running deployment.</p>
-    </section>
-
-    <figure aria-labelledby="cap-loop">
-      <div class="fig">
-        <svg viewBox="0 0 460 230" role="img" aria-label="Closed-loop block diagram: reference, summing junction, Decide block, Act block, output, with Sense block in the feedback path">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#121212"/></marker></defs>
-          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#121212">
-            <text x="8" y="66">r(t)</text>
-            <line x1="8" y1="76" x2="58" y2="76" stroke="#121212" stroke-width="1.4" marker-end="url(#ar)"/>
-            <circle cx="72" cy="76" r="13" fill="#fff" stroke="#121212" stroke-width="1.4"/>
-            <text x="66" y="80" font-size="13">Σ</text>
-            <text x="52" y="102" fill="#c8102e" font-size="13">−</text>
-            <line x1="85" y1="76" x2="118" y2="76" stroke="#121212" stroke-width="1.4" marker-end="url(#ar)"/>
-            <rect x="120" y="48" width="118" height="56" fill="#fff" stroke="#121212" stroke-width="1.6"/>
-            <text x="132" y="68" font-weight="700" font-size="12">DECIDE  C(s)</text>
-            <text x="132" y="84" fill="#6b6b6b">VHDL · C/C++</text>
-            <text x="132" y="97" fill="#6b6b6b">control laws</text>
-            <line x1="238" y1="76" x2="276" y2="76" stroke="#121212" stroke-width="1.4" marker-end="url(#ar)"/>
-            <rect x="278" y="48" width="118" height="56" fill="#121212"/>
-            <text x="290" y="68" font-weight="700" font-size="12" fill="#fbfaf6">ACT  P(s)</text>
-            <text x="290" y="84" fill="#cfccc4">ESP32 · firmware</text>
-            <text x="290" y="97" fill="#cfccc4">Qt · web UI</text>
-            <line x1="396" y1="76" x2="450" y2="76" stroke="#121212" stroke-width="1.4" marker-end="url(#ar)"/>
-            <text x="420" y="66">y(t)</text>
-            <polyline points="425,76 425,176 300,176" fill="none" stroke="#c8102e" stroke-width="1.4" marker-end="url(#ar)"/>
-            <rect x="180" y="150" width="118" height="52" fill="#fff" stroke="#c8102e" stroke-width="1.6"/>
-            <text x="192" y="170" font-weight="700" font-size="12" fill="#c8102e">SENSE  H(s)</text>
-            <text x="192" y="186" fill="#6b6b6b">sensors · IDS</text>
-            <polyline points="180,176 72,176 72,92" fill="none" stroke="#c8102e" stroke-width="1.4" marker-end="url(#ar)"/>
-            <text x="126" y="196" text-anchor="middle" fill="#c8102e" font-size="9.5">measure, don't assume</text>
-          </g>
-        </svg>
-      </div>
-      <figcaption id="cap-loop"><b>Figure 3-1.</b> Simplified schematic. Every project closes the loop on real hardware.</figcaption>
-    </figure>
-  </div>
-
-  <div class="runfoot"><span>Submit Documentation Feedback via Telegram</span><span>Copyright © 2026, Mahbod BemaniCham</span><span>1</span></div>
-</article>
-
-<article class="sheet">
-  <section class="section" id="pins" aria-labelledby="h-pins" style="margin-top:0">
-    <h2 id="h-pins"><span class="n">4</span> Pin Configuration and Functions</h2>
-    <div class="pins">
-      <figure>
-        <div class="fig">
-          <svg class="chip" viewBox="0 0 600 340" role="img" aria-label="DIP-14 package top view with labelled pins">
-            <rect x="200" y="20" width="200" height="300" rx="4" fill="#1b1b1b"/>
-            <path d="M282 20 a18 18 0 0 0 36 0" fill="#fbfaf6"/>
-            <circle cx="224" cy="46" r="6" fill="#4a4a4a"/>
-            <text x="300" y="160" text-anchor="middle" fill="#fbfaf6" font-size="22" font-weight="700" transform="rotate(-90 300 170)">MB-1384</text>
-            <text x="330" y="172" text-anchor="middle" fill="#9a978f" font-size="11" transform="rotate(-90 330 172)">DIP-14 · TOP VIEW</text>
-            <g id="chip-pins"></g>
-          </svg>
-          <div class="probe-readout">
-            <span>LOGIC PROBE: <strong id="probeName">Hover any pin</strong></span>
-            <b id="probeSig">READY</b>
-          </div>
+  <!-- live project index -->
+  <section class="band section" id="work">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="work_title">All GitHub repositories</h2>
+        <p class="section__note" data-i18n="work_note">Pulled directly from my GitHub account. Filter by topic or search by language and name.</p>
+        <span class="badge-live is-off" id="liveBadge"><i aria-hidden="true"></i><span id="liveBadgeText" data-i18n="badge_syncing">syncing…</span></span>
+      </header>
+      <div class="toolbar">
+        <div class="toolbar__search">
+          <input id="projSearch" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Search repos, topics, languages…" aria-label="Search projects" data-i18n-ph="search_ph" />
+          <kbd class="kbd" aria-hidden="true">/</kbd>
         </div>
-        <figcaption><b>Figure 4-1.</b> N Package, 14-Pin PDIP (Top View). Hover to probe, click to open.</figcaption>
-      </figure>
-      <div class="tablewrap">
-        <table id="pin-table">
-          <caption><b>Table 4-1.</b> Pin Functions</caption>
-          <thead><tr><th class="num">No.</th><th>Name</th><th>I/O</th><th>Description</th></tr></thead>
-          <tbody></tbody>
+        <label class="toolbar__sort">
+          <span class="label" data-i18n="sort_label">sort</span>
+          <select id="projSort" aria-label="Sort projects">
+            <option value="pushed" data-i18n="sort_pushed">Recently updated</option>
+            <option value="stars" data-i18n="sort_stars">Most starred</option>
+            <option value="name" data-i18n="sort_name">Name A→Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="projChips"></div>
+      <div class="pgrid" id="projectGrid" aria-live="polite">
+        <a class="pcard" href="https://github.com/Mahbodbe/smart-parking" target="_blank" rel="noreferrer" data-repo="Mahbodbe/smart-parking" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">smart-parking <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Course: Instrumentation and Measurement Institution: Amirkabir University of Technology (Tehran Polytechnic) — Department of Electrical Engineering</p><ul class="pcard__topics"><li>embedded</li><li>esp32</li><li>iot</li><li>smart-parking</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/HammingProject" target="_blank" rel="noreferrer" data-repo="Mahbodbe/HammingProject" style="--lang-dot:#adb2cb"><div class="pcard__top"><span class="pcard__name">HammingProject <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">A robust, modular, and fully verifiable VHDL Hardware Packet Processor Engine designed for digital communication pipelines. This system integrates an asynchronous-to-synchronous protocol interface, data serialization layers, an execution Arithmetic Logic Unit (ALU), memory registers, and an…</p><ul class="pcard__topics"><li>digital-design</li><li>error-correction</li><li>fpga</li><li>vhdl</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>VHDL</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/Qt-Deep-Dive" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Qt-Deep-Dive" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">Qt-Deep-Dive <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">From core widgets, cross-platform hardware monitors, and custom QSS dark styling to model/view databases, multi-threading, IPC, plugins, and Qt Quick animations.</p><ul class="pcard__topics"><li>cpp</li><li>qml</li><li>qt</li><li>tutorial</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-01</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/snort3-windows" target="_blank" rel="noreferrer" data-repo="Mahbodbe/snort3-windows"><div class="pcard__top"><span class="pcard__name">snort3-windows <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Persian documentation</p><ul class="pcard__topics"><li>ids</li><li>libdaq</li><li>network-security</li><li>npcap</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-16</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/Mahbodbe" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Mahbodbe"><div class="pcard__top"><span class="pcard__name">Mahbodbe </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Hi, I&#x27;m Mahbod — an Electrical Engineering undergrad (Control Systems) at Amirkabir University of Technology (AUT). Most of my repos are coursework, lab notes, and side projects I built to learn how things work under the hood: microcontrollers, VHDL/FPGA, Qt/C++, and SCADA/IDS basics.</p><ul class="pcard__topics"><li>profile</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-12-01</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/spotify-bot" target="_blank" rel="noreferrer" data-repo="Mahbodbe/spotify-bot" style="--lang-dot:#3572A5"><div class="pcard__top"><span class="pcard__name">spotify-bot </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">title: Spotify Telegram Bot emoji: 🎵 colorFrom: green colorTo: blue sdk: docker app_port: 7860</p><ul class="pcard__topics"><li>docker</li><li>python</li><li>spotify</li><li>telegram-bot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Python</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-11-26</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/Logic-Circuit-C" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Logic-Circuit-C" style="--lang-dot:#6E4C13"><div class="pcard__top"><span class="pcard__name">Logic-Circuit-C </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">ATmega32 firmware exercises and mini-projects in C — written while learning embedded C, with Proteus simulations alongside the code.</p><ul class="pcard__topics"><li>atmega32</li><li>avr</li><li>embedded-c</li><li>proteus</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Assembly</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/VHDL-Learning-Project" target="_blank" rel="noreferrer" data-repo="Mahbodbe/VHDL-Learning-Project" style="--lang-dot:#e34c26"><div class="pcard__top"><span class="pcard__name">VHDL-Learning-Project </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Welcome to this repository! This project serves as a comprehensive learning journey into digital logic design and hardware description languages.</p><ul class="pcard__topics"><li>digital-logic</li><li>fpga</li><li>modelsim</li><li>vhdl</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>HTML</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/Learning-Qt" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Learning-Qt" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">Learning-Qt </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Primary Reference: Getting Started with Qt 5 by Benjamin Baka Author: Mahbod BemaniCham (@Mahbodbe)</p><ul class="pcard__topics"><li>cpp</li><li>gui</li><li>qt</li><li>qt-creator</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/DoorLock" target="_blank" rel="noreferrer" data-repo="Mahbodbe/DoorLock" style="--lang-dot:#6E4C13"><div class="pcard__top"><span class="pcard__name">DoorLock </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Welcome to this repository! This project is a smart security and door lock system developed using various electronic modules. The goal of this project is to create a seamless, secure access system featuring user authentication and motion detection.</p><ul class="pcard__topics"><li>arduino</li><li>embedded</li><li>esp32</li><li>iot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Assembly</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/AP1405" target="_blank" rel="noreferrer" data-repo="Mahbodbe/AP1405" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">AP1405 </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">این مخزن (Repository) شامل کدهای منبع، تمرین‌ها و پروژه‌های درس برنامه‌نویسی پیشرفته است که در نیم‌سال دوم سال تحصیلی ۱۴۰۵-۱۴۰۴ (ترم زوج) در دانشکده مهندسی برق دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران) ارائه می‌شود. در این دوره، مفاهیم پیشرفته برنامه‌نویسی با استفاده از دو زبان $C++23$ و Python…</p><ul class="pcard__topics"><li>algorithms</li><li>cpp</li><li>python</li><li>university-course</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-05</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/goose-lab" target="_blank" rel="noreferrer" data-repo="Mahbodbe/goose-lab"><div class="pcard__top"><span class="pcard__name">goose-lab </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">🚧 Status: just getting started. This repo is a fresh scaffold — folders, docs and roadmap are in place, the implementation is ahead of us. Follow along as it grows.</p><ul class="pcard__topics"><li>goose</li><li>iec61850</li><li>python</li><li>scada</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-09-04</span></div></a>
+        <a class="pcard" href="https://github.com/Mahbodbe/sale-bot" target="_blank" rel="noreferrer" data-repo="Mahbodbe/sale-bot" style="--lang-dot:#3572A5"><div class="pcard__top"><span class="pcard__name">sale-bot </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Telegram sales accounting for Persian craft &amp; event sellers</p><ul class="pcard__topics"><li>python</li><li>telegram-bot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Python</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>updated 2026-08-28</span></div></a>
+      </div>
+      <p class="sync-note label" id="syncNote">synced from GitHub · 2026-12-03</p>
+    </div>
+  </section>
+
+  <!-- background -->
+  <section class="plate">
+    <div class="shell">
+      <div class="plate__inner">
+        <span class="plate__label" data-i18n="plate_label">Right now</span>
+        <p class="plate__claim" data-i18n="plate_claim">I prefer testing on real hardware over guessing in simulation. <em>If it works on the bench, it ships.</em></p>
+        <dl class="plate__grid">
+          <div class="plate__row"><dt data-i18n="studying">University</dt><dd data-i18n="studying_value">B.Sc. Electrical Engineering (Control), Amirkabir University of Technology</dd></div>
+          <div class="plate__row"><dt data-i18n="ta">Teaching</dt><dd data-i18n="ta_value">TA for Electromagnetics (Dr. Askarpour) and Digital Logic Design (Dr. Pourfard)</dd></div>
+          <div class="plate__row"><dt data-i18n="focus_label">Working on</dt><dd data-i18n="focus_value">SCADA / IEC 61850 security, Snort 3 on Windows, ESP32, and Qt/C++</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- stack -->
+  <section class="band section" id="stack">
+    <div class="shell">
+      <div class="section--split">
+        <header class="section__head">
+          <h2 class="section__title" data-i18n="tools_title">Tools I actually use</h2>
+          <p class="section__note" data-i18n="tools_note">Everything below has been used in a real repo, lab, or deployed project.</p>
+        </header>
+        <table class="spec">
+          <caption class="label" data-i18n="tools_caption">Hardware and software stack</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="tools_layer">Area</th>
+              <th scope="col" data-i18n="tools_tools">Tools</th>
+              <th scope="col" data-i18n="tools_used">Where I used it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="tool_silicon">Hardware & MCU</th><td>ESP32-S3 · ATmega32 · FPGA · RFID</td><td data-i18n="tool_silicon_used">Smart parking, RFID door lock, AVR labs</td></tr>
+            <tr><th scope="row" data-i18n="tool_hdl">FPGA & Digital</th><td>VHDL · RTL design · ModelSim</td><td data-i18n="tool_hdl_used">Hamming ECC packet processor, ModelSim labs</td></tr>
+            <tr><th scope="row" data-i18n="tool_firmware">C / C++</th><td>C · C++17/20/23 · AVR Assembly</td><td data-i18n="tool_firmware_used">ESP32-S3, ATmega32, coursework and tooling</td></tr>
+            <tr><th scope="row" data-i18n="tool_scada">SCADA & IDS</th><td>IEC 61850 · DNP3 · IEC 104 · Snort 3 · Suricata · Wazuh</td><td data-i18n="tool_scada_used">Modje Niroo R&D, GOOSE parser, Snort 3 Windows</td></tr>
+            <tr><th scope="row" data-i18n="tool_application">Desktop & Web</th><td>Qt 5/6 · QML · Python · Django · Next.js</td><td data-i18n="tool_application_used">Qt Deep Dive, Mahgolresin store, Metis</td></tr>
+            <tr><th scope="row" data-i18n="tool_bench">Lab & Ops</th><td>Git · Linux · Proteus · Altium · SQLite · PostgreSQL</td><td data-i18n="tool_bench_used">Proteus, Altium, Linux, Git, PostgreSQL</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-amr">
-    <h2 id="h-amr"><span class="n">5</span> Absolute Maximum Ratings<sup>(1)</sup></h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Parameter</th><th class="num">Min</th><th class="num">Max</th><th>Unit</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Claims on this sheet without a linked repo</th><td class="num">0</td><td class="num">0</td><td class="unit">count</td></tr>
-          <tr><th scope="row">Confidence in a simulation not yet tested on the bench</th><td class="num">—</td><td class="num">0</td><td class="unit">%</td></tr>
-          <tr><th scope="row">Magic smoke escaped from package (cumulative)</th><td class="num">0</td><td class="num">0</td><td class="unit">puffs</td></tr>
-          <tr><th scope="row">Jumper wires before breadboard becomes unreadable</th><td class="num">1</td><td class="num">12</td><td class="unit">wires</td></tr>
-          <tr><th scope="row">Concurrent projects before quality degrades</th><td class="num">1</td><td class="num">4</td><td class="unit">projects</td></tr>
-          <tr><th scope="row">Ambient temperature, Tehran summer</th><td class="num">−5</td><td class="num">45</td><td class="unit">°C</td></tr>
-          <tr><th scope="row">Telegram response time</th><td class="num">—</td><td class="num" id="tgLatency">24</td><td class="unit">h</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">(1) Stresses beyond those listed may cause permanent damage to the device. Measure first, assume later.</p>
-  </section>
-
-  <section class="section" id="ec" aria-labelledby="h-ec">
-    <h2 id="h-ec"><span class="n">6</span> Electrical Characteristics</h2>
-    <div class="tablewrap">
-      <table>
-        <caption>T<sub>A</sub> = 25 °C, AUT bench conditions, unless otherwise noted.</caption>
-        <thead><tr><th>Parameter</th><th>Test conditions</th><th class="num">Typ</th><th>Unit</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">SCADA intrusion scenarios proven</th><td>Snort 3, Suricata, OSSEC, Wazuh — live DNP3, Modje Niroo lab</td><td class="num">4</td><td class="unit">scenarios</td><td><a href="/classic/#internships">notes</a></td></tr>
-          <tr><th scope="row">SYN-flood detection threshold</th><td>Behavioural rule, single source</td><td class="num">20 / 5</td><td class="unit">pkt / s</td><td><a href="/classic/#internships">notes</a></td></tr>
-          <tr><th scope="row">Failed logins correlated</th><td>Paya-SCADA, network + host layers</td><td class="num">21</td><td class="unit">events</td><td><a href="/classic/#internships">notes</a></td></tr>
-          <tr><th scope="row">Field report length</th><td>SCADA architecture &amp; security, Iranian power grid</td><td class="num">189</td><td class="unit">pages</td><td>—</td></tr>
-          <tr><th scope="row">Bit errors corrected per word</th><td>VHDL packet processor, Hamming ECC, ModelSim</td><td class="num">1</td><td class="unit">bit</td><td><a href="/projects/hammingproject/">case study</a></td></tr>
-          <tr><th scope="row">Parking slots monitored</th><td>ESP32-S3, dual-sensor occupancy, PID gate</td><td class="num">60</td><td class="unit">slots</td><td><a href="/projects/smart-parking/">case study</a></td></tr>
-          <tr><th scope="row">GOOSE frame EtherType</th><td>IEC 61850 analyzer, Python / scapy</td><td class="num">0x88B8</td><td class="unit">hex</td><td><a href="https://github.com/Mahbodbe/goose-lab">repo</a></td></tr>
-          <tr><th scope="row">Qt study chapters</th><td>Qt 5/6, C++17/20, bilingual EN/FA</td><td class="num">14</td><td class="unit">chapters</td><td><a href="/projects/qt-deep-dive/">case study</a></td></tr>
-          <tr><th scope="row">Snort 3 on Windows</th><td>LibDAQ + Npcap reproducible build</td><td class="num">1</td><td class="unit">toolchain</td><td><a href="/projects/snort3-windows/">case study</a></td></tr>
-          <tr><th scope="row">Teaching assistant semesters</th><td>Electromagnetics (Dr. Askarpour), Digital Logic (Dr. Pourfard)</td><td class="num">2</td><td class="unit">semesters</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section" id="repos" aria-labelledby="h-repos">
-    <h2 id="h-repos"><span class="n">6.1</span> Live GitHub Index</h2>
-    <div class="repo-bar">
-      <input type="search" id="repoSearch" class="repo-search" placeholder="Filter repos (e.g. vhdl, qt, python)..." aria-label="Filter GitHub repositories" />
-      <span class="repo-meta" id="repoMeta">Loading /data/projects.json…</span>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Repository</th><th>Description</th><th>Lang</th><th class="num">Stars</th></tr></thead>
-        <tbody id="repoBody">
-          <tr><td colspan="4" class="mono">Fetching repository index…</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="runfoot"><span>Product Folder Links: MB-1384</span><span>SLMB1384E</span><span>2</span></div>
-</article>
-
-<article class="sheet">
-  <section class="section" id="typ" aria-labelledby="h-typ" style="margin-top:0">
-    <h2 id="h-typ"><span class="n">7</span> Typical Characteristics</h2>
-    <div class="scope">
-      <figure>
-        <div class="fig">
-          <svg class="plot" id="plot" viewBox="0 0 640 320" role="img" aria-label="Step response of a second-order system for the selected damping ratio">
-            <g class="grid" id="grid"></g>
-            <rect class="band" id="band"></rect>
-            <line class="ref" id="ref"></line>
-            <path class="ghost" id="ghost1"></path>
-            <path class="ghost" id="ghost2"></path>
-            <path class="curve" id="curve"></path>
-            <circle class="mark" id="peak" r="4"></circle>
-            <g class="axis" id="axis"></g>
-          </svg>
+  <!-- about (hybrid bento lab-notebook) -->
+  <section class="band section" id="about">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="about_title">About me</h2>
+      </header>
+      <div class="bento-two">
+        <div class="nb-card nb-card--prose">
+          <div class="prose">
+            <p data-i18n="about_p1">I learn fastest by breaking things on the bench: a jittery servo that took a PWM rewrite to calm down, a VHDL decoder that passed ModelSim and failed on hardware, or a Celery worker that quietly died overnight. Debugging those taught me to measure early instead of assuming.</p>
+            <p data-i18n="about_p2">I also enjoy teaching. Being on the TA team for Electromagnetics (Dr. Askarpour) and Digital Logic Design (Dr. Pourfard) forced me to explain concepts cleanly, which always exposed whatever I hadn't fully understood yet.</p>
+            <p data-i18n="about_p3">Every project on this site links to its GitHub repository or live URL so you can check the actual code.</p>
+          </div>
+          <ol class="signal-flow" aria-label="Engineering signal path">
+            <li><span class="mono">L0</span><span data-i18n="flow_1">VHDL / FPGA</span></li>
+            <li><span class="mono">L1</span><span data-i18n="flow_2">ESP32 & AVR</span></li>
+            <li><span class="mono">L2</span><span data-i18n="flow_3">SCADA & IDS</span></li>
+            <li><span class="mono">L3</span><span data-i18n="flow_4">Qt & Web</span></li>
+          </ol>
         </div>
-        <figcaption><b>Figure 7-1.</b> Unit step response, second-order plant, ω<sub>n</sub> = 1 rad/s. Grey: ζ = 0.2 and ζ = 1.0 for reference.</figcaption>
-      </figure>
-      <div class="readout">
-        <label for="zeta"><span>Damping ratio ζ</span><output id="zeta-out">0.45</output></label>
-        <input id="zeta" type="range" min="0.05" max="2" step="0.01" value="0.45" />
-        <button type="button" class="tune-btn" id="tuneBtn">Auto-tune ζ = 0.707</button>
-        <dl>
-          <dt>Overshoot</dt><dd id="r-os">—</dd>
-          <dt>Peak time</dt><dd id="r-tp">—</dd>
-          <dt>Settling (2%)</dt><dd id="r-ts">—</dd>
-          <dt>Regime</dt><dd id="r-reg">—</dd>
-        </dl>
-        <p class="verdict" id="verdict">Drag ζ. This is what a control-systems engineer looks at before lunch.</p>
+        <aside class="nb-card nb-card--spine">
+          <p class="label nb-card__eyebrow" data-i18n="facts_title">Quick facts</p>
+          <ul class="fact-list">
+            <li data-i18n="fact_1">EE undergrad (Control) at Amirkabir University of Technology</li>
+            <li data-i18n="fact_2">Summer 2026 R&D intern at Modje Niroo (SCADA & OT security)</li>
+            <li data-i18n="fact_3">Wrote a 189-page report on SCADA architecture & security in Iran's power grid</li>
+            <li data-i18n="fact_4">Maintaining Qt Deep Dive, a 14-chapter EN/FA Qt + C++ study repo</li>
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-rev">
-    <h2 id="h-rev"><span class="n">8</span> Revision History</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Rev</th><th>Date</th><th>Changes</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">E</td><td class="mono">Summer 2026</td><td>R&amp;D intern at Modje Niroo: SCADA architecture and OT security; 189-page report; four IDS scenarios proven on live traffic.</td></tr>
-          <tr><td class="mono">D</td><td class="mono">2026</td><td>Released snort3-windows and goose-lab. Joined cable-driven parallel robot research (impedance / admittance control).</td></tr>
-          <tr><td class="mono">C</td><td class="mono">—</td><td>Teaching-assistant team: Electromagnetics and Digital Logic Design, two semesters.</td></tr>
-          <tr><td class="mono">B</td><td class="mono">2024–25</td><td>HammingProject (VHDL ECC), smart-parking (ESP32-S3), Qt Deep Dive series.</td></tr>
-          <tr><td class="mono">A</td><td class="mono">Sep 2023</td><td>Initial release. B.Sc. Electrical Engineering (Control), Amirkabir University of Technology.</td></tr>
-        </tbody>
-      </table>
+  <!-- internship (lab notebook spread) -->
+  <section class="band section" id="internships">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="internships_title">Internship: Modje Niroo R&D</h2>
+        <p class="section__note" data-i18n="int_meta">Modje Niroo Co. · R&D Dept · Summer 2026 (1405) · Supervisors: Dr. H. A. Talebi (AUT) & Eng. Vahid Nazari</p>
+      </header>
+      <div class="lab-spread">
+        <div class="nb-card nb-card--prose">
+          <div class="plain-box">
+            <span class="label plain-box__label" data-i18n="int_plain_label">Why this matters</span>
+            <p data-i18n="int_plain_text">Power-grid SCADA networks are wired directly to high-voltage breakers and substation equipment. A malicious packet can trip a line or damage hardware, so security has to be built into the network architecture from day one.</p>
+          </div>
+          <div class="prose">
+            <p data-i18n="int_p1">During summer 2026 at <strong>Modje Niroo R&amp;D</strong>, I studied the full SCADA chain in Iran's power industry: PLCC, industrial Ethernet, serial and fibre links; <strong>RTU</strong> hardware; the dispatching hierarchy (SCC, AOC, RDC, DAS); the shift to <strong>IEC 61850</strong> digital substations; and the domestic <strong>Paya-SCADA</strong> platform. I documented the work in a 189-page report: <em>“SCADA Architecture and Security in the Iranian Power Industry”</em>.</p>
+            <p data-i18n="int_p2">In the lab phase, I tested four detection scenarios on live traffic using <strong>Snort</strong>, <strong>Suricata</strong>, <strong>OSSEC</strong>, and <strong>Wazuh</strong>:</p>
+          </div>
+          <ul class="proof-list">
+            <li data-i18n="int_proof_1"><strong>DNP3 Deep Packet Inspection:</strong> Detected analog point 3 crossing threshold 20 and separated breaker 11 open/close commands in both Snort and Suricata (offline PCAP and live).</li>
+            <li data-i18n="int_proof_2"><strong>SYN Flood Detection:</strong> Caught SYN floods using a 20 packets / 5 seconds behavioral threshold.</li>
+            <li data-i18n="int_proof_3"><strong>Brute-Force Correlation:</strong> Caught 21 consecutive failed login attempts to Paya-SCADA across both network and host layers.</li>
+            <li data-i18n="int_proof_4"><strong>Event-Rate Anomaly (SID 1000330):</strong> Flagged 9–10 events/sec spikes against a normal 15–25s interval, and verified that both DNP3 and WebSocket traffic ran in cleartext.</li>
+          </ul>
+        </div>
+        <aside class="lab-aside">
+          <figure class="nb-card lab-fig">
+            <img src="/images/internship/scada-lab-arch.png" width="1280" height="720" alt="SCADA Lab Architecture — Paya SCADA, TMW DNP3 Test Harness, Snort/Suricata NIDS and OSSEC/Wazuh HIDS" loading="lazy" decoding="async" />
+            <figcaption class="label" data-i18n="int_fig_cap">FIG. 1 — Substation-to-dispatch monitoring chain tested in the Modje Niroo lab.</figcaption>
+          </figure>
+          <figure class="nb-card lab-fig">
+            <img src="/images/internship/suricata-sid-1000330.jpg" width="1100" height="106" alt="Suricata live Priority 1 alert for custom rule SID 1000330 on DNP3 port 22000" loading="lazy" decoding="async" />
+            <figcaption class="label">Suricata · Priority 1 · SID 1000330 (DNP3 TCP/22000)</figcaption>
+          </figure>
+          <div class="nb-card nb-card--spine glossary">
+            <p class="label nb-card__eyebrow" data-i18n="glossary_title">Terms used here</p>
+            <dl class="glossary__list">
+              <div><dt class="mono" data-i18n="gloss_1_t">DNP3 / IEC 104</dt><dd data-i18n="gloss_1_d">Protocols carrying analog measurements and breaker commands between substation RTUs and dispatch centers.</dd></div>
+              <div><dt class="mono" data-i18n="gloss_2_t">IEC 61850 (GOOSE)</dt><dd data-i18n="gloss_2_d">Digital substation standard using fast Layer-2 multicast frames (EtherType 0x88B8) for protection events.</dd></div>
+              <div><dt class="mono" data-i18n="gloss_3_t">SID 1000330</dt><dd data-i18n="gloss_3_d">Custom IDS rule written in the lab to catch sudden SCADA event-rate spikes.</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="order" aria-labelledby="h-order">
-    <h2 id="h-order"><span class="n">9</span> Ordering Information</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Orderable part</th><th>Package</th><th>Status</th><th>How to order</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" class="mono">MB-1384-COLLAB</th><td>Project collaboration: embedded, SCADA security, Qt/C++</td><td><b style="color:var(--accent)">ACTIVE</b></td><td><a href="https://t.me/Mb_Mb84">Telegram @Mb_Mb84</a></td></tr>
-          <tr><th scope="row" class="mono">MB-1384-INTERN</th><td>Engineering internship</td><td><b style="color:var(--accent)">ACTIVE</b></td><td><a href="mailto:mahbod2023@gmail.com">mahbod2023@gmail.com</a></td></tr>
-          <tr><th scope="row" class="mono">MB-1384-MSC</th><td>M.Sc. position: control, robotics, cyber-physical security (Germany)</td><td><b>SAMPLING</b></td><td><a href="/resume/Mahbod-BemaniCham-Resume.pdf">Resume PDF</a></td></tr>
-        </tbody>
-      </table>
+  <!-- web development -->
+  <section class="band section" id="webdesigns">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="webdesigns_title">Web projects</h2>
+        <p class="section__note" data-i18n="webdesigns_note">Two live web apps I built and deployed.</p>
+      </header>
+      <div class="index">
+        <div class="row">
+          <div class="row__thumb"><img src="/images/projects/mahgol.webp" width="1280" height="583" alt="Preview of the Mahgolresin online store" loading="lazy" decoding="async" /></div>
+          <div>
+            <h3 class="row__title" data-i18n="w1_title">Mahgolresin Online Store</h3>
+            <ul class="row__stack"><li>Django</li><li>Celery</li><li>Telegram Bot</li><li>PostgreSQL</li></ul>
+            <p class="row__desc" data-i18n="w1_desc">An active online store connected to a Telegram bot for order alerts and management. Built with Django, Celery for background tasks, and PostgreSQL.</p>
+            <p class="row__side"><span class="label" data-i18n="w1_side">Live store</span><a class="row__arrow mono" href="http://r8plj5dvfcc5.zozodogg.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Mahgolresin store">↗</a></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__thumb"><img src="/images/projects/metis.webp" width="1280" height="800" alt="Preview of the Metis web app" loading="lazy" decoding="async" /></div>
+          <div>
+            <h3 class="row__title" data-i18n="w2_title">Metis Web App</h3>
+            <ul class="row__stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+            <p class="row__desc" data-i18n="w2_desc">Web app built with Next.js, TypeScript, and Tailwind CSS, deployed on Vercel.</p>
+            <p class="row__side"><span class="label" data-i18n="w2_side">Live on Vercel</span><a class="row__arrow mono" href="https://metis-web-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Metis web app">↗</a></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-notice">
-    <h2 id="h-notice"><span class="n">10</span> Important Notice</h2>
-    <div class="notice">
-      <p>This device is provided as-is, with source code. Specifications are verified against public repositories on GitHub; where a value cannot be linked, it is marked with a dash rather than rounded up.</p>
-      <p>Performance in production environments may exceed bench results after a short warm-up period. Contact the manufacturer before designing the MB-1384 into safety-critical systems — it will ask for the threat model first.</p>
+  <!-- contact -->
+  <section class="band section" id="contact">
+    <div class="shell">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="contact_title">Contact</h2>
+        <p class="section__note" data-i18n="contact_note">I'm on Telegram every day, so that's the fastest way to reach me.</p>
+      </header>
+      <dl class="contact">
+        <div class="contact__row"><dt class="label" data-i18n="contact_telegram">Telegram</dt><dd><a class="link" href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">@Mb_Mb84 <span class="label label--normal" data-i18n="contact_dm">(fastest reply)</span></a></dd></div>
+        <div class="contact__row"><dt class="label" data-i18n="contact_github">GitHub</dt><dd><a class="link" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">@Mahbodbe</a></dd></div>
+        <div class="contact__row"><dt class="label" data-i18n="contact_linkedin">LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">mahbod-bemanicham</a></dd></div>
+        <div class="contact__row"><dt class="label" data-i18n="contact_email">Email</dt><dd><a class="link" href="mailto:mahbod2023@gmail.com">mahbod2023@gmail.com</a><button class="copy-btn" id="copyEmail" type="button" data-i18n="copy_email">copy</button></dd></div>
+      </dl>
     </div>
   </section>
-
-  <div class="runfoot"><span>Copyright © 2026, Mahbod BemaniCham</span><span>nomoreidea.ir/lab</span><span>3</span></div>
-</article>
 </main>
 
-<script>
-(function () {
-  "use strict";
-  const NS = "http://www.w3.org/2000/svg";
-  const el = (tag, attrs, text) => {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    if (text != null) n.textContent = text;
-    return n;
-  };
+<footer class="band"><div class="shell colophon"><p class="colophon__text" data-i18n="footer_text">Mahbod BemaniCham · Electrical Engineering (Control), AUT Tehran · 2026.</p><div class="colophon__meta"><span class="label" data-i18n="footer_hint">? shortcuts · ~ terminal · T theme</span><a class="link label" href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a><a class="link label" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a><a class="link label" href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a><a class="link label" href="#top" data-i18n="back_to_top">Back to top</a></div></div></footer>
 
-  /* ── bench mode & smoke test ── */
-  let lateNight = false;
-  const modeBtn = document.getElementById("modeBtn");
-  const benchStatus = document.getElementById("benchStatus");
-  const tgLatency = document.getElementById("tgLatency");
-  modeBtn.addEventListener("click", () => {
-    lateNight = !lateNight;
-    modeBtn.textContent = lateNight ? "Mode: 02:00 AM" : "Mode: 25°C";
-    tgLatency.textContent = lateNight ? "0.02" : "24";
-    benchStatus.textContent = lateNight
-      ? "02:00 AM Coffee Mode · Overclocked · Soldering iron warm"
-      : "Magic smoke 100% contained · Lab tea level: Nominal";
-  });
+<!-- command palette -->
+<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette__panel">
+    <input class="palette__input" id="palInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command or search…" data-i18n-ph="pal_ph" aria-label="Command input" />
+    <ul class="palette__list" id="palList" role="listbox"></ul>
+  </div>
+</div>
 
-  const devicePic = document.getElementById("devicePic");
-  document.getElementById("smokeBtn").addEventListener("click", () => {
-    devicePic.classList.remove("is-smoking");
-    void devicePic.offsetWidth;
-    devicePic.classList.add("is-smoking");
-    benchStatus.textContent = "RUNNING SMOKE TEST — Checking package seal...";
-    setTimeout(() => {
-      benchStatus.textContent = "PASS — 0.00 puffs escaped · Fuse intact · Ready for bench";
-    }, 1100);
-  });
+<!-- terminal drawer -->
+<section class="term" id="term" hidden role="dialog" aria-modal="false" aria-label="Interactive terminal">
+  <div class="term__bar"><span class="term__title">mahbod@tehran — zsh</span><button class="icon-btn" id="termClose" type="button" aria-label="Close terminal"><span aria-hidden="true">✕</span></button></div>
+  <div class="term__out" id="termOut"></div>
+  <form class="term__line" id="termForm"><span class="term__prompt" aria-hidden="true">$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" /></form>
+</section>
 
-  /* ── pins ── */
-  const PINS = [
-    [1, "GITHUB", "I/O", "Source for every claim on this sheet.", "https://github.com/Mahbodbe", "HTTP 200 OK"],
-    [2, "TG", "I/O", "Telegram @Mb_Mb84. Lowest-latency port.", "https://t.me/Mb_Mb84", "ONLINE · <5m"],
-    [3, "MAIL", "I/O", "mahbod2023@gmail.com", "mailto:mahbod2023@gmail.com", "SMTP READY"],
-    [4, "LNKD", "O", "LinkedIn profile.", "https://www.linkedin.com/in/mahbod-bemanicham-048b252ab", "HIGH"],
-    [5, "CV", "O", "One-page resume, PDF.", "/resume/Mahbod-BemaniCham-Resume.pdf", "A4 · 1 PAGE"],
-    [6, "NC", "—", "No connection. Reserved for the next project.", null, "FLOATING"],
-    [7, "GND", "—", "Common reference: Tehran, Iran (UTC+03:30).", null, "0.00 V"],
-    [8, "VHDL", "I", "Digital design input: RTL, FSMs, ECC.", "https://github.com/Mahbodbe/HammingProject", "50 MHz CLK"],
-    [9, "ESP32", "I/O", "Embedded firmware and sensing.", "https://github.com/Mahbodbe/smart-parking", "3.30 V · PWM"],
-    [10, "QT", "O", "Desktop UI output, Qt 5/6 + C++.", "https://github.com/Mahbodbe/Qt-Deep-Dive", "60 FPS"],
-    [11, "IDS", "I", "Snort 3 / Suricata / Wazuh monitoring.", "https://github.com/Mahbodbe/snort3-windows", "DPI ACTIVE"],
-    [12, "GOOSE", "I", "IEC 61850 GOOSE / SCL analysis.", "https://github.com/Mahbodbe/goose-lab", "0x88B8 L2"],
-    [13, "CTRL", "I", "Control systems: PID, state-space.", "#typ", "CLOSED LOOP"],
-    [14, "VCC", "—", "Supply: Amirkabir University of Technology, B.Sc. EE (Control).", null, "+5.00 V AUT"]
-  ];
-  const g = document.getElementById("chip-pins");
-  const tbody = document.querySelector("#pin-table tbody");
-  const probeName = document.getElementById("probeName");
-  const probeSig = document.getElementById("probeSig");
-  const pitch = 40, top = 50;
+<!-- shortcuts modal -->
+<div class="modal" id="shortcuts" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="modal__panel">
+    <h2 class="modal__title" data-i18n="sc_title">keyboard shortcuts</h2>
+    <table><tbody>
+      <tr><td data-i18n="sc_palette">Open command palette</td><td><kbd class="kbd">Ctrl</kbd> <kbd class="kbd">K</kbd></td></tr>
+      <tr><td data-i18n="sc_search">Focus project filter</td><td><kbd class="kbd">/</kbd></td></tr>
+      <tr><td data-i18n="sc_theme">Change color theme</td><td><kbd class="kbd">T</kbd></td></tr>
+      <tr><td data-i18n="sc_lang">Switch EN / فارسی</td><td><kbd class="kbd">L</kbd></td></tr>
+      <tr><td data-i18n="sc_term">Open/close terminal</td><td><kbd class="kbd">~</kbd></td></tr>
+      <tr><td data-i18n="sc_help">Open this dialog</td><td><kbd class="kbd">?</kbd></td></tr>
+      <tr><td data-i18n="sc_esc">Close overlays</td><td><kbd class="kbd">Esc</kbd></td></tr>
+    </tbody></table>
+    <button class="copy-btn modal__close" id="scClose" type="button" data-i18n="sc_close">close</button>
+  </div>
+</div>
 
-  PINS.forEach(([no, name, io, desc, href, sig]) => {
-    const left = no <= 7;
-    const idx = left ? no - 1 : 14 - no;
-    const y = top + idx * pitch;
-    const grp = el("g", { class: "pin", "data-pin": no });
-    grp.appendChild(el("line", left ? { x1: 160, y1: y, x2: 200, y2: y } : { x1: 400, y1: y, x2: 440, y2: y }));
-    grp.appendChild(el("text", left ? { x: 150, y: y + 4, "text-anchor": "end", class: "lbl" } : { x: 450, y: y + 4, class: "lbl" }, name));
-    grp.appendChild(el("text", left ? { x: 210, y: y + 4, class: "no", fill: "#9a978f" } : { x: 390, y: y + 4, "text-anchor": "end", class: "no", fill: "#9a978f" }, String(no)));
-    grp.appendChild(el("rect", left ? { x: 60, y: y - 16, width: 150, height: 32, class: "hit" } : { x: 390, y: y - 16, width: 150, height: 32, class: "hit" }));
-    let node = grp;
-    if (href) {
-      const a = el("a", { href: href });
-      if (/^https?:/.test(href)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noreferrer"); }
-      a.appendChild(el("title", {}, name + " — " + desc));
-      a.appendChild(grp);
-      node = a;
-    }
-    g.appendChild(node);
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
-    const tr = document.createElement("tr");
-    tr.dataset.pin = no;
-    const nameCell = href ? `<a href="${href}"${/^https?:/.test(href) ? ' target="_blank" rel="noreferrer"' : ""}>${name}</a>` : name;
-    tr.innerHTML = `<td class="num">${no}</td><td class="mono"><b>${nameCell}</b></td><td class="mono">${io}</td><td>${desc}</td>`;
-    tbody.appendChild(tr);
-  });
-
-  const link = (no, on) => {
-    document.querySelectorAll(`[data-pin="${no}"]`).forEach(n => n.classList.toggle("hot", on));
-    if (on) {
-      const p = PINS[Number(no) - 1];
-      if (p) { probeName.textContent = `PIN ${p[0]} (${p[1]})`; probeSig.textContent = p[5]; }
-    } else {
-      probeName.textContent = "Hover any pin";
-      probeSig.textContent = "READY";
-    }
-  };
-  document.querySelectorAll("[data-pin]").forEach(n => {
-    n.addEventListener("mouseenter", () => link(n.dataset.pin, true));
-    n.addEventListener("mouseleave", () => link(n.dataset.pin, false));
-  });
-
-  /* ── step response ── */
-  const W = 640, H = 320, L = 52, R = 16, T = 16, B = 40;
-  const TMAX = 20, YMAX = 1.9;
-  const sx = t => L + (t / TMAX) * (W - L - R);
-  const sy = y => T + (1 - y / YMAX) * (H - T - B);
-
-  function step(z, t) {
-    const w = 1;
-    if (z < 1) {
-      const wd = w * Math.sqrt(1 - z * z);
-      const phi = Math.acos(z);
-      return 1 - Math.exp(-z * w * t) / Math.sqrt(1 - z * z) * Math.sin(wd * t + phi);
-    }
-    if (Math.abs(z - 1) < 1e-6) return 1 - (1 + w * t) * Math.exp(-w * t);
-    const r = Math.sqrt(z * z - 1);
-    const s1 = -w * (z - r), s2 = -w * (z + r);
-    return 1 + (s2 * Math.exp(s1 * t) - s1 * Math.exp(s2 * t)) / (s1 - s2);
-  }
-
-  function pathFor(z) {
-    let d = "";
-    for (let i = 0; i <= 400; i++) {
-      const t = (i / 400) * TMAX;
-      const y = Math.min(step(z, t), YMAX);
-      d += (i ? "L" : "M") + sx(t).toFixed(1) + " " + sy(y).toFixed(1);
-    }
-    return d;
-  }
-
-  const grid = document.getElementById("grid");
-  const axis = document.getElementById("axis");
-  for (let t = 0; t <= TMAX; t += 2) {
-    grid.appendChild(el("line", { x1: sx(t), y1: sy(0), x2: sx(t), y2: sy(YMAX) }));
-    axis.appendChild(el("text", { x: sx(t), y: H - B + 18, "text-anchor": "middle" }, String(t)));
-  }
-  for (let y = 0; y <= 1.8001; y += 0.2) {
-    grid.appendChild(el("line", { x1: sx(0), y1: sy(y), x2: sx(TMAX), y2: sy(y) }));
-    axis.appendChild(el("text", { x: L - 8, y: sy(y) + 4, "text-anchor": "end" }, y.toFixed(1)));
-  }
-  axis.appendChild(el("path", { d: `M${sx(0)} ${sy(YMAX)} V${sy(0)} H${sx(TMAX)}`, fill: "none" }));
-  axis.appendChild(el("text", { x: sx(TMAX), y: H - 6, "text-anchor": "end" }, "t (s)"));
-  axis.appendChild(el("text", { x: 12, y: T + 8 }, "y(t)"));
-
-  const band = document.getElementById("band");
-  band.setAttribute("x", sx(0)); band.setAttribute("width", sx(TMAX) - sx(0));
-  band.setAttribute("y", sy(1.02)); band.setAttribute("height", sy(0.98) - sy(1.02));
-  const ref = document.getElementById("ref");
-  ref.setAttribute("x1", sx(0)); ref.setAttribute("x2", sx(TMAX));
-  ref.setAttribute("y1", sy(1)); ref.setAttribute("y2", sy(1));
-  document.getElementById("ghost1").setAttribute("d", pathFor(0.2));
-  document.getElementById("ghost2").setAttribute("d", pathFor(1.0));
-
-  const input = document.getElementById("zeta");
-  const out = document.getElementById("zeta-out");
-  const curve = document.getElementById("curve");
-  const peak = document.getElementById("peak");
-  const $ = id => document.getElementById(id);
-
-  function update() {
-    const z = parseFloat(input.value);
-    out.textContent = z.toFixed(2);
-    curve.setAttribute("d", pathFor(z));
-
-    let ymax = -1, tp = 0, ts = 0;
-    for (let i = 0; i <= 4000; i++) {
-      const t = (i / 4000) * TMAX;
-      const y = step(z, t);
-      if (y > ymax) { ymax = y; tp = t; }
-      if (Math.abs(y - 1) > 0.02) ts = t;
-    }
-    const os = Math.max(0, (ymax - 1) * 100);
-    peak.setAttribute("cx", sx(tp)); peak.setAttribute("cy", sy(Math.min(ymax, YMAX)));
-    peak.style.display = os > 0.05 ? "" : "none";
-    $("r-os").textContent = os.toFixed(1) + " %";
-    $("r-tp").textContent = os > 0.05 ? tp.toFixed(2) + " s" : "—";
-    $("r-ts").textContent = ts >= TMAX - 0.01 ? "> 20 s" : ts.toFixed(2) + " s";
-    $("r-reg").textContent = z < 0.999 ? "underdamped" : (z <= 1.001 ? "critical" : "overdamped");
-    let v;
-    if (z < 0.3) v = "Ringing like a servo with bad PWM timing. Ask me how I know.";
-    else if (z < 0.6) v = "Fast with some overshoot. Fine for most loops.";
-    else if (z < 0.8) v = "Near the classic 0.707 sweet spot. Ship it.";
-    else if (z <= 1.001) v = "No overshoot, still responsive. Good for anything that must not hit a wall.";
-    else v = "Safe but sluggish. The project-manager setting.";
-    $("verdict").textContent = v;
-  }
-  input.addEventListener("input", update);
-  document.getElementById("tuneBtn").addEventListener("click", () => {
-    input.value = "0.71";
-    update();
-  });
-  update();
-
-  /* ── live github index ── */
-  const repoBody = document.getElementById("repoBody");
-  const repoMeta = document.getElementById("repoMeta");
-  const repoSearch = document.getElementById("repoSearch");
-  let allRepos = [];
-  let metaStats = { repos: "—", followers: "—" };
-
-  function renderRepos(q) {
-    const term = (q || "").trim().toLowerCase();
-    const list = allRepos.filter(r =>
-      !term ||
-      (r.name || "").toLowerCase().includes(term) ||
-      (r.description || "").toLowerCase().includes(term) ||
-      (r.language || "").toLowerCase().includes(term)
-    );
-    const totalStars = allRepos.reduce((s, r) => s + (r.stars || 0), 0);
-    repoMeta.textContent = `${list.length}/${allRepos.length} shown · ${metaStats.repos} public repos · ${metaStats.followers} followers · ${totalStars}★`;
-    repoBody.innerHTML = "";
-    if (!list.length) {
-      repoBody.innerHTML = `<tr><td colspan="4" class="mono">No matching repositories.</td></tr>`;
-      return;
-    }
-    for (const r of list) {
-      const tr = document.createElement("tr");
-      const nameTd = document.createElement("th");
-      nameTd.scope = "row";
-      nameTd.className = "mono";
-      const a = document.createElement("a");
-      a.href = r.url;
-      a.textContent = r.name;
-      nameTd.appendChild(a);
-      const descTd = document.createElement("td");
-      descTd.textContent = r.description || "—";
-      const langTd = document.createElement("td");
-      langTd.className = "mono";
-      langTd.textContent = r.language || "—";
-      const starTd = document.createElement("td");
-      starTd.className = "num";
-      starTd.textContent = String(r.stars || 0);
-      tr.append(nameTd, descTd, langTd, starTd);
-      repoBody.appendChild(tr);
-    }
-  }
-
-  repoSearch.addEventListener("input", () => renderRepos(repoSearch.value));
-
-  fetch("/data/projects.json")
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      if (d && Array.isArray(d.repos)) {
-        allRepos = d.repos;
-        if (d.stats) metaStats = { repos: d.stats.repos ?? "—", followers: d.stats.followers ?? "—" };
-        renderRepos(repoSearch.value);
-      }
-      return fetch("https://api.github.com/users/Mahbodbe/repos?sort=updated&per_page=100");
-    })
-    .then(r => (r && r.ok) ? r.json() : null)
-    .then(live => {
-      if (Array.isArray(live) && live.length) {
-        allRepos = live.filter(r => !r.fork).map(r => ({
-          name: r.name,
-          description: r.description,
-          language: r.language,
-          stars: r.stargazers_count,
-          url: r.html_url
-        }));
-        renderRepos(repoSearch.value);
-      }
-    })
-    .catch(() => {
-      if (!allRepos.length) repoMeta.textContent = "Offline fallback · see github.com/Mahbodbe";
-    });
-})();
-</script>
+<script src="/js/i18n.en.js" defer></script>
+<script src="/js/site-config.js" defer></script>
+<script src="/js/data.js" defer></script>
+<script src="/js/app.js" defer></script>
 </body>
 </html>
