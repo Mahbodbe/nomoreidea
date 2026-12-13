@@ -1,53 +1,671 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>انتخاب نسخه ساده و انسانی — nomoreidea.ir</title>
+  <meta name="color-scheme" content="dark" />
+  <title>Mahbod BemaniCham — Workbench Preview</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/fonts.css" />
   <style>
-    :root { --bg: #f6f4ee; --ink: #1a1917; --muted: #68635a; --line: #dcd6c9; }
+    :root {
+      --bg: #111110;
+      --bg-soft: #171614;
+      --bg-well: #0d0d0c;
+      --ink: #ece9e2;
+      --muted: #989388;
+      --faint: #5e5a52;
+      --line: #272522;
+      --line-hi: #3e3b35;
+      --amber: #e6a83c;
+      --amber-dim: rgba(230, 168, 60, 0.16);
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --fa: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; line-height: 1.85; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 20px; border-bottom: 1.5px solid var(--ink); }
-    h1 { margin: 0; font-size: 22px; }
-    a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
-    .lead { margin: 16px 0 28px; color: var(--muted); font-size: 15px; }
-    .item { display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-    .item:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
-    .item span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); direction: ltr; display: inline-block; }
-    .item h2 { margin: 4px 0 6px; font-size: 18px; }
-    .item p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: var(--fa); line-height: 1.9; }
+    a { color: inherit; text-decoration: none; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--mono); }
+
+    /* Top bar — quiet, minimal */
+    .top {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 26px 24px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+    }
+    .brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    .nav a:hover, .nav button:hover { color: var(--ink); }
+    .nav button {
+      background: none; border: 1px solid var(--line); border-radius: 6px;
+      padding: 5px 11px; min-height: 32px; color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer;
+    }
+    .nav button:hover { border-color: var(--amber); color: var(--amber); }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 24px 96px; }
+
+    /* Hero: Human intro + live interactive oscilloscope */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .who { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .who img {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line-hi);
+    }
+    .who h1 {
+      margin: 0; font-family: var(--display); font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;
+    }
+    html[dir="rtl"] .who h1 { font-family: var(--fa); letter-spacing: 0; line-height: 1.35; }
+    .who span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+
+    .intro-text { margin: 0 0 14px; color: #d6d2c9; font-size: 15.5px; }
+    .intro-text.sub { color: var(--muted); font-size: 14.5px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; font-size: 13.5px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 15px; border-radius: 7px;
+      background: var(--ink); color: var(--bg); font-weight: 600;
+    }
+    .cta-primary:hover { background: var(--amber); color: #111; }
+    .cta-link {
+      display: inline-flex; align-items: center; padding: 8px 0;
+      color: var(--muted); border-bottom: 1px solid transparent;
+    }
+    .cta-link:hover { color: var(--ink); border-bottom-color: var(--amber); }
+
+    /* Tactile Oscilloscope Toy */
+    .scope-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .scope-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      direction: ltr;
+    }
+    .scope-mode { color: var(--amber); font-weight: 600; }
+    .scope-screen {
+      position: relative;
+      background: var(--bg-well);
+      border: 1px solid var(--line-hi);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 196px;
+    }
+    .scope-screen canvas { display: block; width: 100%; height: 100%; }
+    .scope-readout {
+      position: absolute; bottom: 8px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: rgba(230, 168, 60, 0.85);
+      pointer-events: none; direction: ltr;
+    }
+    .scope-controls {
+      margin-top: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
+      direction: ltr;
+    }
+    .knob label {
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 4px;
+    }
+    .knob input[type="range"] {
+      width: 100%; accent-color: var(--amber); cursor: pointer; margin: 0;
+    }
+    .scope-presets {
+      margin-top: 10px;
+      display: flex; flex-wrap: wrap; gap: 6px; direction: ltr;
+    }
+    .scope-presets button {
+      background: var(--bg-well); border: 1px solid var(--line); border-radius: 5px;
+      color: var(--muted); font-family: var(--mono); font-size: 11px;
+      padding: 5px 9px; cursor: pointer; min-height: 30px;
+    }
+    .scope-presets button:hover, .scope-presets button.is-on {
+      border-color: var(--amber); color: var(--amber);
+    }
+
+    /* Section headings */
+    .sec { padding: 52px 0 0; }
+    .sec__head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sec__head h2 {
+      margin: 0; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em;
+    }
+    html[dir="rtl"] .sec__head h2 { font-family: var(--fa); letter-spacing: 0; }
+    .sec__hint { font-size: 13px; color: var(--muted); }
+
+    /* Selected work with real photos */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .work {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .18s;
+    }
+    .work:hover { border-color: var(--line-hi); }
+    .work__img {
+      position: relative; aspect-ratio: 16 / 9; background: var(--bg-well);
+      border-bottom: 1px solid var(--line); overflow: hidden; cursor: zoom-in;
+    }
+    .work__img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .35s ease;
+    }
+    .work:hover .work__img img { transform: scale(1.02); }
+    .work__body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .work__meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--amber);
+    }
+    .work h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    .work p { margin: 0; font-size: 14px; color: var(--muted); }
+    .work__foot {
+      margin-top: auto; padding-top: 12px;
+      display: flex; gap: 14px; font-family: var(--mono); font-size: 12px; color: var(--ink);
+    }
+    .work__foot a { border-bottom: 1px solid var(--line-hi); padding-bottom: 1px; }
+    .work__foot a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+    /* Modje Niroo spotlight (calm editorial split) */
+    .field-note {
+      margin-top: 52px;
+      padding: 28px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+    }
+    .field-note__eyebrow { font-family: var(--mono); font-size: 11.5px; color: var(--amber); margin-bottom: 6px; }
+    .field-note h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+    .field-note p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .facts {
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-family: var(--mono); font-size: 12px; color: var(--ink);
+      padding-top: 12px; border-top: 1px solid var(--line);
+    }
+    .field-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-thumbs img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 7px; border: 1px solid var(--line-hi); cursor: zoom-in;
+    }
+
+    /* Live GitHub index — clean hairline rows, no card bloat */
+    .filter-input {
+      background: transparent; border: 0; border-bottom: 1px solid var(--line-hi);
+      padding: 6px 2px; min-width: 220px; color: var(--ink);
+      font-family: var(--mono); font-size: 13px; outline: none;
+    }
+    .filter-input:focus { border-bottom-color: var(--amber); }
+    .filter-input::placeholder { color: var(--faint); }
+
+    .repo-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .repo-rows li { border-bottom: 1px solid var(--line); }
+    .repo-rows a {
+      display: grid; grid-template-columns: 200px 1fr auto; gap: 8px 20px; align-items: baseline;
+      padding: 13px 4px; transition: background .12s;
+    }
+    .repo-rows a:hover { background: rgba(255, 255, 255, 0.025); }
+    .repo-rows a:hover .r-name { color: var(--amber); }
+    .r-name { font-family: var(--mono); font-size: 13.5px; font-weight: 600; }
+    .r-desc { font-size: 14px; color: var(--muted); }
+    .r-meta { font-family: var(--mono); font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 12.5px; }
+    footer a:hover { color: var(--amber); }
+
+    /* Native Lightbox */
+    dialog.lightbox {
+      background: transparent; border: 0; padding: 0; max-width: min(92vw, 1080px); max-height: 90vh;
+    }
+    dialog.lightbox::backdrop { background: rgba(8, 8, 7, 0.86); backdrop-filter: blur(4px); }
+    dialog.lightbox img { display: block; max-width: 100%; max-height: 82vh; border-radius: 8px; border: 1px solid var(--line-hi); }
+    dialog.lightbox .lb-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 10px; font-size: 13px; color: var(--ink);
+    }
+    dialog.lightbox button {
+      background: var(--bg-soft); border: 1px solid var(--line-hi); color: var(--ink);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: var(--mono); font-size: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .field-note { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .repo-rows a { grid-template-columns: 1fr auto; }
+      .r-desc { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="/"><i></i><span>nomoreidea.ir</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work" data-en="Work" data-fa="کارها">Work</a>
+      <a href="#internships" data-en="SCADA Lab" data-fa="موج نیرو">SCADA Lab</a>
+      <a href="#repos" data-en="Repos" data-fa="ریپوها">Repos</a>
+      <a href="/" data-en="MB-1384 Datasheet" data-fa="دیتاشیت صفحه اول">MB-1384 Datasheet</a>
+      <button id="langBtn" type="button">فارسی</button>
+    </nav>
+  </header>
+
   <main class="wrap">
-    <header>
-      <h1>۳ نسخه ساده، انسانی و غیرکلیشه‌ای</h1>
-      <a href="/">← دیتاشیت MB-1384</a>
-    </header>
-    <p class="lead">اون ۴ تای قبلی پاک شدن. این ۳ تا بدون کارت و شلوغی و بدون حسِ تمپلیت AI ساخته شدن — هر کدوم به دلت نشست بگو تا بذارمش جای <code>/classic/</code>:</p>
+    <section class="hero">
+      <div>
+        <div class="who">
+          <img src="/images/mahbod.webp" alt="Mahbod BemaniCham" />
+          <div>
+            <h1 data-en="Mahbod BemaniCham" data-fa="مهبد بمانی‌چم">Mahbod BemaniCham</h1>
+            <span data-en="Electrical Engineering (Control) · AUT, Tehran" data-fa="مهندسی برق (گرایش کنترل) · دانشگاه صنعتی امیرکبیر">Electrical Engineering (Control) · AUT, Tehran</span>
+          </div>
+        </div>
+        <p class="intro-text"
+           data-en="I study Control Systems at Amirkabir University of Technology and build things across embedded hardware, FPGA/VHDL, desktop C++/Qt, and industrial SCADA security."
+           data-fa="تو دانشگاه صنعتی امیرکبیر مهندسی برق (گرایش کنترل) می‌خونم و بیشتر بین سخت‌افزار نهفته، FPGA/VHDL، برنامه‌نویسی C++/Qt و امنیت شبکه‌های صنعتی اسکادا می‌چرخم.">
+          I study Control Systems at Amirkabir University of Technology and build things across embedded hardware, FPGA/VHDL, desktop C++/Qt, and industrial SCADA security.
+        </p>
+        <p class="intro-text sub"
+           data-en="Former TA for Electromagnetics and Digital Logic Design. If you want the full spec-sheet version of this site, the MB-1384 datasheet is on the home page."
+           data-fa="قبلاً دستیار آموزشی (TA) الکترومغناطیس و مدار منطقی بودم. اگه نسخه دیتاشیتِ فنی رو می‌خوای، صفحه اصلی همون MB-1384 هست.">
+          Former TA for Electromagnetics and Digital Logic Design. If you want the full spec-sheet version of this site, the MB-1384 datasheet is on the home page.
+        </p>
+        <div class="cta-row">
+          <a class="cta-primary" href="/resume/Mahbod-BemaniCham-Resume.pdf" target="_blank" rel="noreferrer" data-en="Resume (EN)" data-fa="رزومه انگلیسی">Resume (EN)</a>
+          <a class="cta-link" href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" target="_blank" rel="noreferrer" data-en="Persian CV" data-fa="رزومه فارسی">Persian CV</a>
+          <a class="cta-link" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="cta-link" href="mailto:mahbod2023@gmail.com">Email</a>
+        </div>
+      </div>
 
-    <a class="item" href="/preview/notebook/">
-      <span>A / LAB NOTEBOOK</span>
-      <h2>۱. دفترچه آزمایشگاه (Lab Notebook)</h2>
-      <p>کاغذ شطرنجی کمرنگ مهندسی با خط حاشیه قرمز، یک ستون راحت برای خوندن و یادداشت‌های کوتاه تو حاشیه کنار هر پاراگراف.</p>
-    </a>
+      <!-- Playable Miniature Oscilloscope -->
+      <aside class="scope-box" aria-label="Interactive control system oscilloscope">
+        <div class="scope-top">
+          <span>CH1 · <span class="scope-mode" id="scopeMode">STEP RESPONSE</span></span>
+          <span id="scopeHint">hover projects or tune</span>
+        </div>
+        <div class="scope-screen">
+          <canvas id="scope" width="480" height="220"></canvas>
+          <div class="scope-readout">
+            <span id="readZeta">ζ = 0.45</span>
+            <span id="readWn">ωn = 6.0 rad/s</span>
+            <span id="readOs">OS: 20.5%</span>
+          </div>
+        </div>
+        <div class="scope-controls">
+          <div class="knob">
+            <label for="zeta"><span>Damping (ζ)</span><span id="zetaVal">0.45</span></label>
+            <input id="zeta" type="range" min="0.12" max="1.4" step="0.02" value="0.45" />
+          </div>
+          <div class="knob">
+            <label for="wn"><span>Freq (ωn)</span><span id="wnVal">6.0</span></label>
+            <input id="wn" type="range" min="2.5" max="12" step="0.2" value="6.0" />
+          </div>
+        </div>
+        <div class="scope-presets">
+          <button type="button" data-preset="step" class="is-on">Step</button>
+          <button type="button" data-preset="sweet">ζ = 0.707</button>
+          <button type="button" data-preset="digital">VHDL Bits</button>
+          <button type="button" data-preset="scada">GOOSE Burst</button>
+          <button type="button" id="pulseBtn">↻ Pulse</button>
+        </div>
+      </aside>
+    </section>
 
-    <a class="item" href="/preview/letter/">
-      <span>B / PLAIN LETTER</span>
-      <h2>۲. نامه کاغذی مینیمال (Human Letter &amp; Index)</h2>
-      <p>پس‌زمینه کرمِ کاغذ واقعی، بدون حتی یک کارت یا باکس — فقط یه معرفی خودمونی و لیست خطی تمیز از پروژه‌ها و کارآموزی.</p>
-    </a>
+    <!-- Selected visual work -->
+    <section class="sec" id="work">
+      <div class="sec__head">
+        <h2 data-en="Selected Work" data-fa="کارهای برگزیده">Selected Work</h2>
+        <span class="sec__hint" data-en="Hover a project to switch the scope trace · click any image to zoom" data-fa="موس رو بیاری روی هر پروژه، موج اسیلوسکوپ عوض می‌شه · روی عکس‌ها کلیک کنی بزرگ می‌شن">Hover a project to switch the scope trace · click any image to zoom</span>
+      </div>
 
-    <a class="item" href="/preview/folder/">
-      <span>C / PLAIN DIRECTORY</span>
-      <h2>۳. پوشه فایل مینیمال (Index of /mahbod/)</h2>
-      <p>یه دایرکتوری روشن و ساده با ۵ فایل واقعی (README.txt, modje-niroo.md, projects/, resume/, contact.txt) که همون‌جا نرم باز می‌شن.</p>
-    </a>
+      <div class="work-grid">
+        <article class="work" data-trace="sweet">
+          <div class="work__img" data-zoom="/images/projects/dashboard-kpi-occupancy-telemetry.jpg" data-cap="Smart Parking — ESP32-S3 live telemetry &amp; occupancy dashboard">
+            <img src="/images/projects/dashboard-kpi-occupancy-telemetry.jpg" alt="Smart Parking ESP32 dashboard" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>ESP32-S3 · PID · PYTHON</span><span>AUT</span></div>
+            <h3 data-en="Smart Parking &amp; Gate Control" data-fa="پارکینگ هوشمند و کنترل گیت با ESP32">Smart Parking &amp; Gate Control</h3>
+            <p data-en="Dual-sensor occupancy (ultrasonic + Hall), PID-tuned servo barrier with IR safety interlock, RFID + ANPR entry, and a live web telemetry dashboard."
+               data-fa="تشخیص دوگانه جایگاه با سنسور اولتراسونیک و اثر هال، راه‌بند سروو با کنترلر PID و قفل ایمنی IR، ورود با RFID + پلاک‌خوان و داشبورد وب زنده.">
+              Dual-sensor occupancy (ultrasonic + Hall), PID-tuned servo barrier with IR safety interlock, RFID + ANPR entry, and a live web telemetry dashboard.
+            </p>
+            <div class="work__foot">
+              <a href="/projects/smart-parking/" data-en="Case notes →" data-fa="توضیحات پروژه ←">Case notes →</a>
+              <a href="https://github.com/Mahbodbe/smart-parking" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="digital">
+          <div class="work__img" data-zoom="/images/projects/sysinfo.png" data-cap="Qt Deep Dive — Cross-platform hardware telemetry monitor in C++ &amp; Qt">
+            <img src="/images/projects/sysinfo.png" alt="Qt Deep Dive system telemetry monitor" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>C++17/20 · QT 5/6 · QSS</span><span>14 CHAPTERS</span></div>
+            <h3 data-en="Qt Deep Dive (EN / FA)" data-fa="مجموعه Qt Deep Dive (دوزبانه)">Qt Deep Dive (EN / FA)</h3>
+            <p data-en="A 14-chapter practical series rebuilding desktop architecture in modern C++ and Qt — from hardware monitors and SQLite DAOs to custom dark QSS."
+               data-fa="سری ۱۴ فصلی عملی برای معماری نرم‌افزار دسکتاپ با C++ مدرن و Qt — از پایشگر سخت‌افزار و SQLite تا استایل تیره QSS، به فارسی و انگلیسی.">
+              A 14-chapter practical series rebuilding desktop architecture in modern C++ and Qt — from hardware monitors and SQLite DAOs to custom dark QSS.
+            </p>
+            <div class="work__foot">
+              <a href="/projects/qt-deep-dive/" data-en="Case notes →" data-fa="توضیحات پروژه ←">Case notes →</a>
+              <a href="https://github.com/Mahbodbe/Qt-Deep-Dive" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="step">
+          <div class="work__img" data-zoom="/images/projects/mahgol.webp" data-cap="Mahgol Resin — Full-stack Django + React e-commerce platform">
+            <img src="/images/projects/mahgol.webp" alt="Mahgol Resin storefront" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>DJANGO · REACT · CELERY</span><span>PRODUCTION</span></div>
+            <h3 data-en="Mahgol Resin Storefront" data-fa="فروشگاه اینترنتی مهگل رزین">Mahgol Resin Storefront</h3>
+            <p data-en="Production e-commerce platform built with Django/DRF, React/Vite admin panel, Celery + Redis workers, and Telegram operations bots."
+               data-fa="فروشگاه واقعی ساخته‌شده با Django و DRF، پنل مدیریت React/Vite، صف کارهای Celery و Redis و ربات‌های مدیریت سفارش تلگرام.">
+              Production e-commerce platform built with Django/DRF, React/Vite admin panel, Celery + Redis workers, and Telegram operations bots.
+            </p>
+            <div class="work__foot">
+              <a href="https://mahgolresin.com" target="_blank" rel="noreferrer">mahgolresin.com ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="digital">
+          <div class="work__img" data-zoom="/images/projects/iec61850.png" data-cap="VHDL Hardware Packet Processor &amp; Industrial Protocol Labs">
+            <img src="/images/projects/iec61850.png" alt="Hardware & protocol engineering" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>VHDL · FPGA · MODELSIM</span><span>RTL</span></div>
+            <h3 data-en="Hamming ECC Packet Processor" data-fa="پردازنده بسته سخت‌افزاری همینگ (VHDL)">Hamming ECC Packet Processor</h3>
+            <p data-en="Modular RTL packet engine in VHDL with on-the-fly single-bit Hamming error correction, parameterised ALU, FSM control unit, and ModelSim verification."
+               data-fa="پردازنده بسته ماژولار در VHDL با تصحیح خطای تک‌بیتی همینگ در زمان اجرا، واحد ALU پارامتری، کنترلر FSM و شبیه‌سازی کامل در ModelSim.">
+              Modular RTL packet engine in VHDL with on-the-fly single-bit Hamming error correction, parameterised ALU, FSM control unit, and ModelSim verification.
+            </p>
+            <div class="work__foot">
+              <a href="/projects/hammingproject/" data-en="Case notes →" data-fa="توضیحات پروژه ←">Case notes →</a>
+              <a href="https://github.com/Mahbodbe/HammingProject" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modje Niroo SCADA Lab -->
+    <section class="field-note" id="internships" data-trace="scada">
+      <div>
+        <div class="field-note__eyebrow" data-en="FIELD EXPERIENCE · MODJE NIROO R&amp;D" data-fa="تجربه صنعتی · تحقیق و توسعه موج نیرو">FIELD EXPERIENCE · MODJE NIROO R&amp;D</div>
+        <h2 data-en="SCADA &amp; OT Intrusion Detection Lab" data-fa="آزمایشگاه تشخیص نفوذ اسکادا و شبکه‌های صنعتی">SCADA &amp; OT Intrusion Detection Lab</h2>
+        <p data-en="Deployed Snort 3 (Windows), Suricata, OSSEC, and Wazuh against live power-grid DNP3 and IEC 61850 / GOOSE traffic. Proved 4 intrusion scenarios, wrote a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host layers, and authored a 189-page report."
+           data-fa="راه‌اندازی Snort 3 روی ویندوز، Suricata، OSSEC و Wazuh روی ترافیک زنده DNP3 و IEC 61850 / GOOSE صنعت برق. اثبات ۴ سناریوی نفوذ، نگارش قاعده رفتاری SYN-Flood (۲۰ بسته در ۵ ثانیه)، همبسته‌سازی ۲۱ ورود ناموفق پایا-اسکادا بین شبکه و میزبان و نگارش گزارش فنی ۱۸۹ صفحه‌ای.">
+          Deployed Snort 3 (Windows), Suricata, OSSEC, and Wazuh against live power-grid DNP3 and IEC 61850 / GOOSE traffic. Proved 4 intrusion scenarios, wrote a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host layers, and authored a 189-page report.
+        </p>
+        <div class="facts">
+          <span>Snort 3 · Suricata · Wazuh</span>
+          <span>4 scenarios</span>
+          <span>20 pkt / 5 s</span>
+          <span>189p monograph</span>
+        </div>
+      </div>
+      <div class="field-thumbs">
+        <img src="/images/internship/scada-lab-arch.png" alt="SCADA lab architecture" data-zoom="/images/internship/scada-lab-arch.png" data-cap="Modje Niroo — SCADA IDS/SIEM lab architecture" loading="lazy" />
+        <img src="/images/internship/suricata-sid-1000330.jpg" alt="Suricata custom rule alert" data-zoom="/images/internship/suricata-sid-1000330.jpg" data-cap="Suricata SID 1000330 — live SCADA alert capture" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Live GitHub Repository Index -->
+    <section class="sec" id="repos">
+      <div class="sec__head">
+        <h2 data-en="All GitHub Repositories" data-fa="همه ریپازیتوری‌های گیت‌هاب">All GitHub Repositories</h2>
+        <input class="filter-input" id="q" type="search" placeholder="filter (chehr, vhdl, qt, snort)..." aria-label="Filter repositories" />
+      </div>
+      <ul class="repo-rows" id="repoRows"></ul>
+    </section>
+
+    <footer>
+      <span data-en="Mahbod BemaniCham · Tehran" data-fa="مهبد بمانی‌چم · تهران">Mahbod BemaniCham · Tehran</span>
+      <div class="links">
+        <a href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a>
+        <a href="mailto:mahbod2023@gmail.com">Email</a>
+        <a href="/">MB-1384</a>
+      </div>
+    </footer>
   </main>
+
+  <dialog class="lightbox" id="lb">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-bar">
+      <span id="lbCap"></span>
+      <button type="button" id="lbClose">ESC / Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    // ─── Bilingual toggle ───
+    let lang = "en";
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "fa" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "en" ? "فارسی" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+
+    // ─── Native <dialog> lightbox ───
+    const lb = document.getElementById("lb");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-zoom]");
+      if (!t) return;
+      lbImg.src = t.dataset.zoom;
+      lbImg.alt = t.dataset.cap || "";
+      lbCap.textContent = t.dataset.cap || "";
+      lb.showModal();
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+    // ─── Live GitHub Repos ───
+    let repos = [];
+    function renderRepos() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const list = repos.filter(r => !q || `${r.name} ${r.description || ""} ${r.language || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(q));
+      document.getElementById("repoRows").innerHTML = list.map(r => `
+        <li>
+          <a href="${esc(r.url)}" target="_blank" rel="noreferrer">
+            <span class="r-name">${esc(r.name)}</span>
+            <span class="r-desc">${esc(r.description || r.excerpt || "")}</span>
+            <span class="r-meta">${esc(r.language || "—")} · ${esc((r.pushed_at || "").slice(0, 7))}</span>
+          </a>
+        </li>`).join("");
+    }
+    document.getElementById("q").addEventListener("input", renderRepos);
+    fetch("/data/projects.json").then(r => r.json()).then(d => { repos = d.repos || []; renderRepos(); });
+
+    // ─── Tactile Oscilloscope Canvas ───
+    const canvas = document.getElementById("scope");
+    const ctx = canvas.getContext("2d");
+    const zetaEl = document.getElementById("zeta");
+    const wnEl = document.getElementById("wn");
+    const modeLabel = document.getElementById("scopeMode");
+
+    let mode = "step";
+    let phase = 0;
+    let pulseT = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function stepValue(t, z, w) {
+      if (t <= 0) return 0;
+      if (z < 0.999) {
+        const wd = w * Math.sqrt(1 - z * z);
+        const phi = Math.atan2(Math.sqrt(1 - z * z), z);
+        return 1 - (Math.exp(-z * w * t) / Math.sqrt(1 - z * z)) * Math.sin(wd * t + phi);
+      }
+      if (Math.abs(z - 1) <= 0.001) return 1 - Math.exp(-w * t) * (1 + w * t);
+      const s = Math.sqrt(z * z - 1);
+      const r1 = w * (z - s), r2 = w * (z + s);
+      return 1 - (r2 * Math.exp(-r1 * t) - r1 * Math.exp(-r2 * t)) / (r2 - r1);
+    }
+
+    function updateReadout() {
+      const z = parseFloat(zetaEl.value);
+      const w = parseFloat(wnEl.value);
+      document.getElementById("zetaVal").textContent = z.toFixed(2);
+      document.getElementById("wnVal").textContent = w.toFixed(1);
+      if (mode === "step" || mode === "sweet") {
+        const os = z < 1 ? Math.exp((-z * Math.PI) / Math.sqrt(1 - z * z)) * 100 : 0;
+        document.getElementById("readZeta").textContent = `ζ = ${z.toFixed(2)}`;
+        document.getElementById("readWn").textContent = `ωn = ${w.toFixed(1)} rad/s`;
+        document.getElementById("readOs").textContent = `OS: ${os.toFixed(1)}%`;
+      } else if (mode === "digital") {
+        document.getElementById("readZeta").textContent = "HAMMING(7,4)";
+        document.getElementById("readWn").textContent = "1-BIT ECC: OK";
+        document.getElementById("readOs").textContent = "CLK 50 MHz";
+      } else {
+        document.getElementById("readZeta").textContent = "IEC 61850 / DNP3";
+        document.getElementById("readWn").textContent = "IDS: ARMED";
+        document.getElementById("readOs").textContent = "20 pkt / 5 s";
+      }
+    }
+
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Graticule
+      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.lineWidth = 1;
+      for (let x = W / 8; x < W; x += W / 8) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = H / 4; y < H; y += H / 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      const z = parseFloat(zetaEl.value);
+      const w = parseFloat(wnEl.value);
+
+      // Reference target line
+      if (mode === "step" || mode === "sweet") {
+        ctx.strokeStyle = "rgba(230,168,60,0.22)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(0, H * 0.38); ctx.lineTo(W, H * 0.38); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Trace
+      ctx.strokeStyle = "#e6a83c";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(230,168,60,0.45)";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+
+      const N = 260;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const x = u * W;
+        let y = H * 0.5;
+
+        if (mode === "step" || mode === "sweet") {
+          const t = (u - 0.08) * 3.8;
+          const val = stepValue(t, z, w) + Math.sin(u * 40 + phase) * 0.008;
+          const reveal = pulseT > 0 ? Math.min(1, (1 - pulseT) * 1.4) : 1;
+          if (u > reveal) break;
+          y = H * 0.78 - val * (H * 0.40);
+        } else if (mode === "digital") {
+          const bits = [0,1,0,1,1,0,0,1,0,1,1,1,0,1,0,0];
+          const idx = Math.floor((u * 14 + phase * 0.35) % bits.length);
+          const bit = bits[idx];
+          y = bit ? H * 0.30 : H * 0.70;
+        } else if (mode === "scada") {
+          const carrier = Math.sin(u * 26 + phase * 1.8) * 0.16;
+          const burst = Math.exp(-Math.pow((u - ((phase * 0.18) % 1.1)), 2) / 0.0028) * Math.sin(u * 160) * 0.42;
+          y = H * 0.54 - (carrier + burst) * (H * 0.7);
+        }
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      if (!reduced) {
+        phase += 0.03;
+        if (pulseT > 0) pulseT = Math.max(0, pulseT - 0.025);
+        requestAnimationFrame(draw);
+      }
+    }
+
+    function setPreset(p) {
+      mode = p;
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("is-on", b.dataset.preset === p));
+      if (p === "sweet") { zetaEl.value = "0.71"; wnEl.value = "7.2"; modeLabel.textContent = "PID SWEET SPOT"; }
+      else if (p === "step") { modeLabel.textContent = "STEP RESPONSE"; }
+      else if (p === "digital") { modeLabel.textContent = "VHDL BITSTREAM"; }
+      else if (p === "scada") { modeLabel.textContent = "SCADA GOOSE BURST"; }
+      pulseT = 0.99;
+      updateReadout();
+      if (reduced) draw();
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+    document.getElementById("pulseBtn").addEventListener("click", () => { pulseT = 0.99; if (reduced) draw(); });
+    zetaEl.addEventListener("input", () => { if (mode !== "step") setPreset("step"); updateReadout(); if (reduced) draw(); });
+    wnEl.addEventListener("input", () => { if (mode !== "step") setPreset("step"); updateReadout(); if (reduced) draw(); });
+
+    document.querySelectorAll("[data-trace]").forEach(el => {
+      el.addEventListener("mouseenter", () => setPreset(el.dataset.trace));
+    });
+
+    updateReadout();
+    draw();
+  </script>
 </body>
 </html>
