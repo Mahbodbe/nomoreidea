@@ -493,7 +493,8 @@ def build_sitemap():
 def main():
     write_runtime()
     for lang in ("en", "fa"):
-        build_home(lang)
+        # index.html and fa/index.html are standalone MB-1384 datasheet pages
+        # that read /data/projects.json live at runtime — do not overwrite them.
         for slug in PROJECTS:
             build_project(slug, lang)
     build_404()

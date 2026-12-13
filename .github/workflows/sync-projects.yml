@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "mahbod-sync-bot"
           git config user.email "mahbod2023@gmail.com"
-          git add data/projects.json index.html fa/index.html sitemap.xml
+          git add data/projects.json sitemap.xml
           if git diff --cached --quiet; then
             echo "No repo changes — skipping commit."
           else

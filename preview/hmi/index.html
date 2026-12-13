@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <title>HMI-1384 — SCADA Operator Console (Preview 2)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <style>
+    :root {
+      --bg: #0c1014;
+      --panel: #131920;
+      --panel-head: #19222c;
+      --border: #2a3744;
+      --text: #dce4ec;
+      --muted: #8294a6;
+      --ok: #22c55e;
+      --amber: #eab308;
+      --cyan: #22d3ee;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --fa: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    html[dir="rtl"] body { font-family: var(--fa); }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--mono); }
+
+    .annunciator {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 16px; background: #090c0f; border-bottom: 2px solid var(--border);
+      font-family: var(--mono); font-size: 12px;
+    }
+    .status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .led { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 700; }
+    .led::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .tag { padding: 2px 7px; border: 1px solid var(--border); background: var(--panel); color: var(--amber); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px;
+      background: var(--panel-head); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 12px; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--amber); text-decoration: none; }
+
+    .wrap { max-width: 1200px; margin: 18px auto 48px; padding: 0 16px; display: grid; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); }
+    .panel__head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 14px; background: var(--panel-head); border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .panel__head strong { color: var(--amber); }
+    .panel__body { padding: 16px; }
+
+    .unit { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; }
+    .unit img { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--border); }
+    .unit h1 { margin: 0 0 4px; font-size: 22px; }
+    .unit p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .kpi { padding: 10px; background: #0e1318; border: 1px solid var(--border); }
+    .kpi__val { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ok); }
+    .kpi__lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .alarm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .alarm-table th, .alarm-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: start; }
+    .alarm-table th { color: var(--muted); font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; }
+    .pill-ok { display: inline-block; padding: 1px 6px; font-family: var(--mono); font-size: 11px; color: #052e16; background: var(--ok); font-weight: 700; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .filter-bar input {
+      min-width: 240px; flex: 1; max-width: 380px; min-height: 36px; padding: 6px 10px;
+      background: #0b0f13; border: 1px solid var(--border); color: var(--text); font-family: var(--mono); font-size: 13px;
+    }
+    .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .node {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      padding: 12px; background: #0e1318; border: 1px solid var(--border);
+      border-inline-start: 3px solid var(--cyan);
+    }
+    .node:hover { border-color: var(--amber); text-decoration: none; }
+    .node__id { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); }
+    .node__desc { font-size: 12.5px; color: var(--muted); }
+    .node__foot { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--amber); }
+
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="annunciator">
+    <div class="status-group">
+      <span class="led">HMI-1384 ONLINE</span>
+      <span class="tag">PREVIEW 02 · SCADA CONSOLE</span>
+      <span class="muted">SUB: AUT-EE-CTRL</span>
+      <span id="clock" class="muted">--:--:--</span>
+    </div>
+    <nav class="actions" aria-label="Preview navigation">
+      <button class="btn" id="langBtn" type="button">فارسی / EN</button>
+      <a class="btn" href="/preview/">← All 4 Previews</a>
+      <a class="btn" href="/">MB-1384 Datasheet</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel__head"><strong>UNIT-01 // ENGINEER PROFILE</strong><span class="pill-ok">NOMINAL</span></div>
+        <div class="panel__body">
+          <div class="unit">
+            <img src="/images/mahbod.jpg" alt="Mahbod BemaniCham" />
+            <div>
+              <h1 data-en="Mahbod BemaniCham" data-fa="مهبد بمانی‌چم">Mahbod BemaniCham</h1>
+              <p data-en="B.Sc. Electrical Engineering (Control Systems), Amirkabir University of Technology. Working on ReCDPR Cable-Driven Parallel Robotics (Impedance/Admittance Control), Embedded/FPGA Hardware, and OT/SCADA Intrusion Detection."
+                 data-fa="دانشجوی مهندسی برق گرایش کنترل، دانشگاه صنعتی امیرکبیر. فعال در حوزه رباتیک کابلی (ReCDPR - کنترل امپدانس)، سیستم‌های نهفته و FPGA و امنیت شبکه‌های اسکادا و صنعتی.">
+                B.Sc. Electrical Engineering (Control Systems), Amirkabir University of Technology. Working on ReCDPR Cable-Driven Parallel Robotics (Impedance/Admittance Control), Embedded/FPGA Hardware, and OT/SCADA Intrusion Detection.
+              </p>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi__val" id="kRepos">—</div><div class="kpi__lbl" data-en="PUBLIC NODES" data-fa="ریپوهای عمومی">PUBLIC NODES</div></div>
+            <div class="kpi"><div class="kpi__val">1 kHz</div><div class="kpi__lbl" data-en="ReCDPR LOOP" data-fa="حلقه کنترل ReCDPR">ReCDPR LOOP</div></div>
+            <div class="kpi"><div class="kpi__val">4</div><div class="kpi__lbl" data-en="SCADA IDS PROVEN" data-fa="سناریوهای IDS">SCADA IDS PROVEN</div></div>
+            <div class="kpi"><div class="kpi__val">189p</div><div class="kpi__lbl" data-en="FIELD REPORT" data-fa="گزارش اسکادا">FIELD REPORT</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="internships">
+        <div class="panel__head"><strong>BUS-02 // MODJE NIROO SCADA LAB</strong><span class="ltr">IEC 61850 · DNP3</span></div>
+        <div class="panel__body" style="padding:0">
+          <table class="alarm-table">
+            <thead><tr><th>PARAMETER</th><th>MEASURED</th><th>STATE</th></tr></thead>
+            <tbody>
+              <tr><td data-en="IDS / SIEM Stack" data-fa="پشته IDS و SIEM">IDS / SIEM Stack</td><td class="ltr">Snort 3 · Suricata · Wazuh</td><td><span class="pill-ok">VERIFIED</span></td></tr>
+              <tr><td data-en="SCADA Intrusion Scenarios" data-fa="سناریوهای تشخیص نفوذ">SCADA Intrusion Scenarios</td><td class="ltr">4 / live DNP3</td><td><span class="pill-ok">PROVEN</span></td></tr>
+              <tr><td data-en="SYN-Flood Threshold" data-fa="آستانه SYN-Flood">SYN-Flood Threshold</td><td class="ltr">20 pkt / 5 s</td><td><span class="pill-ok">ACTIVE</span></td></tr>
+              <tr><td data-en="Paya-SCADA Login Correlation" data-fa="همبسته‌سازی ورود پایا-اسکادا">Paya-SCADA Login Correlation</td><td class="ltr">21 events (Net+Host)</td><td><span class="pill-ok">LOGGED</span></td></tr>
+              <tr><td data-en="Grid Security Monograph" data-fa="گزارش معماری اسکادا">Grid Security Monograph</td><td class="ltr">189 pages</td><td><span class="pill-ok">ARCHIVED</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel__head"><strong>BUS-03 // LIVE GITHUB IED / RTU REPOSITORY INDEX</strong><span id="syncTag" class="muted">SYNCING...</span></div>
+      <div class="panel__body">
+        <div class="filter-bar">
+          <input id="q" type="search" placeholder="Filter nodes (vhdl, esp32, chehr, qt, scada)..." aria-label="Filter repositories" />
+          <div class="actions">
+            <a class="btn" href="/resume/Mahbod-BemaniCham-Resume.pdf" target="_blank" rel="noreferrer">EN Resume PDF ↗</a>
+            <a class="btn" href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" target="_blank" rel="noreferrer">رزومه فارسی ↗</a>
+            <a class="btn" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="btn" href="mailto:mahbod2023@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="node-grid" id="nodes"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lang = "en", repos = [];
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function tick() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toISOString().slice(11, 19) + " UTC";
+    }
+    tick(); setInterval(tick, 1000);
+
+    function renderNodes() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const filtered = repos.filter(r => !q || `${r.name} ${r.description || ""} ${r.language || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(q));
+      document.getElementById("nodes").innerHTML = filtered.map((r, i) => `
+        <a class="node" href="${esc(r.url)}" target="_blank" rel="noreferrer">
+          <div class="node__id"><span>IED-${String(i + 1).padStart(2, "0")} · ${esc(r.name)}</span><span>↗</span></div>
+          <div class="node__desc">${esc(r.description || r.excerpt || "")}</div>
+          <div class="node__foot"><span>${esc(r.language || "DOC/CFG")}</span><span>★ ${r.stars || 0} · ${esc((r.pushed_at || "").slice(0, 10))}</span></div>
+        </a>`).join("");
+    }
+
+    document.getElementById("q").addEventListener("input", renderNodes);
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "fa" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+
+    fetch("/data/projects.json").then(r => r.json()).then(d => {
+      repos = d.repos || [];
+      document.getElementById("kRepos").textContent = (d.stats && d.stats.repos) || repos.length;
+      document.getElementById("syncTag").textContent = "SYNC " + (d.syncedAt || "").slice(0, 10);
+      renderNodes();
+    });
+  </script>
+</body>
+</html>
