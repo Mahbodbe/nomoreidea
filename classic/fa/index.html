@@ -1,402 +1,609 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="cobalt">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>مهبد بمانی‌چم — مهندسی برق، سیستم‌های نهفته، FPGA و امنیت اسکادا</title>
-<meta name="description" content="مهبد بمانی‌چم، دانشجوی مهندسی برق (کنترل) دانشگاه صنعتی امیرکبیر. پروژه‌های ESP32، VHDL/FPGA، امنیت اسکادا (Snort 3 و IEC 61850)، Qt/C++ و وب." />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="author" content="Mahbod BemaniCham" />
-<link rel="canonical" href="https://nomoreidea.ir/fa/" />
-<link rel="alternate" hreflang="en" href="https://nomoreidea.ir/" />
-<link rel="alternate" hreflang="fa" href="https://nomoreidea.ir/fa/" />
-<link rel="alternate" hreflang="x-default" href="https://nomoreidea.ir/" />
-<meta property="og:site_name" content="Mahbod BemaniCham" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="مهبد بمانی‌چم — مهندسی برق، سیستم‌های نهفته، FPGA و امنیت اسکادا" />
-<meta property="og:description" content="مهندسی برق امیرکبیر: ESP32، VHDL/FPGA، امنیت اسکادا و تشخیص نفوذ، Qt/C++ و وب." />
-<meta property="og:url" content="https://nomoreidea.ir/fa/" />
-<meta property="og:locale" content="fa_IR" />
-<meta property="og:locale:alternate" content="en_US" />
-<meta property="og:image" content="https://nomoreidea.ir/images/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="پرتره مهبد بمانی‌چم در تهران" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="مهبد بمانی‌چم — مهندسی برق، سیستم‌های نهفته، FPGA و امنیت اسکادا" />
-<meta name="twitter:description" content="مهبد بمانی‌چم، دانشجوی مهندسی برق (کنترل) دانشگاه صنعتی امیرکبیر. پروژه‌های ESP32، VHDL/FPGA، امنیت اسکادا (Snort 3 و IEC 61850)، Qt/C++ و وب." />
-<meta name="twitter:image" content="https://nomoreidea.ir/images/og-image.jpg" />
-<meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#141824" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="apple-touch-icon" href="/icons/icon-180.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<script>(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("site_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/css/fonts.css?v=5f127a23" />
-<link rel="stylesheet" href="/css/tokens.css?v=1e645a3e" />
-<link rel="stylesheet" href="/css/site.css?v=40dec009" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nomoreidea.ir/#website", "url": "https://nomoreidea.ir/", "name": "Mahbod BemaniCham", "alternateName": "مهبد بمانی‌چم", "inLanguage": ["en", "fa"], "publisher": {"@id": "https://nomoreidea.ir/#person"}}, {"@type": "ProfilePage", "@id": "https://nomoreidea.ir/fa/#profile", "url": "https://nomoreidea.ir/fa/", "name": "مهبد بمانی‌چم — مهندسی برق، سیستم‌های نهفته، FPGA و امنیت اسکادا", "description": "مهبد بمانی‌چم، دانشجوی مهندسی برق (کنترل) دانشگاه صنعتی امیرکبیر. پروژه‌های ESP32، VHDL/FPGA، امنیت اسکادا (Snort 3 و IEC 61850)، Qt/C++ و وب.", "inLanguage": "fa", "dateCreated": "2025-01-01T00:00:00+03:30", "dateModified": "2026-12-01T00:00:00+03:30", "isPartOf": {"@id": "https://nomoreidea.ir/#website"}, "mainEntity": {"@type": "Person", "@id": "https://nomoreidea.ir/#person", "name": "مهبد بمانی‌چم", "alternateName": "Mahbodbe", "identifier": "Mahbodbe", "url": "https://nomoreidea.ir/fa/", "image": "https://nomoreidea.ir/images/mahbod.jpg", "jobTitle": "دانشجوی مهندسی برق (کنترل)", "description": "مهبد بمانی‌چم، دانشجوی مهندسی برق (کنترل) دانشگاه صنعتی امیرکبیر. پروژه‌های ESP32، VHDL/FPGA، امنیت اسکادا (Snort 3 و IEC 61850)، Qt/C++ و وب.", "address": {"@type": "PostalAddress", "addressLocality": "Tehran", "addressCountry": "IR"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amirkabir University of Technology", "alternateName": ["Tehran Polytechnic", "دانشگاه صنعتی امیرکبیر"]}, "sameAs": ["https://github.com/Mahbodbe", "https://www.linkedin.com/in/mahbod-bemanicham-048b252ab", "https://t.me/Mb_Mb84"], "knowsAbout": ["Embedded Systems", "Digital Design", "FPGA", "VHDL", "ESP32", "Control Systems", "SCADA", "IEC 61850", "DNP3", "Snort 3", "Suricata", "Wazuh", "OT Security", "Qt", "Django"]}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nomoreidea.ir/images/og-image.jpg"}}]}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="مهبد بمانی‌چم — دانشجوی مهندسی برق (کنترل) در دانشگاه صنعتی امیرکبیر. سخت‌افزار نهفته، FPGA/VHDL، C++/Qt و امنیت شبکه‌های اسکادا." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://nomoreidea.ir/classic/fa/" />
+  <link rel="alternate" hreflang="en" href="https://nomoreidea.ir/classic/" />
+  <link rel="alternate" hreflang="fa" href="https://nomoreidea.ir/classic/fa/" />
+  <link rel="alternate" hreflang="x-default" href="https://nomoreidea.ir/classic/" />
+  <title>مهبد بمانی‌چم — نمای میز کار</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <style>
+    :root {
+      --bg: #111110;
+      --bg-soft: #171614;
+      --bg-well: #0d0d0c;
+      --ink: #ece9e2;
+      --muted: #989388;
+      --faint: #5e5a52;
+      --line: #272522;
+      --line-hi: #3e3b35;
+      --amber: #e6a83c;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --fa: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--fa);
+      font-size: 15.5px;
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--mono); }
+
+    .top {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 26px 24px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-weight: 600; font-size: 14.5px; direction: ltr;
+    }
+    .brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .lang-btn {
+      display: inline-flex; align-items: center;
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 5px 11px; min-height: 32px; color: var(--ink); font-size: 12.5px;
+      font-family: var(--mono);
+    }
+    .lang-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 24px 96px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .who { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .who img {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line-hi);
+    }
+    .who h1 {
+      margin: 0; font-size: clamp(24px, 3.4vw, 32px);
+      font-weight: 700; line-height: 1.3;
+    }
+    .who span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+
+    .intro-text { margin: 0 0 14px; color: #d6d2c9; font-size: 15px; }
+    .intro-text.sub { color: var(--muted); font-size: 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; font-size: 13.5px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 15px; border-radius: 7px;
+      background: var(--ink); color: var(--bg); font-weight: 600;
+    }
+    .cta-primary:hover { background: var(--amber); color: #111; }
+    .cta-link {
+      display: inline-flex; align-items: center; padding: 8px 0;
+      color: var(--muted); border-bottom: 1px solid transparent;
+    }
+    .cta-link:hover { color: var(--ink); border-bottom-color: var(--amber); }
+
+    .scope-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      direction: ltr;
+    }
+    .scope-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .scope-mode { color: var(--amber); font-weight: 600; }
+    .scope-screen {
+      position: relative;
+      background: var(--bg-well);
+      border: 1px solid var(--line-hi);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 196px;
+    }
+    .scope-screen canvas { display: block; width: 100%; height: 100%; }
+    .scope-readout {
+      position: absolute; bottom: 8px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: rgba(230, 168, 60, 0.85);
+      pointer-events: none;
+    }
+    .scope-controls {
+      margin-top: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
+    }
+    .knob label {
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 4px;
+    }
+    .knob input[type="range"] {
+      width: 100%; accent-color: var(--amber); cursor: pointer; margin: 0;
+    }
+    .scope-presets {
+      margin-top: 10px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .scope-presets button {
+      background: var(--bg-well); border: 1px solid var(--line); border-radius: 5px;
+      color: var(--muted); font-family: var(--mono); font-size: 11px;
+      padding: 5px 9px; cursor: pointer; min-height: 30px;
+    }
+    .scope-presets button:hover, .scope-presets button.is-on {
+      border-color: var(--amber); color: var(--amber);
+    }
+
+    .sec { padding: 52px 0 0; }
+    .sec__head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sec__head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .sec__hint { font-size: 13px; color: var(--muted); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .work {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .18s;
+    }
+    .work:hover { border-color: var(--line-hi); }
+    .work__img {
+      position: relative; aspect-ratio: 16 / 9; background: var(--bg-well);
+      border-bottom: 1px solid var(--line); overflow: hidden; cursor: zoom-in;
+    }
+    .work__img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .35s ease;
+    }
+    .work:hover .work__img img { transform: scale(1.02); }
+    .work__body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .work__meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--amber); direction: ltr;
+    }
+    .work h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    .work p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .work__foot {
+      margin-top: auto; padding-top: 12px;
+      display: flex; gap: 16px; font-size: 12.5px; color: var(--ink);
+    }
+    .work__foot a { border-bottom: 1px solid var(--line-hi); padding-bottom: 1px; }
+    .work__foot a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+    .field-note {
+      margin-top: 52px;
+      padding: 28px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+    }
+    .field-note__eyebrow { font-size: 12px; color: var(--amber); margin-bottom: 6px; font-weight: 600; }
+    .field-note h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+    .field-note p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .facts {
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-family: var(--mono); font-size: 12px; color: var(--ink);
+      padding-top: 12px; border-top: 1px solid var(--line); direction: ltr;
+    }
+    .field-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-thumbs img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 7px; border: 1px solid var(--line-hi); cursor: zoom-in;
+    }
+
+    .filter-input {
+      background: transparent; border: 0; border-bottom: 1px solid var(--line-hi);
+      padding: 6px 2px; min-width: 220px; color: var(--ink);
+      font-family: var(--fa); font-size: 13px; outline: none;
+    }
+    .filter-input:focus { border-bottom-color: var(--amber); }
+    .filter-input::placeholder { color: var(--faint); }
+
+    .repo-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .repo-rows li { border-bottom: 1px solid var(--line); }
+    .repo-rows a {
+      display: grid; grid-template-columns: 200px 1fr auto; gap: 8px 20px; align-items: baseline;
+      padding: 13px 4px; transition: background .12s;
+    }
+    .repo-rows a:hover { background: rgba(255, 255, 255, 0.025); }
+    .repo-rows a:hover .r-name { color: var(--amber); }
+    .r-name { font-family: var(--mono); font-size: 13.5px; font-weight: 600; direction: ltr; text-align: end; }
+    .r-desc { font-size: 13.5px; color: var(--muted); direction: ltr; text-align: start; }
+    .r-meta { font-family: var(--mono); font-size: 11.5px; color: var(--faint); white-space: nowrap; direction: ltr; }
+
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 12.5px; direction: ltr; }
+    footer a:hover { color: var(--amber); }
+
+    dialog.lightbox {
+      background: transparent; border: 0; padding: 0; max-width: min(92vw, 1080px); max-height: 90vh;
+    }
+    dialog.lightbox::backdrop { background: rgba(8, 8, 7, 0.86); backdrop-filter: blur(4px); }
+    dialog.lightbox img { display: block; max-width: 100%; max-height: 82vh; border-radius: 8px; border: 1px solid var(--line-hi); }
+    dialog.lightbox .lb-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 10px; font-size: 13px; color: var(--ink);
+    }
+    dialog.lightbox button {
+      background: var(--bg-soft); border: 1px solid var(--line-hi); color: var(--ink);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: var(--fa); font-size: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .field-note { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .repo-rows a { grid-template-columns: 1fr auto; }
+      .r-name { text-align: start; }
+      .r-desc { grid-column: 1 / -1; }
+    }
+  </style>
 </head>
-
-<body class="fa-mode">
-<a class="skip" href="#work" data-i18n="skip_to_index">رفتن به پروژه‌ها</a>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-
-<header class="nav">
-  <div class="shell nav__inner">
-    <a class="wordmark" href="#top"><span data-i18n="brand">مهبد بمانی‌چم</span><span class="wordmark__dot" aria-hidden="true"></span></a>
-    <nav class="nav__links" aria-label="Sections">
-      <a class="nav__link" href="#work"><span class="nav__num" aria-hidden="true">01</span><span data-i18n="nav_work">پروژه‌ها</span></a>
-      <a class="nav__link" href="#stack"><span class="nav__num" aria-hidden="true">02</span><span data-i18n="nav_stack">مهارت‌ها</span></a>
-      <a class="nav__link" href="#about"><span class="nav__num" aria-hidden="true">03</span><span data-i18n="nav_about">درباره من</span></a>
-      <a class="nav__link" href="#internships"><span class="nav__num" aria-hidden="true">04</span><span data-i18n="nav_internship">کارآموزی</span></a>
-      <a class="nav__link" href="#webdesigns"><span class="nav__num" aria-hidden="true">05</span><span data-i18n="nav_web">وب</span></a>
-      <a class="nav__link" href="#contact"><span class="nav__num" aria-hidden="true">06</span><span data-i18n="nav_contact">ارتباط</span></a>
+<body>
+  <header class="top">
+    <a class="brand" href="/fa/"><i></i><span>nomoreidea.ir</span></a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#work">کارها</a>
+      <a href="#internships">موج نیرو</a>
+      <a href="#repos">ریپوها</a>
+      <a href="/fa/">دیتاشیت صفحه اول</a>
+      <a class="lang-btn" href="/classic/" hreflang="en" lang="en">English</a>
     </nav>
-    <div class="nav__actions">
-      <button class="icon-btn" id="palBtn" type="button" aria-label="Open command palette" title="Ctrl K"><span aria-hidden="true">⌘</span></button>
-      <button class="icon-btn" id="termBtn" type="button" aria-label="Open terminal" title="~"><span aria-hidden="true">&gt;_</span></button>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cycle color theme" title="T"><span aria-hidden="true">◑</span></button>
-      <a class="lang-toggle" id="langToggle" href="/" hreflang="en" lang="en" data-i18n-aria="switch_language" aria-label="تغییر زبان">
-        <span class="lang-opt" data-l="en">EN</span><span class="lang-sep">/</span><span class="lang-opt is-active" data-l="fa">فا</span>
-      </a>
-    </div>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-
-  <!-- hero -->
-  <section class="band hero">
-    <div class="shell">
-      <div class="status-row">
-        <span class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="status_open">آماده همکاری و پروژه‌های جدید</span></span>
-        <span class="clock" aria-hidden="true"><span>TEH</span><span id="tehranClock">--:--:--</span></span>
-      </div>
-      <div class="hero__grid">
-        <div class="hero__col">
-          <p class="hero__eyebrow label" data-i18n="hero_eyebrow">دانشگاه صنعتی امیرکبیر · مهندسی برق · کنترل</p>
-          <h1 class="hero__display" data-i18n="hero_title">سلام، من <em>مهبدم</em>.</h1>
-          <p class="hero__lede" data-i18n="hero_lede">دانشجوی مهندسی برق (گرایش کنترل) در دانشگاه صنعتی امیرکبیر. با ESP32 و VHDL کار می‌کنم، با Qt و C++ برنامه دسکتاپ می‌سازم و تابستان ۱۴۰۵ توی واحد R&D شرکت موج نیرو روی معماری و امنیت اسکادا و تشخیص نفوذ کارآموزی گذروندم.</p>
-          <div class="hero__meta">
-            <span class="label" data-i18n="meta_loc">تهران، ایران</span>
-            <span class="label" data-i18n="meta_degree">کارشناسی مهندسی برق · کنترل</span>
-          </div>
-          <div class="hero__actions">
-            <a class="btn-solid" href="#work"><span data-i18n="view_index">دیدن پروژه‌ها</span> <span aria-hidden="true">↓</span></a>
-            <a class="cta-type" href="/fa/lab/"><span data-i18n="datasheet_btn">نسخه دیتاشیت (MB-1384)</span> <span aria-hidden="true">↗</span></a>
-            <a class="cta-type" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="cta-type" href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" data-resume hidden download><span data-i18n="resume_btn">رزومه PDF</span> <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <div class="hero__aside">
-          <figure class="hero__portrait">
-            <img class="hero__img" src="/images/mahbod.webp" width="720" height="960" alt="پرتره مهبد بمانی‌چم در تهران" fetchpriority="high" decoding="async" />
-            <figcaption data-i18n="hero_caption">تهران · مهندسی برق امیرکبیر</figcaption>
-          </figure>
-          <nav class="nb-card quick-index" aria-label="Quick index">
-            <p class="quick-index__head label" data-i18n="index_heading">توی این صفحه</p>
-            <ol class="quick-index__list">
-              <li><a href="/fa/lab/"><span data-i18n="index_00">نسخه دیتاشیت (MB-1384)</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">00</span></a></li>
-              <li><a href="#featured"><span data-i18n="index_01">پروژه‌های منتخب</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">01</span></a></li>
-              <li><a href="#work"><span data-i18n="index_02">همه مخازن گیت‌هاب</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">02</span></a></li>
-              <li><a href="#internships"><span data-i18n="index_03">کارآموزی موج نیرو</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">03</span></a></li>
-              <li><a href="#webdesigns"><span data-i18n="index_04">پروژه‌های وب</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">04</span></a></li>
-              <li><a href="#contact"><span data-i18n="index_05">تماس با من</span><span class="quick-index__dots" aria-hidden="true"></span><span class="mono">05</span></a></li>
-            </ol>
-          </nav>
-        </div>
-      </div>
-      <div class="stats reveal" id="stats">
-        <div class="stats__cell"><span class="stats__num" id="statRepos">18</span><span class="label" data-i18n="count_repos">مخزن عمومی</span></div>
-        <div class="stats__cell"><span class="stats__num" id="statStars">8</span><span class="label" data-i18n="count_stars">ستاره</span></div>
-        <div class="stats__cell"><span class="stats__num" id="statFollowers">3</span><span class="label" data-i18n="count_followers">دنبال‌کننده</span></div>
-        <div class="stats__cell"><span class="stats__num" id="statSince">2023</span><span class="label" data-i18n="count_since">توی گیت‌هاب از</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- capabilities -->
-  <div class="band caps" role="presentation">
-    <ul class="shell">
-      <li>ESP32-S3</li><li>VHDL / FPGA</li><li>C / C++23</li><li>Qt 5·6</li><li>Python</li><li>SCADA</li>
-      <li>IEC 61850</li><li>DNP3</li><li>Snort 3 / Suricata</li><li>Wazuh</li><li>Django</li><li>Git</li>
-    </ul>
-  </div>
-
-  <!-- featured projects (own pages) -->
-  <section class="band section" id="featured">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="featured_title">پروژه‌های منتخب</h2>
-        <p class="section__note" data-i18n="featured_note">چهار پروژه‌ای که بهتره اول سراغشون بری. هر کدوم صفحه جدا داره و توضیح می‌ده دقیقاً چی می‌سازه و سهم من چی بوده.</p>
-      </header>
-      <div class="pgrid pgrid--featured">
-        <a class="pcard pcard--page" href="/fa/projects/smart-parking/"><div class="pcard__top"><span class="pcard__name">پارکینگ هوشمند: داده‌برداری و کنترل گیت با ESP32</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">سامانه کامل ابزار دقیق و کنترل برای پارکینگ چندطبقه: تشخیص دوگانه اشغال جایگاه، راه‌بند با کنترلر PID، احراز هویت دومرحله‌ای خودرو و داشبورد وب زنده.</p><ul class="pcard__topics"><li>ESP32-S3</li><li>C++</li><li>Python</li><li>SQLite / PostgreSQL</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Embedded / IoT</span><span class="pcard__spacer"></span><span>مشاهده جزئیات</span></div></a>
-        <a class="pcard pcard--page" href="/fa/projects/hammingproject/"><div class="pcard__top"><span class="pcard__name">پردازنده بسته سخت‌افزاری با تصحیح خطای همینگ در VHDL</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">پردازنده بسته ماژولار در سطح RTL که فریم‌های سریال را دریافت می‌کند، خطای تک‌بیتی را به‌صورت بلادرنگ با دیکودر همینگ سخت‌افزاری اصلاح می‌کند و عملیات را با ALU و واحد کنترل FSM اجرا می‌کند.</p><ul class="pcard__topics"><li>VHDL</li><li>FPGA</li><li>ModelSim</li><li>RTL Design</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Digital Design / FPGA</span><span class="pcard__spacer"></span><span>مشاهده جزئیات</span></div></a>
-        <a class="pcard pcard--page" href="/fa/projects/qt-deep-dive/"><div class="pcard__top"><span class="pcard__name">Qt Deep Dive: معماری برنامه‌های دسکتاپ، فصل به فصل</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">مجموعه آموزشی و عملی ۱۴ فصلی برای ساخت نرم‌افزارهای دسکتاپ با Qt 5/6 و C++ مدرن.</p><ul class="pcard__topics"><li>Qt 5/6</li><li>C++17/20</li><li>QSS</li><li>SQLite</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Desktop Software</span><span class="pcard__spacer"></span><span>مشاهده جزئیات</span></div></a>
-        <a class="pcard pcard--page" href="/fa/projects/snort3-windows/"><div class="pcard__top"><span class="pcard__name">یکپارچه‌سازی و بیلد Snort 3 و LibDAQ روی ویندوز</span><span class="pcard__go" aria-hidden="true">→</span></div><p class="pcard__excerpt">محیط بیلد و یکپارچه‌سازی تکرارپذیر برای اجرای Snort 3 و LibDAQ روی ویندوز — برگرفته از آزمایشگاه تشخیص نفوذ اسکادا برای زمانی که بازرسی عمیق بسته باید مستقیم در محیط ویندوز اجرا شود.</p><ul class="pcard__topics"><li>Snort 3</li><li>LibDAQ</li><li>Npcap</li><li>Windows</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Network Security / IDS</span><span class="pcard__spacer"></span><span>مشاهده جزئیات</span></div></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- live project index -->
-  <section class="band section" id="work">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="work_title">همه مخازن گیت‌هاب</h2>
-        <p class="section__note" data-i18n="work_note">مستقیم از گیت‌هاب خودم خونده می‌شه. می‌تونی بر اساس موضوع یا زبان فیلتر کنی.</p>
-        <span class="badge-live is-off" id="liveBadge"><i aria-hidden="true"></i><span id="liveBadgeText" data-i18n="badge_syncing">در حال دریافت…</span></span>
-      </header>
-      <div class="toolbar">
-        <div class="toolbar__search">
-          <input id="projSearch" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="جست‌وجو بین مخازن…" aria-label="Search projects" data-i18n-ph="search_ph" />
-          <kbd class="kbd" aria-hidden="true">/</kbd>
-        </div>
-        <label class="toolbar__sort">
-          <span class="label" data-i18n="sort_label">مرتب‌سازی</span>
-          <select id="projSort" aria-label="Sort projects">
-            <option value="pushed" data-i18n="sort_pushed">آخرین آپدیت</option>
-            <option value="stars" data-i18n="sort_stars">بیشترین ستاره</option>
-            <option value="name" data-i18n="sort_name">نام الفبایی</option>
-          </select>
-        </label>
-      </div>
-      <div class="chips" id="projChips"></div>
-      <div class="pgrid" id="projectGrid" aria-live="polite">
-        <a class="pcard" href="https://github.com/Mahbodbe/smart-parking" target="_blank" rel="noreferrer" data-repo="Mahbodbe/smart-parking" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">smart-parking <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Course: Instrumentation and Measurement Institution: Amirkabir University of Technology (Tehran Polytechnic) — Department of Electrical Engineering</p><ul class="pcard__topics"><li>embedded</li><li>esp32</li><li>iot</li><li>smart-parking</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/HammingProject" target="_blank" rel="noreferrer" data-repo="Mahbodbe/HammingProject" style="--lang-dot:#adb2cb"><div class="pcard__top"><span class="pcard__name">HammingProject <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">A robust, modular, and fully verifiable VHDL Hardware Packet Processor Engine designed for digital communication pipelines. This system integrates an asynchronous-to-synchronous protocol interface, data serialization layers, an execution Arithmetic Logic Unit (ALU), memory registers, and an…</p><ul class="pcard__topics"><li>digital-design</li><li>error-correction</li><li>fpga</li><li>vhdl</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>VHDL</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/Qt-Deep-Dive" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Qt-Deep-Dive" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">Qt-Deep-Dive <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">From core widgets, cross-platform hardware monitors, and custom QSS dark styling to model/view databases, multi-threading, IPC, plugins, and Qt Quick animations.</p><ul class="pcard__topics"><li>cpp</li><li>qml</li><li>qt</li><li>tutorial</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-01</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/snort3-windows" target="_blank" rel="noreferrer" data-repo="Mahbodbe/snort3-windows"><div class="pcard__top"><span class="pcard__name">snort3-windows <span class="flag-pin" title="featured">★</span></span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Persian documentation</p><ul class="pcard__topics"><li>ids</li><li>libdaq</li><li>network-security</li><li>npcap</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-16</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/aut-assistant" target="_blank" rel="noreferrer" data-repo="Mahbodbe/aut-assistant"><div class="pcard__top"><span class="pcard__name">aut-assistant </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">اپلیکیشن متن‌باز و غیررسمی برای دانشجویان دانشگاه صنعتی امیرکبیر با معماری یکپارچه Kotlin Multiplatform + Compose Multiplatform برای اندروید، ویندوز، لینوکس و مک؛ که تقویم غذای سلف‌ها (عادی، خوابگاهی و غذای مکمل)، استخر و باشگاه بدنسازی (food.aut.ac.ir)، ددلاین‌های کورسز (courses.aut.ac.ir) و…</p><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Kotlin</span><span title="stars">★ 2</span><span title="forks">⑂ 2</span><span class="pcard__spacer"></span><span>آپدیت 2026-12-01</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/Mahbodbe" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Mahbodbe"><div class="pcard__top"><span class="pcard__name">Mahbodbe </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Mahbod BemaniCham - EE undergrad (AUT): embedded, Qt, SCADA</p><ul class="pcard__topics"><li>profile</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-11-27</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/spotify-bot" target="_blank" rel="noreferrer" data-repo="Mahbodbe/spotify-bot" style="--lang-dot:#3572A5"><div class="pcard__top"><span class="pcard__name">spotify-bot </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">title: Spotify Telegram Bot emoji: 🎵 colorFrom: green colorTo: blue sdk: docker app_port: 7860</p><ul class="pcard__topics"><li>docker</li><li>python</li><li>spotify</li><li>telegram-bot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Python</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-11-26</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/Logic-Circuit-C" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Logic-Circuit-C" style="--lang-dot:#6E4C13"><div class="pcard__top"><span class="pcard__name">Logic-Circuit-C </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">ATmega32 firmware exercises and mini-projects in C — written while learning embedded C, with Proteus simulations alongside the code.</p><ul class="pcard__topics"><li>atmega32</li><li>avr</li><li>embedded-c</li><li>proteus</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Assembly</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/VHDL-Learning-Project" target="_blank" rel="noreferrer" data-repo="Mahbodbe/VHDL-Learning-Project" style="--lang-dot:#e34c26"><div class="pcard__top"><span class="pcard__name">VHDL-Learning-Project </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Welcome to this repository! This project serves as a comprehensive learning journey into digital logic design and hardware description languages.</p><ul class="pcard__topics"><li>digital-logic</li><li>fpga</li><li>modelsim</li><li>vhdl</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>HTML</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/Learning-Qt" target="_blank" rel="noreferrer" data-repo="Mahbodbe/Learning-Qt" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">Learning-Qt </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Primary Reference: Getting Started with Qt 5 by Benjamin Baka Author: Mahbod BemaniCham (@Mahbodbe)</p><ul class="pcard__topics"><li>cpp</li><li>gui</li><li>qt</li><li>qt-creator</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/DoorLock" target="_blank" rel="noreferrer" data-repo="Mahbodbe/DoorLock" style="--lang-dot:#6E4C13"><div class="pcard__top"><span class="pcard__name">DoorLock </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Welcome to this repository! This project is a smart security and door lock system developed using various electronic modules. The goal of this project is to create a seamless, secure access system featuring user authentication and motion detection.</p><ul class="pcard__topics"><li>arduino</li><li>embedded</li><li>esp32</li><li>iot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Assembly</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/AP1405" target="_blank" rel="noreferrer" data-repo="Mahbodbe/AP1405" style="--lang-dot:#f34b7d"><div class="pcard__top"><span class="pcard__name">AP1405 </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">این مخزن (Repository) شامل کدهای منبع، تمرین‌ها و پروژه‌های درس برنامه‌نویسی پیشرفته است که در نیم‌سال دوم سال تحصیلی ۱۴۰۵-۱۴۰۴ (ترم زوج) در دانشکده مهندسی برق دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران) ارائه می‌شود. در این دوره، مفاهیم پیشرفته برنامه‌نویسی با استفاده از دو زبان $C++23$ و Python…</p><ul class="pcard__topics"><li>algorithms</li><li>cpp</li><li>python</li><li>university-course</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>C++</span><span title="stars">★ 1</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-05</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/goose-lab" target="_blank" rel="noreferrer" data-repo="Mahbodbe/goose-lab"><div class="pcard__top"><span class="pcard__name">goose-lab </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">🚧 Status: just getting started. This repo is a fresh scaffold — folders, docs and roadmap are in place, the implementation is ahead of us. Follow along as it grows.</p><ul class="pcard__topics"><li>goose</li><li>iec61850</li><li>python</li><li>scada</li></ul><div class="pcard__foot"><span></span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-09-04</span></div></a>
-        <a class="pcard" href="https://github.com/Mahbodbe/sale-bot" target="_blank" rel="noreferrer" data-repo="Mahbodbe/sale-bot" style="--lang-dot:#3572A5"><div class="pcard__top"><span class="pcard__name">sale-bot </span><span class="pcard__go" aria-hidden="true">↗</span></div><p class="pcard__excerpt">Telegram sales accounting for Persian craft &amp; event sellers</p><ul class="pcard__topics"><li>python</li><li>telegram-bot</li></ul><div class="pcard__foot"><span class="pcard__lang"><i aria-hidden="true"></i>Python</span><span title="stars">★ 0</span><span title="forks">⑂ 0</span><span class="pcard__spacer"></span><span>آپدیت 2026-08-28</span></div></a>
-      </div>
-      <p class="sync-note label" id="syncNote">همگام‌سازی از گیت‌هاب · 2026-12-01</p>
-    </div>
-  </section>
-
-  <!-- background -->
-  <section class="plate">
-    <div class="shell">
-      <div class="plate__inner">
-        <span class="plate__label" data-i18n="plate_label">رویکردم</span>
-        <p class="plate__claim" data-i18n="plate_claim">تست روی سخت‌افزار واقعی رو به حدس زدن تو شبیه‌سازی ترجیح می‌دم. <em>وقتی روی میز کار جواب بده، یعنی تمومه.</em></p>
-        <dl class="plate__grid">
-          <div class="plate__row"><dt data-i18n="studying">دانشگاه</dt><dd data-i18n="studying_value">کارشناسی مهندسی برق (کنترل)، دانشگاه صنعتی امیرکبیر</dd></div>
-          <div class="plate__row"><dt data-i18n="ta">تدریسیاری</dt><dd data-i18n="ta_value">حل‌تمرین الکترومغناطیس (دکتر عسکرپور) و مدارهای منطقی (دکتر پورفرد)</dd></div>
-          <div class="plate__row"><dt data-i18n="focus_label">الان روی چی کار می‌کنم</dt><dd data-i18n="focus_value">امنیت SCADA و IEC 61850، اجرای Snort 3 روی ویندوز، ESP32 و Qt/C++</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- stack -->
-  <section class="band section" id="stack">
-    <div class="shell">
-      <div class="section--split">
-        <header class="section__head">
-          <h2 class="section__title" data-i18n="tools_title">ابزارهایی که واقعاً باهاشون کار کردم</h2>
-          <p class="section__note" data-i18n="tools_note">هر چیزی که اینجاست توی یه پروژه واقعی، آزمایشگاه یا سرویس زنده استفاده شده.</p>
-        </header>
-        <table class="spec">
-          <caption class="label" data-i18n="tools_caption">ابزارهای سخت‌افزاری و نرم‌افزاری</caption>
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="tools_layer">بخش</th>
-              <th scope="col" data-i18n="tools_tools">ابزارها</th>
-              <th scope="col" data-i18n="tools_used">کجا استفاده شده</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row" data-i18n="tool_silicon">سخت‌افزار و میکرو</th><td>ESP32-S3 · ATmega32 · FPGA · RFID</td><td data-i18n="tool_silicon_used">پارکینگ هوشمند، قفل RFID، تمرین‌های AVR</td></tr>
-            <tr><th scope="row" data-i18n="tool_hdl">FPGA و دیجیتال</th><td>VHDL · RTL design · ModelSim</td><td data-i18n="tool_hdl_used">پردازنده بسته همینگ، آزمایشگاه ModelSim</td></tr>
-            <tr><th scope="row" data-i18n="tool_firmware">C و C++</th><td>C · C++17/20/23 · AVR Assembly</td><td data-i18n="tool_firmware_used">ESP32-S3، ATmega32 و پروژه‌های درسی</td></tr>
-            <tr><th scope="row" data-i18n="tool_scada">اسکادا و IDS</th><td>IEC 61850 · DNP3 · IEC 104 · Snort 3 · Suricata · Wazuh</td><td data-i18n="tool_scada_used">R&D موج نیرو، تحلیلگر GOOSE، Snort 3 ویندوز</td></tr>
-            <tr><th scope="row" data-i18n="tool_application">دسکتاپ و وب</th><td>Qt 5/6 · QML · Python · Django · Next.js</td><td data-i18n="tool_application_used">Qt Deep Dive، فروشگاه مه‌گل رزین، متیس</td></tr>
-            <tr><th scope="row" data-i18n="tool_bench">آزمایشگاه و زیرساخت</th><td>Git · Linux · Proteus · Altium · SQLite · PostgreSQL</td><td data-i18n="tool_bench_used">Proteus، Altium، لینوکس، Git، PostgreSQL</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- about (hybrid bento lab-notebook) -->
-  <section class="band section" id="about">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="about_title">درباره من</h2>
-      </header>
-      <div class="bento-two">
-        <div class="nb-card nb-card--prose">
-          <div class="prose">
-            <p data-i18n="about_p1">بیشترین چیزهایی که یاد گرفتم وسط دیباگ کردن کارهای خراب بوده: سروویی که تا تنظیم PWM درست نمی‌شد می‌لرزید، دیکودر VHDL که تو ModelSim اوکی بود ولی رو برد جواب نمی‌داد، یا ورکر Celery که نصفه‌شب بی‌صدا می‌خوابید.</p>
-            <p data-i18n="about_p2">توضیح دادن مطالب رو هم دوست دارم. دو ترم حل‌تمرین الکترومغناطیس (دکتر عسکرپور) و مدارهای منطقی (دکتر پورفرد) بودم و بهترین راه برای فهمیدن نقاط ضعف خودم همین بود.</p>
-            <p data-i18n="about_p3">هر پروژه‌ای که اینجا می‌بینی لینک مستقیم به گیت‌هاب یا نسخه زنده داره تا بتونی خود کدها رو ببینی.</p>
-          </div>
-          <ol class="signal-flow" aria-label="Engineering signal path">
-            <li><span class="mono">L0</span><span data-i18n="flow_1">VHDL / FPGA</span></li>
-            <li><span class="mono">L1</span><span data-i18n="flow_2">ESP32 و AVR</span></li>
-            <li><span class="mono">L2</span><span data-i18n="flow_3">اسکادا و IDS</span></li>
-            <li><span class="mono">L3</span><span data-i18n="flow_4">Qt و وب</span></li>
-          </ol>
-        </div>
-        <aside class="nb-card nb-card--spine">
-          <p class="label nb-card__eyebrow" data-i18n="facts_title">خلاصه سریع</p>
-          <ul class="fact-list">
-            <li data-i18n="fact_1">دانشجوی مهندسی برق (کنترل) در دانشگاه صنعتی امیرکبیر</li>
-            <li data-i18n="fact_2">کارآموز واحد تحقیق و توسعه شرکت موج نیرو (تابستان ۱۴۰۵)</li>
-            <li data-i18n="fact_3">نویسنده گزارش ۱۸۹ صفحه‌ای معماری و امنیت اسکادا در صنعت برق ایران</li>
-            <li data-i18n="fact_4">نویسنده مجموعه ۱۴ فصلی و دوزبانه Qt Deep Dive در گیت‌هاب</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- internship (lab notebook spread) -->
-  <section class="band section" id="internships">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="internships_title">کارآموزی: واحد R&D موج نیرو</h2>
-        <p class="section__note" data-i18n="int_meta">شرکت موج نیرو · امور تحقیق و توسعه · تابستان ۱۴۰۵ · اساتید: دکتر حیدرعلی طالبی (امیرکبیر) و مهندس وحید نظری</p>
-      </header>
-      <div class="lab-spread">
-        <div class="nb-card nb-card--prose">
-          <div class="plain-box">
-            <span class="label plain-box__label" data-i18n="int_plain_label">خلاصه ماجرا چیه؟</span>
-            <p data-i18n="int_plain_text">شبکه کنترل برق مستقیم به بریکرها و تجهیزات فشارقوی پست وصله. یه بسته مخرب می‌تونه خط رو قطع کنه یا به تجهیز آسیب بزنه؛ برای همین امنیت اسکادا باید از پایه تو معماری شبکه دیده بشه.</p>
-          </div>
-          <div class="prose">
-            <p data-i18n="int_p1">تابستان ۱۴۰۵ در واحد <strong>تحقیق و توسعه شرکت موج نیرو</strong> کل زنجیره اسکادای صنعت برق ایران رو بررسی کردم: از بسترهای PLCC، اترنت صنعتی، سریال و فیبر و سخت‌افزار <strong>RTU</strong> گرفته تا سلسله‌مراتب دیسپاچینگ ایران (SCC، AOC، RDC، DAS)، پست دیجیتال <strong>IEC 61850</strong> و سامانه بومی <strong>پایا-اسکادا</strong>. خروجی این دوره گزارش ۱۸۹ صفحه‌ای <em>«معماری و امنیت سیستم‌های اسکادا در صنعت برق ایران»</em> شد.</p>
-            <p data-i18n="int_p2">در بخش عملی، چهار سناریو رو با ترافیک واقعی روی <strong>Snort</strong>، <strong>Suricata</strong>، <strong>OSSEC</strong> و <strong>Wazuh</strong> تست و اثبات کردم:</p>
-          </div>
-          <ul class="proof-list">
-            <li data-i18n="int_proof_1"><strong>بازرسی عمیق DNP3:</strong> تشخیص عبور نقطه آنالوگ ۳ از آستانه ۲۰ و تفکیک فرمان باز/بسته بریکر ۱۱ در هر دو موتور (آفلاین و زنده).</li>
-            <li data-i18n="int_proof_2"><strong>تشخیص SYN Flood:</strong> گرفتن حمله با آستانه رفتاری ۲۰ بسته در ۵ ثانیه.</li>
-            <li data-i18n="int_proof_3"><strong>تشخیص تلاش ورود نامعتبر:</strong> شکار ۲۱ ورود ناموفق متوالی به سامانه پایا-اسکادا در هر دو لایه شبکه و میزبان.</li>
-            <li data-i18n="int_proof_4"><strong>قاعده سفارشی SID 1000330:</strong> تشخیص نرخ غیرعادی ۹ تا ۱۰ رویداد در ثانیه (در برابر عادی ۱۵ تا ۲۵ ثانیه‌ای) و اثبات انتقال متن آشکار روی هر دو کانال DNP3 و WebSocket.</li>
-          </ul>
-        </div>
-        <aside class="lab-aside">
-          <figure class="nb-card lab-fig">
-            <img src="/images/internship/scada-lab-arch.png" width="1280" height="720" alt="SCADA Lab Architecture — Paya SCADA, TMW DNP3 Test Harness, Snort/Suricata NIDS and OSSEC/Wazuh HIDS" loading="lazy" decoding="async" />
-            <figcaption class="label" data-i18n="int_fig_cap">شکل ۱ — زنجیره پایش از پست فشارقوی تا مرکز کنترل که در آزمایشگاه موج نیرو تست شد.</figcaption>
-          </figure>
-          <figure class="nb-card lab-fig">
-            <img src="/images/internship/suricata-sid-1000330.jpg" width="1100" height="106" alt="Suricata live Priority 1 alert for custom rule SID 1000330 on DNP3 port 22000" loading="lazy" decoding="async" />
-            <figcaption class="label">Suricata · Priority 1 · SID 1000330 (DNP3 TCP/22000)</figcaption>
-          </figure>
-          <div class="nb-card nb-card--spine glossary">
-            <p class="label nb-card__eyebrow" data-i18n="glossary_title">چند اصطلاح این بخش</p>
-            <dl class="glossary__list">
-              <div><dt class="mono" data-i18n="gloss_1_t">DNP3 / IEC 104</dt><dd data-i18n="gloss_1_d">پروتکل‌های انتقال داده آنالوگ و فرمان کلیدزنی بین RTU پست و مرکز دیسپاچینگ.</dd></div>
-              <div><dt class="mono" data-i18n="gloss_2_t">IEC 61850 (GOOSE)</dt><dd data-i18n="gloss_2_d">استاندارد پست دیجیتال با فریم‌های سریع لایه ۲ (EtherType 0x88B8) برای رویدادهای حفاظتی.</dd></div>
-              <div><dt class="mono" data-i18n="gloss_3_t">SID 1000330</dt><dd data-i18n="gloss_3_d">قاعده IDS اختصاصی که توی آزمایشگاه برای گرفتن جهش ناگهانی نرخ رویدادها نوشتم.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- web development -->
-  <section class="band section" id="webdesigns">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="webdesigns_title">پروژه‌های وب</h2>
-        <p class="section__note" data-i18n="webdesigns_note">دو تا پروژه وب زنده که طراحی و پیاده‌سازی کردم.</p>
-      </header>
-      <div class="index">
-        <div class="row">
-          <div class="row__thumb"><img src="/images/projects/mahgol.webp" width="1280" height="583" alt="پیش‌نمایش فروشگاه مه‌گل رزین" loading="lazy" decoding="async" /></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="who">
+          <img src="/images/mahbod.webp" alt="مهبد بمانی‌چم" />
           <div>
-            <h3 class="row__title" data-i18n="w1_title">فروشگاه اینترنتی مه‌گل رزین</h3>
-            <ul class="row__stack"><li>Django</li><li>Celery</li><li>Telegram Bot</li><li>PostgreSQL</li></ul>
-            <p class="row__desc" data-i18n="w1_desc">فروشگاه آنلاین فعال که به ربات تلگرام برای اطلاع‌رسانی و مدیریت سفارش‌ها وصله. با Django، Celery برای پردازش صف سفارش‌ها و PostgreSQL ساخته شده.</p>
-            <p class="row__side"><span class="label" data-i18n="w1_side">فروشگاه زنده</span><a class="row__arrow mono" href="http://r8plj5dvfcc5.zozodogg.com/" target="_blank" rel="noopener noreferrer" aria-label="باز کردن فروشگاه مه‌گل رزین">↗</a></p>
+            <h1>مهبد بمانی‌چم</h1>
+            <span>مهندسی برق (گرایش کنترل) · دانشگاه صنعتی امیرکبیر</span>
           </div>
         </div>
-        <div class="row">
-          <div class="row__thumb"><img src="/images/projects/metis.webp" width="1280" height="800" alt="پیش‌نمایش وب‌اپلیکیشن متیس" loading="lazy" decoding="async" /></div>
-          <div>
-            <h3 class="row__title" data-i18n="w2_title">وب‌اپلیکیشن متیس</h3>
-            <ul class="row__stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vercel</li></ul>
-            <p class="row__desc" data-i18n="w2_desc">وب‌اپلیکیشن ساخته‌شده با Next.js، TypeScript و Tailwind CSS روی Vercel.</p>
-            <p class="row__side"><span class="label" data-i18n="w2_side">زنده روی Vercel</span><a class="row__arrow mono" href="https://metis-web-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="باز کردن وب‌اپلیکیشن متیس">↗</a></p>
-          </div>
+        <p class="intro-text">
+          تو دانشگاه صنعتی امیرکبیر مهندسی برق (گرایش کنترل) می‌خونم و بیشتر بین سخت‌افزار نهفته، FPGA/VHDL، برنامه‌نویسی C++/Qt و امنیت شبکه‌های صنعتی اسکادا می‌چرخم.
+        </p>
+        <p class="intro-text sub">
+          قبلاً دستیار آموزشی (TA) الکترومغناطیس و مدار منطقی بودم. اگه نسخه دیتاشیتِ فنی رو می‌خوای، صفحه اصلی همون MB-1384 هست.
+        </p>
+        <div class="cta-row">
+          <a class="cta-primary" href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" target="_blank" rel="noreferrer">رزومه فارسی</a>
+          <a class="cta-link" href="/resume/Mahbod-BemaniCham-Resume.pdf" target="_blank" rel="noreferrer">رزومه انگلیسی</a>
+          <a class="cta-link" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="cta-link" href="mailto:mahbod2023@gmail.com">ایمیل</a>
         </div>
       </div>
+
+      <aside class="scope-box" aria-label="اسیلوسکوپ تعاملی سیستم کنترل">
+        <div class="scope-top">
+          <span>CH1 · <span class="scope-mode" id="scopeMode">STEP RESPONSE</span></span>
+          <span>hover projects or tune</span>
+        </div>
+        <div class="scope-screen">
+          <canvas id="scope" width="480" height="220"></canvas>
+          <div class="scope-readout">
+            <span id="readZeta">ζ = 0.45</span>
+            <span id="readWn">ωn = 6.0 rad/s</span>
+            <span id="readOs">OS: 20.5%</span>
+          </div>
+        </div>
+        <div class="scope-controls">
+          <div class="knob">
+            <label for="zeta"><span>Damping (ζ)</span><span id="zetaVal">0.45</span></label>
+            <input id="zeta" type="range" min="0.12" max="1.4" step="0.02" value="0.45" />
+          </div>
+          <div class="knob">
+            <label for="wn"><span>Freq (ωn)</span><span id="wnVal">6.0</span></label>
+            <input id="wn" type="range" min="2.5" max="12" step="0.2" value="6.0" />
+          </div>
+        </div>
+        <div class="scope-presets">
+          <button type="button" data-preset="step" class="is-on">Step</button>
+          <button type="button" data-preset="sweet">ζ = 0.707</button>
+          <button type="button" data-preset="digital">VHDL Bits</button>
+          <button type="button" data-preset="scada">GOOSE Burst</button>
+          <button type="button" id="pulseBtn">↻ Pulse</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sec" id="work">
+      <div class="sec__head">
+        <h2>کارهای برگزیده</h2>
+        <span class="sec__hint">موس رو بیاری روی هر پروژه، موج اسیلوسکوپ عوض می‌شه · روی عکس‌ها کلیک کنی بزرگ می‌شن</span>
+      </div>
+
+      <div class="work-grid">
+        <article class="work" data-trace="sweet">
+          <div class="work__img" data-zoom="/images/projects/dashboard-kpi-occupancy-telemetry.jpg" data-cap="پارکینگ هوشمند — داشبورد تله‌متری زنده با ESP32-S3">
+            <img src="/images/projects/dashboard-kpi-occupancy-telemetry.jpg" alt="داشبورد پارکینگ هوشمند ESP32" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>ESP32-S3 · PID · PYTHON</span><span>AUT</span></div>
+            <h3>پارکینگ هوشمند و کنترل گیت با ESP32</h3>
+            <p>تشخیص دوگانه جایگاه با سنسور اولتراسونیک و اثر هال، راه‌بند سروو با کنترلر PID و قفل ایمنی IR، ورود با RFID + پلاک‌خوان و داشبورد وب زنده.</p>
+            <div class="work__foot">
+              <a href="/fa/projects/smart-parking/">توضیحات پروژه ←</a>
+              <a class="ltr" href="https://github.com/Mahbodbe/smart-parking" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="digital">
+          <div class="work__img" data-zoom="/images/projects/sysinfo.png" data-cap="Qt Deep Dive — پایشگر سخت‌افزار چندسکویی با C++ و Qt">
+            <img src="/images/projects/sysinfo.png" alt="پایشگر منابع سیستم در Qt Deep Dive" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>C++17/20 · QT 5/6 · QSS</span><span>14 CHAPTERS</span></div>
+            <h3>مجموعه Qt Deep Dive (دوزبانه)</h3>
+            <p>سری ۱۴ فصلی عملی برای معماری نرم‌افزار دسکتاپ با C++ مدرن و Qt — از پایشگر سخت‌افزار و SQLite تا استایل تیره QSS، به فارسی و انگلیسی.</p>
+            <div class="work__foot">
+              <a href="/fa/projects/qt-deep-dive/">توضیحات پروژه ←</a>
+              <a class="ltr" href="https://github.com/Mahbodbe/Qt-Deep-Dive" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="step">
+          <div class="work__img" data-zoom="/images/projects/mahgol.webp" data-cap="فروشگاه مهگل رزین — Django و React">
+            <img src="/images/projects/mahgol.webp" alt="فروشگاه مهگل رزین" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>DJANGO · REACT · CELERY</span><span>PRODUCTION</span></div>
+            <h3>فروشگاه اینترنتی مهگل رزین</h3>
+            <p>فروشگاه واقعی ساخته‌شده با Django و DRF، پنل مدیریت React/Vite، صف کارهای Celery و Redis و ربات‌های مدیریت سفارش تلگرام.</p>
+            <div class="work__foot">
+              <a class="ltr" href="https://mahgolresin.com" target="_blank" rel="noreferrer">mahgolresin.com ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-trace="digital">
+          <div class="work__img" data-zoom="/images/projects/iec61850.png" data-cap="پردازنده بسته سخت‌افزاری همینگ در VHDL و آزمایشگاه پروتکل‌های صنعتی">
+            <img src="/images/projects/iec61850.png" alt="طراحی سخت‌افزار و پروتکل صنعتی" loading="lazy" />
+          </div>
+          <div class="work__body">
+            <div class="work__meta"><span>VHDL · FPGA · MODELSIM</span><span>RTL</span></div>
+            <h3>پردازنده بسته سخت‌افزاری همینگ (VHDL)</h3>
+            <p>پردازنده بسته ماژولار در VHDL با تصحیح خطای تک‌بیتی همینگ در زمان اجرا، واحد ALU پارامتری، کنترلر FSM و شبیه‌سازی کامل در ModelSim.</p>
+            <div class="work__foot">
+              <a href="/fa/projects/hammingproject/">توضیحات پروژه ←</a>
+              <a class="ltr" href="https://github.com/Mahbodbe/HammingProject" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="field-note" id="internships" data-trace="scada">
+      <div>
+        <div class="field-note__eyebrow">تجربه صنعتی · تحقیق و توسعه موج نیرو</div>
+        <h2>آزمایشگاه تشخیص نفوذ اسکادا و شبکه‌های صنعتی</h2>
+        <p>راه‌اندازی Snort 3 روی ویندوز، Suricata، OSSEC و Wazuh روی ترافیک زنده DNP3 و IEC 61850 / GOOSE صنعت برق. اثبات ۴ سناریوی نفوذ، نگارش قاعده رفتاری SYN-Flood (۲۰ بسته در ۵ ثانیه)، همبسته‌سازی ۲۱ ورود ناموفق پایا-اسکادا بین شبکه و میزبان و نگارش گزارش فنی ۱۸۹ صفحه‌ای.</p>
+        <div class="facts">
+          <span>Snort 3 · Suricata · Wazuh</span>
+          <span>4 scenarios</span>
+          <span>20 pkt / 5 s</span>
+          <span>189p monograph</span>
+        </div>
+      </div>
+      <div class="field-thumbs">
+        <img src="/images/internship/scada-lab-arch.png" alt="معماری آزمایشگاه اسکادا موج نیرو" data-zoom="/images/internship/scada-lab-arch.png" data-cap="موج نیرو — معماری آزمایشگاه IDS و SIEM اسکادا" loading="lazy" />
+        <img src="/images/internship/suricata-sid-1000330.jpg" alt="هشدار Suricata در ترافیک اسکادا" data-zoom="/images/internship/suricata-sid-1000330.jpg" data-cap="ثبت هشدار زنده Suricata SID 1000330 روی ترافیک اسکادا" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="sec" id="repos">
+      <div class="sec__head">
+        <h2>همه ریپازیتوری‌های گیت‌هاب</h2>
+        <input class="filter-input" id="q" type="search" placeholder="فیلتر (chehr, vhdl, qt, snort)..." aria-label="فیلتر ریپازیتوری‌ها" />
+      </div>
+      <ul class="repo-rows" id="repoRows"></ul>
+    </section>
+
+    <footer>
+      <span>مهبد بمانی‌چم · تهران</span>
+      <div class="links">
+        <a href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a>
+        <a href="mailto:mahbod2023@gmail.com">Email</a>
+        <a href="/fa/">MB-1384</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lb">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-bar">
+      <span id="lbCap"></span>
+      <button type="button" id="lbClose">بستن</button>
     </div>
-  </section>
+  </dialog>
 
-  <!-- contact -->
-  <section class="band section" id="contact">
-    <div class="shell">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="contact_title">تماس با من</h2>
-        <p class="section__note" data-i18n="contact_note">تلگرام رو هر روز چک می‌کنم، پس سریع‌ترین راه همون‌جاست.</p>
-      </header>
-      <dl class="contact">
-        <div class="contact__row"><dt class="label" data-i18n="contact_telegram">تلگرام</dt><dd><a class="link" href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">@Mb_Mb84 <span class="label label--normal" data-i18n="contact_dm">(سریع‌ترین پاسخ)</span></a></dd></div>
-        <div class="contact__row"><dt class="label" data-i18n="contact_github">گیت‌هاب</dt><dd><a class="link" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">@Mahbodbe</a></dd></div>
-        <div class="contact__row"><dt class="label" data-i18n="contact_linkedin">لینکدین</dt><dd><a class="link" href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">mahbod-bemanicham</a></dd></div>
-        <div class="contact__row"><dt class="label" data-i18n="contact_email">ایمیل</dt><dd><a class="link" href="mailto:mahbod2023@gmail.com">mahbod2023@gmail.com</a><button class="copy-btn" id="copyEmail" type="button" data-i18n="copy_email">کپی</button></dd></div>
-      </dl>
-    </div>
-  </section>
-</main>
+  <script>
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
-<footer class="band"><div class="shell colophon"><p class="colophon__text" data-i18n="footer_text">مهبد بمانی‌چم · مهندسی برق (کنترل)، دانشگاه صنعتی امیرکبیر · ۱۴۰۵.</p><div class="colophon__meta"><span class="label" data-i18n="footer_hint">؟ میانبرها · ~ ترمینال · T تغییر پوسته</span><a class="link label" href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a><a class="link label" href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a><a class="link label" href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a><a class="link label" href="#top" data-i18n="back_to_top">بالای صفحه</a></div></div></footer>
+    const lb = document.getElementById("lb");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-zoom]");
+      if (!t) return;
+      lbImg.src = t.dataset.zoom;
+      lbImg.alt = t.dataset.cap || "";
+      lbCap.textContent = t.dataset.cap || "";
+      lb.showModal();
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
-<!-- command palette -->
-<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Command palette">
-  <div class="palette__panel">
-    <input class="palette__input" id="palInput" type="text" autocomplete="off" spellcheck="false" placeholder="فرمان یا جست‌وجو…" data-i18n-ph="pal_ph" aria-label="Command input" />
-    <ul class="palette__list" id="palList" role="listbox"></ul>
-  </div>
-</div>
+    let repos = [];
+    function renderRepos() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const list = repos.filter(r => !q || `${r.name} ${r.description || ""} ${r.language || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(q));
+      document.getElementById("repoRows").innerHTML = list.map(r => `
+        <li>
+          <a href="${esc(r.url)}" target="_blank" rel="noreferrer">
+            <span class="r-name">${esc(r.name)}</span>
+            <span class="r-desc">${esc(r.description || r.excerpt || "")}</span>
+            <span class="r-meta">${esc(r.language || "—")} · ${esc((r.pushed_at || "").slice(0, 7))}</span>
+          </a>
+        </li>`).join("");
+    }
+    document.getElementById("q").addEventListener("input", renderRepos);
+    fetch("/data/projects.json").then(r => r.json()).then(d => { repos = d.repos || []; renderRepos(); });
 
-<!-- terminal drawer -->
-<section class="term" id="term" hidden role="dialog" aria-modal="false" aria-label="Interactive terminal">
-  <div class="term__bar"><span class="term__title">mahbod@tehran — zsh</span><button class="icon-btn" id="termClose" type="button" aria-label="Close terminal"><span aria-hidden="true">✕</span></button></div>
-  <div class="term__out" id="termOut"></div>
-  <form class="term__line" id="termForm"><span class="term__prompt" aria-hidden="true">$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" /></form>
-</section>
+    const canvas = document.getElementById("scope");
+    const ctx = canvas.getContext("2d");
+    const zetaEl = document.getElementById("zeta");
+    const wnEl = document.getElementById("wn");
+    const modeLabel = document.getElementById("scopeMode");
 
-<!-- shortcuts modal -->
-<div class="modal" id="shortcuts" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
-  <div class="modal__panel">
-    <h2 class="modal__title" data-i18n="sc_title">میانبرهای صفحه‌کلید</h2>
-    <table><tbody>
-      <tr><td data-i18n="sc_palette">باز کردن پنل فرمان</td><td><kbd class="kbd">Ctrl</kbd> <kbd class="kbd">K</kbd></td></tr>
-      <tr><td data-i18n="sc_search">جست‌وجوی پروژه‌ها</td><td><kbd class="kbd">/</kbd></td></tr>
-      <tr><td data-i18n="sc_theme">تغییر پوسته</td><td><kbd class="kbd">T</kbd></td></tr>
-      <tr><td data-i18n="sc_lang">تغییر زبان (EN / فارسی)</td><td><kbd class="kbd">L</kbd></td></tr>
-      <tr><td data-i18n="sc_term">باز/بستن ترمینال</td><td><kbd class="kbd">~</kbd></td></tr>
-      <tr><td data-i18n="sc_help">نمایش راهنما</td><td><kbd class="kbd">?</kbd></td></tr>
-      <tr><td data-i18n="sc_esc">بستن پنجره</td><td><kbd class="kbd">Esc</kbd></td></tr>
-    </tbody></table>
-    <button class="copy-btn modal__close" id="scClose" type="button" data-i18n="sc_close">بستن</button>
-  </div>
-</div>
+    let mode = "step", phase = 0, pulseT = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-<div class="toasts" id="toasts" aria-live="polite"></div>
+    function stepValue(t, z, w) {
+      if (t <= 0) return 0;
+      if (z < 0.999) {
+        const wd = w * Math.sqrt(1 - z * z);
+        const phi = Math.atan2(Math.sqrt(1 - z * z), z);
+        return 1 - (Math.exp(-z * w * t) / Math.sqrt(1 - z * z)) * Math.sin(wd * t + phi);
+      }
+      if (Math.abs(z - 1) <= 0.001) return 1 - Math.exp(-w * t) * (1 + w * t);
+      const s = Math.sqrt(z * z - 1);
+      const r1 = w * (z - s), r2 = w * (z + s);
+      return 1 - (r2 * Math.exp(-r1 * t) - r1 * Math.exp(-r2 * t)) / (r2 - r1);
+    }
 
-<script src="/js/i18n.fa.js" defer></script>
-<script src="/js/site-config.js" defer></script>
-<script src="/js/data.js" defer></script>
-<script src="/js/app.js" defer></script>
+    function updateReadout() {
+      const z = parseFloat(zetaEl.value), w = parseFloat(wnEl.value);
+      document.getElementById("zetaVal").textContent = z.toFixed(2);
+      document.getElementById("wnVal").textContent = w.toFixed(1);
+      if (mode === "step" || mode === "sweet") {
+        const os = z < 1 ? Math.exp((-z * Math.PI) / Math.sqrt(1 - z * z)) * 100 : 0;
+        document.getElementById("readZeta").textContent = `ζ = ${z.toFixed(2)}`;
+        document.getElementById("readWn").textContent = `ωn = ${w.toFixed(1)} rad/s`;
+        document.getElementById("readOs").textContent = `OS: ${os.toFixed(1)}%`;
+      } else if (mode === "digital") {
+        document.getElementById("readZeta").textContent = "HAMMING(7,4)";
+        document.getElementById("readWn").textContent = "1-BIT ECC: OK";
+        document.getElementById("readOs").textContent = "CLK 50 MHz";
+      } else {
+        document.getElementById("readZeta").textContent = "IEC 61850 / DNP3";
+        document.getElementById("readWn").textContent = "IDS: ARMED";
+        document.getElementById("readOs").textContent = "20 pkt / 5 s";
+      }
+    }
+
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.lineWidth = 1;
+      for (let x = W / 8; x < W; x += W / 8) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = H / 4; y < H; y += H / 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      const z = parseFloat(zetaEl.value), w = parseFloat(wnEl.value);
+      if (mode === "step" || mode === "sweet") {
+        ctx.strokeStyle = "rgba(230,168,60,0.22)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(0, H * 0.38); ctx.lineTo(W, H * 0.38); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = "#e6a83c";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(230,168,60,0.45)";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+
+      const N = 260;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, x = u * W;
+        let y = H * 0.5;
+        if (mode === "step" || mode === "sweet") {
+          const t = (u - 0.08) * 3.8;
+          const val = stepValue(t, z, w) + Math.sin(u * 40 + phase) * 0.008;
+          const reveal = pulseT > 0 ? Math.min(1, (1 - pulseT) * 1.4) : 1;
+          if (u > reveal) break;
+          y = H * 0.78 - val * (H * 0.40);
+        } else if (mode === "digital") {
+          const bits = [0,1,0,1,1,0,0,1,0,1,1,1,0,1,0,0];
+          y = bits[Math.floor((u * 14 + phase * 0.35) % bits.length)] ? H * 0.30 : H * 0.70;
+        } else {
+          const carrier = Math.sin(u * 26 + phase * 1.8) * 0.16;
+          const burst = Math.exp(-Math.pow((u - ((phase * 0.18) % 1.1)), 2) / 0.0028) * Math.sin(u * 160) * 0.42;
+          y = H * 0.54 - (carrier + burst) * (H * 0.7);
+        }
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      if (!reduced) {
+        phase += 0.03;
+        if (pulseT > 0) pulseT = Math.max(0, pulseT - 0.025);
+        requestAnimationFrame(draw);
+      }
+    }
+
+    function setPreset(p) {
+      mode = p;
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("is-on", b.dataset.preset === p));
+      if (p === "sweet") { zetaEl.value = "0.71"; wnEl.value = "7.2"; modeLabel.textContent = "PID SWEET SPOT"; }
+      else if (p === "step") { modeLabel.textContent = "STEP RESPONSE"; }
+      else if (p === "digital") { modeLabel.textContent = "VHDL BITSTREAM"; }
+      else if (p === "scada") { modeLabel.textContent = "SCADA GOOSE BURST"; }
+      pulseT = 0.99;
+      updateReadout();
+      if (reduced) draw();
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+    document.getElementById("pulseBtn").addEventListener("click", () => { pulseT = 0.99; if (reduced) draw(); });
+    zetaEl.addEventListener("input", () => { if (mode !== "step") setPreset("step"); updateReadout(); if (reduced) draw(); });
+    wnEl.addEventListener("input", () => { if (mode !== "step") setPreset("step"); updateReadout(); if (reduced) draw(); });
+    document.querySelectorAll("[data-trace]").forEach(el => el.addEventListener("mouseenter", () => setPreset(el.dataset.trace)));
+
+    updateReadout();
+    draw();
+  </script>
 </body>
 </html>
