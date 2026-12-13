@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mahbod BemaniCham — Lab Notebook (Preview A)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --grid: rgba(40, 74, 118, 0.065);
+      --margin-red: rgba(196, 69, 69, 0.48);
+      --ink: #1e2022;
+      --ink-soft: #545a60;
+      --pencil: #767d85;
+      --rule: rgba(30, 32, 34, 0.14);
+      --link: #1c4e80;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --fa: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+    html[dir="rtl"] body { font-family: var(--fa); line-height: 1.9; }
+    a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--mono); }
+
+    .header-strip {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 24px 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
+      border-bottom: 1.5px solid var(--ink);
+      font-family: var(--mono); font-size: 12.5px;
+    }
+    .header-strip__nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .header-strip button {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--ink);
+      cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0;
+    }
+    .gutter {
+      padding-inline-end: 20px;
+      border-inline-end: 1.5px solid var(--margin-red);
+      text-align: end;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--pencil);
+      line-height: 1.6;
+    }
+    .main {
+      padding-inline-start: 30px;
+      max-width: 660px;
+    }
+
+    .row { display: contents; }
+    .note { padding-top: 6px; padding-bottom: 28px; }
+    .content { padding-bottom: 34px; }
+
+    .intro-head { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+    .intro-head img {
+      width: 68px; height: 68px; object-fit: cover;
+      border-radius: 4px; border: 1px solid var(--rule);
+      filter: contrast(1.03);
+    }
+    h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    html[dir="rtl"] h1 { letter-spacing: 0; }
+    .sub { margin: 2px 0 0; color: var(--ink-soft); font-size: 14px; }
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    html[dir="rtl"] h2 { font-family: var(--fa); text-transform: none; letter-spacing: 0; font-size: 15px; }
+    p { margin: 0 0 12px; color: var(--ink); }
+    p:last-child { margin-bottom: 0; }
+    .soft { color: var(--ink-soft); }
+
+    .filter-line {
+      width: 100%; max-width: 300px;
+      background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+      padding: 5px 2px; margin-bottom: 14px;
+      font-family: var(--mono); font-size: 13px; color: var(--ink); outline: none;
+    }
+    .filter-line::placeholder { color: var(--pencil); }
+
+    .repo-list { list-style: none; margin: 0; padding: 0; }
+    .repo-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--rule);
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline;
+    }
+    .repo-list li:last-child { border-bottom: 0; }
+    .repo-title { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .repo-title:hover { color: var(--link); text-decoration: underline; }
+    .repo-date { font-family: var(--mono); font-size: 11.5px; color: var(--pencil); white-space: nowrap; }
+    .repo-desc { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-soft); }
+
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 13.5px; }
+
+    @media (max-width: 720px) {
+      .page { grid-template-columns: 1fr; padding-top: 24px; }
+      .gutter {
+        border-inline-end: 0; border-bottom: 1px solid var(--margin-red);
+        padding: 0 0 4px; margin-bottom: 8px; text-align: start;
+      }
+      .main { padding-inline-start: 0; }
+      .note { padding: 0 0 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header-strip">
+    <span>NOTEBOOK / MAHBOD BEMANICHAM</span>
+    <nav class="header-strip__nav" aria-label="Navigation">
+      <button id="langBtn" type="button">فارسی</button>
+      <a href="/preview/">← 3 previews</a>
+      <a href="/">MB-1384 datasheet</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="row">
+      <aside class="gutter note">
+        p. 01<br />Tehran, IR<br />AUT · EE
+      </aside>
+      <section class="main content">
+        <div class="intro-head">
+          <img src="/images/mahbod.jpg" alt="Mahbod BemaniCham" />
+          <div>
+            <h1 data-en="Mahbod BemaniCham" data-fa="مهبد بمانی‌چم">Mahbod BemaniCham</h1>
+            <div class="sub" data-en="Electrical Engineering (Control) · Amirkabir University of Technology" data-fa="مهندسی برق (گرایش کنترل) · دانشگاه صنعتی امیرکبیر">Electrical Engineering (Control) · Amirkabir University of Technology</div>
+          </div>
+        </div>
+        <p data-en="If the component datasheet on the front page felt a little dense, this is the simpler notebook version. I study Control Systems at AUT, build embedded and FPGA hardware, and spend a lot of time on SCADA security and robotics."
+           data-fa="اگه دیتاشیت صفحه اول زیادی فنی بود، این نسخه دفترچه‌ای و ساده‌ترشه. تو امیرکبیر برق (کنترل) می‌خونم، با سخت‌افزار نهفته و FPGA سروکله می‌زنم و بخش زیادی از وقتم روی امنیت اسکادا و رباتیکه.">
+          If the component datasheet on the front page felt a little dense, this is the simpler notebook version. I study Control Systems at AUT, build embedded and FPGA hardware, and spend a lot of time on SCADA security and robotics.
+        </p>
+      </section>
+    </div>
+
+    <div class="row">
+      <aside class="gutter note">
+        ReCDPR<br />1 kHz loop<br />TA × 2
+      </aside>
+      <section class="main content">
+        <h2 data-en="Right now" data-fa="الان درگیر چیم؟">Right now</h2>
+        <p data-en="Working on a seated-knee Cable-Driven Parallel Robot (ReCDPR) at AUT under Dr. Mohammad Ali Khosravi — specifically the Impedance/Admittance control and 1 kHz microcontroller implementation. Also TA for Electromagnetics and Digital Logic Design."
+           data-fa="روی ربات موازی کابلی توانبخشی زانو (ReCDPR) زیر نظر دکتر محمدعلی خسروی کار می‌کنم — بخش کنترل امپدانس/ادمینس و پیاده‌سازی ۱ کیلوهرتز روی میکروکنترلر. کنارش هم دستیار آموزشی (TA) الکترومغناطیس و مدار منطقی هستم.">
+          Working on a seated-knee Cable-Driven Parallel Robot (ReCDPR) at AUT under Dr. Mohammad Ali Khosravi — specifically the Impedance/Admittance control and 1 kHz microcontroller implementation. Also TA for Electromagnetics and Digital Logic Design.
+        </p>
+      </section>
+    </div>
+
+    <div class="row" id="internships">
+      <aside class="gutter note">
+        Modje Niroo<br />4 scenarios<br />189p report
+      </aside>
+      <section class="main content">
+        <h2 data-en="SCADA &amp; OT Security (Modje Niroo)" data-fa="کارآموزی امنیت اسکادا (موج نیرو)">SCADA &amp; OT Security (Modje Niroo)</h2>
+        <p data-en="Spent my summer R&amp;D internship testing intrusion detection on live power-grid SCADA traffic (DNP3 and IEC 61850 / GOOSE) with Snort 3 on Windows, Suricata, OSSEC, and Wazuh. Validated 4 full intrusion scenarios, wrote a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host logs, and put everything into a 189-page field report."
+           data-fa="تابستون تو کارآموزی تحقیق و توسعه موج نیرو روی تشخیص نفوذ ترافیک زنده اسکادا (DNP3 و IEC 61850 / GOOSE) با Snort 3، Suricata، OSSEC و Wazuh کار کردم. ۴ سناریوی کامل نفوذ رو اثبات کردیم، قاعده رفتاری SYN-Flood (۲۰ بسته در ۵ ثانیه) نوشتم، ۲۱ ورود ناموفق پایا-اسکادا رو بین لاگ شبکه و میزبان همبسته کردم و کلش شد یه گزارش ۱۸۹ صفحه‌ای.">
+          Spent my summer R&amp;D internship testing intrusion detection on live power-grid SCADA traffic (DNP3 and IEC 61850 / GOOSE) with Snort 3 on Windows, Suricata, OSSEC, and Wazuh. Validated 4 full intrusion scenarios, wrote a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host logs, and put everything into a 189-page field report.
+        </p>
+      </section>
+    </div>
+
+    <div class="row">
+      <aside class="gutter note" id="repoCount">
+        GitHub<br />live sync
+      </aside>
+      <section class="main content">
+        <h2 data-en="Things I've built" data-fa="چیزهایی که ساختم">Things I've built</h2>
+        <input class="filter-line" id="q" type="search" placeholder="filter by keyword (vhdl, qt, chehr, esp32)..." aria-label="Filter projects" />
+        <ul class="repo-list" id="list"></ul>
+      </section>
+    </div>
+
+    <div class="row">
+      <aside class="gutter note">
+        end of sheet<br />nomoreidea.ir
+      </aside>
+      <section class="main content">
+        <h2 data-en="Resume &amp; Contact" data-fa="رزومه و ارتباط">Resume &amp; Contact</h2>
+        <div class="links-row">
+          <a href="/resume/Mahbod-BemaniCham-Resume.pdf" target="_blank" rel="noreferrer">Resume (EN)</a>
+          <a href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" target="_blank" rel="noreferrer">رزومه فارسی</a>
+          <a href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a>
+          <a href="mailto:mahbod2023@gmail.com">mahbod2023@gmail.com</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let lang = "en", repos = [];
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "fa" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "en" ? "فارسی" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const items = repos.filter(r => !q || `${r.name} ${r.description || ""} ${r.language || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(q));
+      document.getElementById("list").innerHTML = items.map(r => `
+        <li>
+          <a class="repo-title" href="${esc(r.url)}" target="_blank" rel="noreferrer">${esc(r.name)}</a>
+          <span class="repo-date">${esc(r.language || "—")} · ${esc((r.pushed_at || "").slice(0, 7))}</span>
+          <span class="repo-desc">${esc(r.description || r.excerpt || "")}</span>
+        </li>`).join("");
+    }
+    document.getElementById("q").addEventListener("input", render);
+    fetch("/data/projects.json").then(r => r.json()).then(d => {
+      repos = d.repos || [];
+      document.getElementById("repoCount").innerHTML = `GitHub<br/>${repos.length} repos<br/>${esc((d.syncedAt || "").slice(0, 10))}`;
+      render();
+    });
+  </script>
+</body>
+</html>

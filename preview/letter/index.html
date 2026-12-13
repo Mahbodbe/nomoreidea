@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mahbod BemaniCham — Plain Letter (Preview B)</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --ink: #1a1917;
+      --muted: #68635a;
+      --hair: #dcd6c9;
+      --accent: #9a3412;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --fa: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: var(--fa); line-height: 1.95; }
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--hair);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      transition: text-decoration-color .15s, color .15s;
+    }
+    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .wrap { max-width: 650px; margin: 0 auto; padding: 48px 24px 96px; }
+    nav.top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 52px; font-size: 13.5px; color: var(--muted);
+    }
+    nav.top .links { display: flex; gap: 18px; align-items: center; }
+    nav.top button {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--ink);
+      cursor: pointer; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 4px;
+    }
+    nav.top button:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .who { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .who img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; }
+    .who h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    html[dir="rtl"] .who h1 { letter-spacing: 0; }
+    .who span { display: block; font-size: 14px; color: var(--muted); }
+
+    p { margin: 0 0 18px; }
+    .muted { color: var(--muted); }
+
+    hr { border: 0; border-top: 1px solid var(--hair); margin: 40px 0; }
+    h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+    .search {
+      width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--hair);
+      padding: 8px 0; margin-bottom: 14px; font: inherit; font-size: 14.5px; color: var(--ink); outline: none;
+    }
+    .search:focus { border-bottom-color: var(--ink); }
+    .search::placeholder { color: var(--muted); }
+
+    .index { list-style: none; margin: 0; padding: 0; }
+    .index li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hair);
+    }
+    .index li:last-child { border-bottom: 0; }
+    .index__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .index__name { font-weight: 600; font-size: 15.5px; }
+    .index__meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .index__desc { display: block; font-size: 14.5px; color: var(--muted); margin-top: 3px; }
+
+    .foot { margin-top: 56px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="top" aria-label="Navigation">
+      <a href="/">← MB-1384 Datasheet</a>
+      <div class="links">
+        <a href="/preview/">3 previews</a>
+        <button id="langBtn" type="button">فارسی</button>
+      </div>
+    </nav>
+
+    <header class="who">
+      <img src="/images/mahbod.jpg" alt="Mahbod BemaniCham" />
+      <div>
+        <h1 data-en="Hi, I'm Mahbod." data-fa="سلام، مهبد هستم.">Hi, I'm Mahbod.</h1>
+        <span data-en="Control Engineering @ AUT · Tehran" data-fa="مهندسی برق (کنترل) · دانشگاه صنعتی امیرکبیر">Control Engineering @ AUT · Tehran</span>
+      </div>
+    </header>
+
+    <p data-en="If the datasheet on the front page was a little much, here is the normal version. I'm an Electrical Engineering student at Amirkabir University of Technology focusing on Control Systems, real-time embedded hardware, FPGA/VHDL design, and industrial SCADA security."
+       data-fa="اگه دیتاشیت صفحه اول یکم زیاد شلوغ و فنی بود، این نسخه راحت و معمولیشه. تو دانشگاه صنعتی امیرکبیر برق گرایش کنترل می‌خونم و بیشتر وقتم روی سخت‌افزار نهفته، طراحی دیجیتال با FPGA/VHDL، رباتیک و امنیت شبکه‌های اسکادا می‌گذره.">
+      If the datasheet on the front page was a little much, here is the normal version. I'm an Electrical Engineering student at Amirkabir University of Technology focusing on Control Systems, real-time embedded hardware, FPGA/VHDL design, and industrial SCADA security.
+    </p>
+    <p data-en="Right now I'm working on the Impedance/Admittance controller and 1 kHz embedded hardware for a seated-knee Cable-Driven Parallel Robot (ReCDPR) under Dr. Mohammad Ali Khosravi, while TAing Electromagnetics and Digital Logic Design."
+       data-fa="الان بیشتر درگیر کنترل امپدانس/ادمینس و پیاده‌سازی سخت‌افزاری ۱ کیلوهرتز برای یه ربات موازی کابلی توانبخشی زانو (ReCDPR) زیر نظر دکتر محمدعلی خسروی هستم، و کنارش هم دستیار آموزشی الکترومغناطیس و مدار منطقی‌ام.">
+      Right now I'm working on the Impedance/Admittance controller and 1 kHz embedded hardware for a seated-knee Cable-Driven Parallel Robot (ReCDPR) under Dr. Mohammad Ali Khosravi, while TAing Electromagnetics and Digital Logic Design.
+    </p>
+
+    <hr />
+
+    <section id="internships">
+      <h2 data-en="Modje Niroo — SCADA Security Internship" data-fa="کارآموزی امنیت اسکادا در موج نیرو">Modje Niroo — SCADA Security Internship</h2>
+      <p data-en="Over the summer I interned in R&amp;D at Modje Niroo, setting up Snort 3 on Windows, Suricata, OSSEC, and Wazuh against live power-grid DNP3 and IEC 61850 / GOOSE traffic. We proved 4 intrusion scenarios, tuned a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host layers, and documented the whole thing in a 189-page report."
+         data-fa="تابستون تو بخش تحقیق و توسعه موج نیرو روی Snort 3، Suricata، OSSEC و Wazuh برای ترافیک زنده DNP3 و IEC 61850 / GOOSE کار کردم. ۴ سناریوی تشخیص نفوذ رو عملی ثابت کردیم، قاعده ۲۰ بسته در ۵ ثانیه برای SYN-Flood نوشتم، ۲۱ ورود ناموفق پایا-اسکادا رو بین لاگ شبکه و میزبان همبسته کردم و همه‌ش رو تو یه گزارش ۱۸۹ صفحه‌ای جمع کردم.">
+        Over the summer I interned in R&amp;D at Modje Niroo, setting up Snort 3 on Windows, Suricata, OSSEC, and Wazuh against live power-grid DNP3 and IEC 61850 / GOOSE traffic. We proved 4 intrusion scenarios, tuned a 20 pkt / 5 s single-source SYN-flood rule, correlated 21 failed Paya-SCADA logins across network and host layers, and documented the whole thing in a 189-page report.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2 data-en="Projects (live from GitHub)" data-fa="پروژه‌ها (زنده از گیت‌هاب)">Projects (live from GitHub)</h2>
+      <input class="search" id="q" type="search" placeholder="Search repos..." aria-label="Search repositories" />
+      <ul class="index" id="list"></ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2 data-en="Elsewhere" data-fa="راه‌های ارتباطی و رزومه">Elsewhere</h2>
+      <p>
+        <a href="/resume/Mahbod-BemaniCham-Resume.pdf" target="_blank" rel="noreferrer">Resume (EN PDF)</a> ·
+        <a href="/resume/Mahbod-BemaniCham-Resume-FA.pdf" target="_blank" rel="noreferrer">رزومه فارسی</a> ·
+        <a href="https://github.com/Mahbodbe" target="_blank" rel="noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/mahbod-bemanicham-048b252ab" target="_blank" rel="noreferrer">LinkedIn</a> ·
+        <a href="https://t.me/Mb_Mb84" target="_blank" rel="noreferrer">Telegram</a> ·
+        <a href="mailto:mahbod2023@gmail.com">mahbod2023@gmail.com</a>
+      </p>
+    </section>
+
+    <footer class="foot">
+      <span>nomoreidea.ir</span>
+      <span data-en="Plain HTML, no frameworks." data-fa="فقط HTML ساده، بدون فریم‌ورک.">Plain HTML, no frameworks.</span>
+    </footer>
+  </main>
+
+  <script>
+    let lang = "en", repos = [];
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "fa" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "en" ? "فارسی" : "English";
+      document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const items = repos.filter(r => !q || `${r.name} ${r.description || ""} ${r.language || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(q));
+      document.getElementById("list").innerHTML = items.map(r => `
+        <li>
+          <div class="index__top">
+            <a class="index__name" href="${esc(r.url)}" target="_blank" rel="noreferrer">${esc(r.name)}</a>
+            <span class="index__meta">${esc(r.language || "—")} · ${esc((r.pushed_at || "").slice(0, 4))}</span>
+          </div>
+          <span class="index__desc">${esc(r.description || r.excerpt || "")}</span>
+        </li>`).join("");
+    }
+    document.getElementById("q").addEventListener("input", render);
+    fetch("/data/projects.json").then(r => r.json()).then(d => { repos = d.repos || []; render(); });
+  </script>
+</body>
+</html>

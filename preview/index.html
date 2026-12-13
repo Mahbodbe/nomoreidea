@@ -4,90 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="color-scheme" content="dark light" />
-  <title>انتخاب نسخه جایگزین Classic View — nomoreidea.ir</title>
+  <title>انتخاب نسخه ساده و انسانی — nomoreidea.ir</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/fonts.css" />
   <style>
-    :root {
-      --bg: #0c0c0e;
-      --card: #141418;
-      --border: #27272e;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #ffffff;
-    }
+    :root { --bg: #f6f4ee; --ink: #1a1917; --muted: #68635a; --line: #dcd6c9; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; line-height: 1.7; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
-    h1 { margin: 0; font-size: 24px; }
-    p.lead { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
-    .back {
-      display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px;
-      border-radius: 8px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 13px;
-    }
-    .back:hover { border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 28px; }
-    .card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .num { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); direction: ltr; display: inline-block; }
-    .card h2 { margin: 6px 0 8px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .go { font-size: 13px; font-weight: 600; padding-top: 10px; border-top: 1px solid var(--border); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; line-height: 1.85; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 20px; border-bottom: 1.5px solid var(--ink); }
+    h1 { margin: 0; font-size: 22px; }
+    a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+    .lead { margin: 16px 0 28px; color: var(--muted); font-size: 15px; }
+    .item { display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .item:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+    .item span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); direction: ltr; display: inline-block; }
+    .item h2 { margin: 4px 0 6px; font-size: 18px; }
+    .item p { margin: 0; color: var(--muted); font-size: 14.5px; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div>
-        <h1>پیش‌نمایش ۴ گزینه جایگزین برای Classic View</h1>
-        <p class="lead">هر چهار نسخه به <code>/data/projects.json</code> زنده‌ وصل‌اند، دوزبانه (EN/FA) هستند و بخش کارآموزی موج نیرو (<code>#internships</code>) رو دارن. هر کدوم رو دوست داشتی بگو تا بذارمش جای <code>/classic/</code>.</p>
-      </div>
-      <a class="back" href="/">← برگشت به دیتاشیت MB-1384</a>
+      <h1>۳ نسخه ساده، انسانی و غیرکلیشه‌ای</h1>
+      <a href="/">← دیتاشیت MB-1384</a>
     </header>
+    <p class="lead">اون ۴ تای قبلی پاک شدن. این ۳ تا بدون کارت و شلوغی و بدون حسِ تمپلیت AI ساخته شدن — هر کدوم به دلت نشست بگو تا بذارمش جای <code>/classic/</code>:</p>
 
-    <section class="grid">
-      <a class="card" href="/preview/terminal/">
-        <div>
-          <span class="num">01 / TERMINAL SHELL</span>
-          <h2>ترمینال تعاملی (mahbod@aut:~$)</h2>
-          <p>شل لینوکس/اسکادا با دستورهای واقعی (whoami, projects, scada, research, skills, resume, neofetch) و دکمه‌های آماده.</p>
-        </div>
-        <div class="go">باز کردن پیش‌نمایش ۱ ←</div>
-      </a>
+    <a class="item" href="/preview/notebook/">
+      <span>A / LAB NOTEBOOK</span>
+      <h2>۱. دفترچه آزمایشگاه (Lab Notebook)</h2>
+      <p>کاغذ شطرنجی کمرنگ مهندسی با خط حاشیه قرمز، یک ستون راحت برای خوندن و یادداشت‌های کوتاه تو حاشیه کنار هر پاراگراف.</p>
+    </a>
 
-      <a class="card" href="/preview/hmi/">
-        <div>
-          <span class="num">02 / SCADA HMI CONSOLE</span>
-          <h2>پنل صنعتی SCADA / HMI-1384</h2>
-          <p>داشبورد اپراتور اتاق کنترل با جدول تله‌متری موج نیرو، نودهای IED/RTU برای ریپوهای گیت‌هاب و ساعت زنده.</p>
-        </div>
-        <div class="go">باز کردن پیش‌نمایش ۲ ←</div>
-      </a>
+    <a class="item" href="/preview/letter/">
+      <span>B / PLAIN LETTER</span>
+      <h2>۲. نامه کاغذی مینیمال (Human Letter &amp; Index)</h2>
+      <p>پس‌زمینه کرمِ کاغذ واقعی، بدون حتی یک کارت یا باکس — فقط یه معرفی خودمونی و لیست خطی تمیز از پروژه‌ها و کارآموزی.</p>
+    </a>
 
-      <a class="card" href="/preview/dossier/">
-        <div>
-          <span class="num">03 / ACADEMIC DOSSIER</span>
-          <h2>پرونده آکادمیک سیاه‌وسفید (چاپی)</h2>
-          <p>طراحی مینیمال سیاه‌وسفید (با دارک‌مود و پرینت A4 تمیز) مخصوص اساتید دانشگاه‌های آلمان و ریکروترها.</p>
-        </div>
-        <div class="go">باز کردن پیش‌نمایش ۳ ←</div>
-      </a>
-
-      <a class="card" href="/preview/swiss/">
-        <div>
-          <span class="num">04 / DARK SWISS GRID</span>
-          <h2>پورتفولیوی مدرن سیاه‌وسفید (Swiss Grid)</h2>
-          <p>ساختار پورتفولیوی مدرن و تمیز با تایپوگرافی بولد و گرید بنتو، کاملاً بدون تم آبی قدیمی.</p>
-        </div>
-        <div class="go">باز کردن پیش‌نمایش ۴ ←</div>
-      </a>
-    </section>
+    <a class="item" href="/preview/folder/">
+      <span>C / PLAIN DIRECTORY</span>
+      <h2>۳. پوشه فایل مینیمال (Index of /mahbod/)</h2>
+      <p>یه دایرکتوری روشن و ساده با ۵ فایل واقعی (README.txt, modje-niroo.md, projects/, resume/, contact.txt) که همون‌جا نرم باز می‌شن.</p>
+    </a>
   </main>
 </body>
 </html>
