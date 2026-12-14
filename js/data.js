@@ -1,10 +1,9 @@
-/* ── GHData — live GitHub → project index engine ───────────────
+/* ── GHData — snapshot-first GitHub project index engine ─────────
  * Strategy (resilience first):
- *   1. data/projects.json  — committed snapshot, always renders fast
- *   2. live REST API       — merges in repos newer than the snapshot
- *   3. localStorage cache  — per-repo README excerpts, keyed by push
- * Excerpts are pulled lazily per visible card so we stay far below
- * the unauthenticated rate limit.
+ *   1. data/projects.json  — daily Action snapshot, default source of truth
+ *   2. live REST API       — fallback only when snapshot fails/empty, or on explicit load({ live: true })
+ *   3. localStorage cache  — per-repo README excerpts only when snapshot has none
+ * Zero unauthenticated browser API calls on normal page loads.
  * ────────────────────────────────────────────────────────────── */
 window.GHData = (function () {
   "use strict";
@@ -100,8 +99,9 @@ window.GHData = (function () {
     return excerptFromReadme(await r.text());
   }
 
-  /* fill excerpt for one card (called lazily by the UI) */
+  /* fill excerpt for one card (reuses snapshot/cached excerpt before hitting API) */
   async function fillExcerpt(repo) {
+    if (repo.excerpt) return repo;
     const cached = cachedExcerpt(repo);
     if (cached !== null) { repo.excerpt = cached; return repo; }
     try {
@@ -123,8 +123,9 @@ window.GHData = (function () {
     });
   }
 
-  /* main loader: snapshot → merge live */
-  async function load() {
+  /* main loader: snapshot first; only hit GitHub API on fallback or explicit { live: true } */
+  async function load(opts) {
+    const forceLive = !!(opts && opts.live);
     let snap = null, snapErr = null;
     try {
       snap = await j(SNAPSHOT_URL);
@@ -134,30 +135,38 @@ window.GHData = (function () {
     if (snap && snap.stats) SNAP_STATS = snap.stats;
     if (snap && Array.isArray(snap.repos)) {
       repos = snap.repos.filter(r => !HIDDEN.has(r.name)).map(normalizeRepo);
-      repos.forEach(r => { const c = cachedExcerpt(r); if (c !== null) r.excerpt = c; });
+      repos.forEach(r => {
+        if (!r.excerpt) {
+          const c = cachedExcerpt(r);
+          if (c !== null) r.excerpt = c;
+        }
+      });
     }
 
     let liveOk = false;
-    try {
-      const live = await j(API + "/users/" + USER + "/repos?per_page=100&sort=pushed");
-      const known = new Set(repos.map(r => r.id));
-      const fresh = [];
-      for (const raw of live) {
-        if (HIDDEN.has(raw.name)) continue;
-        if (known.has(raw.id)) continue;
-        const nr = normalizeRepo(raw);
-        nr.isNew = true;
-        const c = cachedExcerpt(nr);
-        if (c !== null) nr.excerpt = c;
-        fresh.push(nr);
-      }
-      if (fresh.length || snapErr) {
-        repos = orderRepos(repos.concat(fresh));
-        liveOk = true;
-      } else {
-        liveOk = true; // API fine, nothing new — keep pinned snapshot order
-      }
-    } catch (e) { liveOk = false; }
+    const needsLive = forceLive || !repos.length;
+    if (needsLive) {
+      try {
+        const live = await j(API + "/users/" + USER + "/repos?per_page=100&sort=pushed");
+        const known = new Set(repos.map(r => r.id));
+        const fresh = [];
+        for (const raw of live) {
+          if (HIDDEN.has(raw.name)) continue;
+          if (known.has(raw.id)) continue;
+          const nr = normalizeRepo(raw);
+          nr.isNew = true;
+          const c = cachedExcerpt(nr);
+          if (c !== null) nr.excerpt = c;
+          fresh.push(nr);
+        }
+        if (fresh.length || snapErr) {
+          repos = orderRepos(repos.concat(fresh));
+          liveOk = true;
+        } else {
+          liveOk = true; // API fine, nothing new — keep pinned snapshot order
+        }
+      } catch (e) { liveOk = false; }
+    }
 
     return {
       repos,
