@@ -164,7 +164,11 @@ def write_runtime():
 
 # ───────────────────────── head ─────────────────────────
 BOOT = ('<script>(function(){document.documentElement.classList.add("js");'
-        'try{var t=localStorage.getItem("site_theme");if(t)document.documentElement.setAttribute("data-theme",t);}'
+        'var m={cobalt:"#141824",paper:"#f5f6fa",crt:"#101a12",ember:"#1c1512"};'
+        'try{var t=localStorage.getItem("site_theme");'
+        'if(t&&m[t]){document.documentElement.setAttribute("data-theme",t);'
+        'var tc=document.querySelector(\'meta[name="theme-color"]\');if(tc)tc.setAttribute("content",m[t]);'
+        'var cs=document.querySelector(\'meta[name="color-scheme"]\');if(cs)cs.setAttribute("content",t==="paper"?"light":"dark");}}'
         'catch(e){}})();</script>')
 
 
