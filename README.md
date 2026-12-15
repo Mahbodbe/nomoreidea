@@ -2,175 +2,127 @@
 
 🇬🇧 **English** | [🇮🇷 فارسی](README_FA.md)
 
-# ⚡ Mahbod BemaniCham
+# nomoreidea
 
-**Electrical Engineering — Control Systems major**
-**Amirkabir University of Technology (Tehran Polytechnic)**
+**Source of [nomoreidea.ir](https://nomoreidea.ir) — the personal site and lab notebook of Mahbod BemaniCham**
+Electrical Engineering (Control Systems) · Amirkabir University of Technology, Tehran
 
-[![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-nomoreidea.ir-3b82f6?style=for-the-badge)](https://nomoreidea.ir/)
-[![GitHub](https://img.shields.io/badge/GitHub-@Mahbodbe-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Mahbodbe)
-[![Telegram](https://img.shields.io/badge/Telegram-@Mb__Mb84-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Mb_Mb84)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mahbod--bemanicham-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mahbod-bemanicham-048b252ab)
-
-*This repository is the source code of my personal portfolio — a hand-built, zero-framework,
-anti-template engineering index.*
+[![Live](https://img.shields.io/badge/live-nomoreidea.ir-3b82f6?style=for-the-badge)](https://nomoreidea.ir/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=for-the-badge)](LICENSE)
+[![Quality audit](https://img.shields.io/github/actions/workflow/status/Mahbodbe/nomoreidea/quality.yml?branch=main&label=quality%20audit&style=for-the-badge)](https://github.com/Mahbodbe/nomoreidea/actions/workflows/quality.yml)
+[![Stack](https://img.shields.io/badge/stack-vanilla%20HTML%2FCSS%2FJS-181717?style=for-the-badge)](#tech-stack)
 
 </div>
 
 ---
 
-## 🧭 What is this?
+## What is this?
 
-Most portfolios look like they were generated. This one is **deliberately built to not be**.
+A hand-built, static, bilingual (EN / فارسی) portfolio. No framework, no bundler, no trackers, no stock photos, and no invented numbers: every project card comes from a real repository you can open.
 
-`nomoreidea` is my personal corner of the web: a static, single-page index of the things
-I have actually engineered — embedded systems, digital hardware, desktop applications,
-and web platforms. No stock photos. No invented metrics. No "trusted by 50,000+ teams."
-Every number on this site is real, every screenshot is from a repository you can open.
+The site is presented as a component datasheet for an imaginary part, the **MB-1384** (pinout, ratings, notes, lab log), instead of the usual "hero → three cards → CTA" template.
 
-The design system is a custom-built dark theme I call **Cobalt Night**: a deep navy-blue
-canvas (`oklch(16% 0.028 258)`) with layered band rhythm, hairline borders instead of cards,
-and exactly one signal color — electric cobalt — spent only where it means something.
-Typography is Space Grotesk + Inter + JetBrains Mono.
+| View | Path | Description |
+|---|---|---|
+| Lab datasheet | [`/`](https://nomoreidea.ir/) · [`/lab/`](https://nomoreidea.ir/lab/) | The MB-1384 interactive datasheet and lab notebook |
+| Workbench view | [`/classic/`](https://nomoreidea.ir/classic/) | Dark matte workbench with a live oscilloscope |
+| Persian | `/fa/`, `/fa/lab/`, `/classic/fa/` | Full RTL mirror of every page |
 
-## 🎨 Design Philosophy (Hallmark Discipline)
+## Features
 
-This project follows the [Hallmark](https://github.com/nutlope/hallmark) anti-AI-slop design doctrine:
+- **Living project index.** The projects section is wired to GitHub. Push a repo and its card appears, summarized from the top of that repo's README.
+- **Four themes.** Cobalt Night (default), Paper, CRT and Ember. Cycle with the `◑` button or `T`. The choice is validated and persisted, and `theme-color` / `color-scheme` are set before first paint to avoid a flash.
+- **Fully bilingual.** English and Persian with real RTL layout (`L` or the language toggle).
+- **Command palette.** `Ctrl+K` / `⌘K` jumps to sections, repos, theme and language.
+- **Interactive terminal.** Press `~` for `ls`, `cat <repo>`, `stats`, `theme`, `goto`, and more.
+- **Filter and sort.** `/` to search, topic chips, sort by pushed / stars / name.
+- **Keyboard-first.** Shortcut map under `?`, scroll-spy navigation, reduced-motion respected.
+- **Résumé download** (EN + FA PDFs in [`resume/`](resume/)).
+- **Installable.** Web manifest, favicons, Open Graph image, `sitemap.xml`, `robots.txt`.
 
-| Principle | How it's applied here |
-|---|---|
-| **Honest copy** | Zero fabricated statistics. Every repo count, course, and collaborator name is verified against the live GitHub API. |
-| **Locked tokens** | Every color and font flows through named CSS custom properties in `tokens.css`. Zero inline hex values anywhere in `site.css`. |
-| **No re-drawn chrome** | No fake browser bars, no fake phone frames, no fake IDE windows. Real screenshots inside `<figure>` elements with hairline borders. |
-| **Structural variety** | The page is an *index*, not the default "hero → 3 feature cards → CTA → footer" AI template. |
-| **Mobile floor** | Verified pixel-perfect at 320 / 375 / 414 / 768 / 1280 / 1920 px via automated CDP audit. |
-| **Accessibility** | automated WCAG AA checks for computed solid-color text/background pairs, visible focus rings, full keyboard navigation, reduced-motion support. |
+## How the project index stays fresh
 
-## ⚡ Features (v2)
+1. **Nightly sync.** [`sync-projects.yml`](.github/workflows/sync-projects.yml) runs [`tools/sync_projects.py`](tools/sync_projects.py), which regenerates `data/projects.json` (repo list and README summaries) and commits it.
+2. **Snapshot first.** The page renders from the committed snapshot, so it never shows an empty index, even if GitHub is unreachable or rate-limited.
+3. **Lazy excerpts and cache.** Extra card text is fetched per visible card via `IntersectionObserver` and cached in `localStorage`.
 
-- **Living project index** — the Work section is wired straight to GitHub. Push a new
-  repository and its card appears automatically, summarized from the top of that repo's README.
-- **Four themes** — Cobalt Night (default), Paper (light), CRT (phosphor green), Ember (warm).
-  Cycle with the `◑` button or the `T` key; persisted in `localStorage`.
-- **Fully bilingual** — English / فارسی with complete RTL mirroring (`L` key or the EN/فا toggle).
-- **Command palette** — `Ctrl+K` / `⌘K`: jump to sections, open repos, switch theme/language.
-- **Interactive terminal** — press `` ~ ``: `ls`, `cat <repo>`, `stats`, `theme`, `goto`, …
-- **Live stats strip** — repos / stars / followers / join-year pulled from the GitHub API.
-- **Filter & sort** — search `/`, topic chips, sort by pushed / stars / name.
-- **Keyboard-first** — full shortcut map under `?`, scroll-spy nav, progress bar,
-  reveal animations, reduced-motion respected.
-- **Easter eggs** — try the Konami code.
+Pin or hide repositories in [`content/site.json`](content/site.json).
 
-## 🔄 How the index stays fresh
-
-Three resilient layers, zero build step:
-
-1. **Daily Action** — `.github/workflows/sync-projects.yml` runs `tools/sync_projects.py`
-   every night, regenerating `data/projects.json` (repo list + README summaries) and committing it.
-2. **Live merge** — on every visit, `js/data.js` also queries the GitHub REST API for repos
-   newer than the snapshot and renders them instantly with a `NEW` flag.
-3. **Lazy excerpts + cache** — card summaries are fetched per-visible-card via
-   `IntersectionObserver` and cached in `localStorage`, so we stay far below rate limits.
-
-If GitHub is unreachable, the committed snapshot still renders — the site never shows an empty index.
-
-## 🛠️ Tech Stack
-
-Deliberately boring. Deliberately fast.
+## Tech stack
 
 ```
-HTML5 · CSS3 (custom properties, OKLCH color space, CSS Grid)
-Vanilla ES2020 JavaScript · Zero frameworks · Zero build step · Zero trackers
-GitHub Actions for nightly data sync · GitHub Pages for hosting
+HTML5 · CSS3 (custom properties, OKLCH colour, Grid)
+Vanilla ES2020 JavaScript — no framework, no build step at runtime, no trackers
+Python 3 (stdlib) for content build + GitHub sync
+GitHub Actions (nightly sync, quality audit) · GitHub Pages hosting
 ```
 
-No React. No Tailwind. No Webpack. It loads instantly.
-
-## 📂 Repository Structure
+## Repository layout
 
 ```
 nomoreidea/
-├── index.html                  # Semantic single-page markup
-├── css/
-│   ├── tokens.css              # Portable OKLCH tokens × 4 theme palettes
-│   └── site.css                # Layout, typography, components, overlays
-├── js/
-│   ├── i18n.js                 # EN/FA dictionary + language engine
-│   ├── data.js                 # GitHub → project-index engine (snapshot/live/cache)
-│   └── app.js                  # Rendering, filters, palette, terminal, shortcuts
-├── data/
-│   └── projects.json           # Generated snapshot (auto-committed daily)
-├── images/
-│   ├── mahbod.jpg              # Portrait
-│   └── projects/               # Real screenshots from real repos
+├── content/                 # Source of truth for all copy
+│   ├── en.json  fa.json     #   UI strings (EN / FA)
+│   ├── projects.json        #   featured project pages
+│   └── site.json            #   pinned / hidden repositories
+├── src/template.html        # Page skeleton
 ├── tools/
-│   ├── audit.py                # Headless-Chromium CDP responsive & contrast auditor
-│   ├── audit-ci.py             # CI variant used by the quality workflow
-│   └── sync_projects.py        # Regenerates data/projects.json from the API
-└── .github/workflows/
-    ├── quality.yml             # Responsive/bilingual audit on push
-    └── sync-projects.yml       # Nightly project-index sync
+│   ├── build.py             # content + template → generated pages
+│   ├── sync_projects.py     # GitHub → data/projects.json
+│   ├── audit.py             # headless-Chromium responsive + contrast audit
+│   └── audit-ci.py          # CI variant
+├── css/  tokens.css site.css
+├── js/   app.js data.js i18n.en.js i18n.fa.js site-config.js
+├── data/projects.json       # generated snapshot (auto-committed nightly)
+├── images/  fonts/  icons/  resume/
+├── index.html  lab/  classic/  fa/  404.html  sitemap.xml   # generated
+└── .github/workflows/       # quality.yml · sync-projects.yml
 ```
 
-## 🔍 Automated Quality Gate
+> **Pages are generated.** Don't edit `index.html`, `fa/`, `lab/`, `classic/`, `projects/` or `sitemap.xml` by hand. Edit `content/*` or `src/template.html`, then rebuild.
 
-I wrote [`tools/audit.py`](tools/audit.py) — a headless-Chromium CDP auditor that loads the
-page at six viewport widths (320 → 1920 px) and programmatically checks:
-
-- Horizontal overflow at any viewport
-- Tap targets below 44×44 px (WCAG)
-- Clickable text wrapping onto two lines
-- WCAG AA contrast failures on every text node
-
-Latest run: **TOTAL ISSUES: 0**
+## Develop locally
 
 ```bash
-python3 -m http.server 8000
-python3 tools/audit.py http://127.0.0.1:8000/index.html
+git clone https://github.com/Mahbodbe/nomoreidea.git
+cd nomoreidea
+
+python tools/sync_projects.py   # optional: refresh data/projects.json (uses the GitHub API)
+python tools/build.py           # regenerate all pages
+
+python -m http.server 8000      # then open http://127.0.0.1:8000
 ```
 
-## 🚀 Featured Work
+## Quality gate
 
-These are the projects indexed on the portfolio:
+[`tools/audit.py`](tools/audit.py) drives headless Chromium over the Chrome DevTools Protocol, loads each page at six widths (320 → 1920 px) and fails on:
 
-- **[Smart Parking DAQ System](https://github.com/Mahbodbe/smart-parking)** — ESP32 multi-sensor
-  data acquisition, PID servo gate control, ANPR + RFID two-factor authentication, live telemetry dashboard
-- **[Hamming ECC Packet Processor](https://github.com/Mahbodbe/HammingProject)** — VHDL RTL engine
-  with SIPO/PISO serialization, ALU core, FSM control unit, and hardware Hamming ECC
-- **[Qt Deep Dive](https://github.com/Mahbodbe/Qt-Deep-Dive)** — 14-chapter modern Qt/C++ engineering log:
-  polymorphic OS singletons, Qt Charts telemetry, shared library architecture with DAO layer
-- **[Learning Qt](https://github.com/Mahbodbe/Learning-Qt)** — Foundation GUI practice: widgets,
-  signals/slots, custom QSS themes
-- **[Smart Door Lock](https://github.com/Mahbodbe/DoorLock)** — Phased MFRC522 RFID + PIR +
-  break-beam access-control build
+- horizontal overflow at any viewport
+- tap targets under 44 × 44 px
+- clickable text wrapping onto two lines
+- WCAG AA contrast failures on text nodes
 
-## 📄 License
+```bash
+pip install websockets
+python tools/audit.py http://127.0.0.1:8000/index.html
+```
 
-MIT — see [LICENSE](LICENSE). Reuse the design system if you find it useful;
-a star would make my day ⭐
+The same check runs in CI on every push and pull request ([`quality.yml`](.github/workflows/quality.yml)).
 
----
+## Design notes
+
+- **Locked tokens.** Every colour and font comes from named custom properties in `css/tokens.css`; no stray hex values in `site.css`.
+- **Honest copy.** No fabricated stats, and repo data comes from the GitHub API.
+- **No faked chrome.** No fake browser bars, phone frames or IDE windows; screenshots are real, in `<figure>` elements.
+- **Accessibility.** Visible focus rings, full keyboard navigation, reduced-motion support.
+
+## License
+
+[MIT](LICENSE). Reuse the design system if it's useful. A ⭐ is always appreciated.
 
 <div align="center">
 
-**Built by [Mahbod BemaniCham](https://github.com/Mahbodbe)** ·
-Tehran Polytechnic · Tehran, Iran · 2026
+Built by **[Mahbod BemaniCham](https://github.com/Mahbodbe)** · Tehran · 2026
+[nomoreidea.ir](https://nomoreidea.ir) · [LinkedIn](https://www.linkedin.com/in/mahbod-bemanicham-048b252ab) · [Telegram](https://t.me/Mb_Mb84) · [Email](mailto:mahbod2023@gmail.com)
 
 </div>
-
-
-## Build pipeline
-
-The pages are generated, not hand-edited:
-
-```
-content/en.json, content/fa.json   all UI copy (EN + FA)
-content/projects.json              featured project pages
-content/site.json                  hidden / pinned repositories
-src/template.html                  page skeleton
-tools/sync_projects.py             GitHub -> data/projects.json (daily workflow)
-tools/build.py                     -> index.html, fa/index.html, projects/*, sitemap.xml, 404.html
-```
-
-Run `python tools/sync_projects.py` (optional) and `python tools/build.py` after any change.
-Put the resume PDF in `resume/Mahbod-BemaniCham-Resume.pdf` and the download button appears by itself.
